@@ -1954,3 +1954,11 @@ ui.menubar.ChroniaHelper_convertBoosterPaths=Convert Booster Paths To Chronia Cu
 ui.menubar.ChroniaHelper_convertSpikePaths=Convert Spike Paths To Vanilla Spikes [ChroniaHelper]
 ui.menubar.ChroniaHelper_convertChroniaSpikePaths=Convert Spike Paths To Chronia Spikes [ChroniaHelper]
 
+ui.menubar.ChroniaHelper_completeDependencies=One-Click Dependency Filler[ChroniaHelper]
+ui.menubar.ChroniaHelper_completeDeps_noMap=No map is loaded.
+ui.menubar.ChroniaHelper_completeDeps_unpackaged=This map is not inside a mod folder.
+ui.menubar.ChroniaHelper_completeDeps_noYaml=This mod has no everest.yaml.
+ui.menubar.ChroniaHelper_completeDeps_none=Scanned %d maps, no missing dependencies.
+ui.menubar.ChroniaHelper_completeDeps_failed=Failed to write everest.yaml.
+ui.menubar.ChroniaHelper_completeDeps_noMaps=No maps found in the mod's Maps folder.
+ui.menubar.ChroniaHelper_completeDeps_added=Scanned %d maps, added %d dependencies: %s

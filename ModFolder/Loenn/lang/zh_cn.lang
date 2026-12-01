@@ -1949,3 +1949,11 @@ ui.menubar.ChroniaHelper_convertBoosterPaths=把 Booster 路径转换为 Chronia
 ui.menubar.ChroniaHelper_convertSpikePaths=把尖刺路径转换为原版 Spikes [ChroniaHelper]
 ui.menubar.ChroniaHelper_convertChroniaSpikePaths=把尖刺路径转换为 Chronia 的 Spikes [ChroniaHelper]
 
+ui.menubar.ChroniaHelper_completeDependencies=一键依赖补全 [ChroniaHelper]
+ui.menubar.ChroniaHelper_completeDeps_noMap=没有正在编辑的地图
+ui.menubar.ChroniaHelper_completeDeps_unpackaged=这张地图不在任何 Mod 文件夹里
+ui.menubar.ChroniaHelper_completeDeps_noYaml=这个 Mod 没有 everest.yaml
+ui.menubar.ChroniaHelper_completeDeps_none=已扫描 %d 张地图，没有缺失的依赖
+ui.menubar.ChroniaHelper_completeDeps_failed=写入 everest.yaml 失败
+ui.menubar.ChroniaHelper_completeDeps_noMaps=Maps 文件夹里没有找到地图
+ui.menubar.ChroniaHelper_completeDeps_added=已扫描 %d 张地图，补全 %d 个依赖：%s
