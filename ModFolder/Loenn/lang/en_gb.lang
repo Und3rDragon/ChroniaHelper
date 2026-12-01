@@ -1931,6 +1931,18 @@ entities.ChroniaHelper/CustomSpawnPoint.attributes.description.autoChangeRespawn
 entities.ChroniaHelper/CustomSpawnPoint.attributes.description.cameraCatchupSpeed=Whether to set up Camera Catch Up Speed when player enters the effect zone\n-1 means not to adjust anything
 entities.ChroniaHelper/CustomSpawnPoint.attributes.description.clearFlagsBeforeSet=Whether to clear the flags first before setting flags
 
+# ================= Entity Muter
+
+entities.ChroniaHelper/EntityMuter.placements.name.main=Entity Muter
+entities.ChroniaHelper/EntityMuter.attributes.description.Types=Type names to mute, separated by comma\nStart with "*" to match the type and its subclasses\nLeave it empty to match every entity
+entities.ChroniaHelper/EntityMuter.attributes.description.all=Whether to mute all matched entities inside the box\nDisabled: only the first matched entity gets muted
+
+# ================= Lightning Muter
+
+entities.ChroniaHelper/LightningMuter.placements.name.lightning=Lightning Muter
+entities.ChroniaHelper/LightningMuter.attributes.description.flag=Mute the lightning ambience while this flag is set\nLeave it empty to always mute
+entities.ChroniaHelper/LightningMuter.attributes.description.AudioPlayingClass=Mute the audio of this entity class instead of the lightning ambience\nLeave it empty to mute the lightning ambience
+
 # ================= Loenn Menu
 
 ui.menubar.ChroniaHelper_convertPastedPaths=Convert Pasted Paths [ChroniaHelper]

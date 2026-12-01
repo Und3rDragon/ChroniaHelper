@@ -1926,6 +1926,18 @@ entities.ChroniaHelper/CustomSpawnPoint.attributes.description.autoChangeRespawn
 entities.ChroniaHelper/CustomSpawnPoint.attributes.description.cameraCatchupSpeed=玩家进入效果区域时是否设置 Camera Catch Up Speed\n-1 表示不做任何调整
 entities.ChroniaHelper/CustomSpawnPoint.attributes.description.clearFlagsBeforeSet=设置 flag 前是否先清空 flag
 
+# ================= Entity Muter
+
+entities.ChroniaHelper/EntityMuter.placements.name.main=Entity Muter
+entities.ChroniaHelper/EntityMuter.attributes.description.Types=要静音的实体类型名，用逗号分隔\n以 "*" 开头表示匹配该类型及其子类\n留空表示匹配所有实体
+entities.ChroniaHelper/EntityMuter.attributes.description.all=是否静音框内所有匹配到的实体\n关闭时只静音第一个匹配到的实体
+
+# ================= Lightning Muter
+
+entities.ChroniaHelper/LightningMuter.placements.name.lightning=Lightning Muter
+entities.ChroniaHelper/LightningMuter.attributes.description.flag=该 flag 成立时静音雷电环境音\n留空表示始终静音
+entities.ChroniaHelper/LightningMuter.attributes.description.AudioPlayingClass=改为静音该类实体的音频，而不是雷电环境音\n留空表示静音雷电环境音
+
 # ================= Loenn Menu
 
 ui.menubar.ChroniaHelper_convertPastedPaths=转换粘贴的路径 [ChroniaHelper]
