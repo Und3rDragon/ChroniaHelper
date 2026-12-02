@@ -111,6 +111,28 @@ TextureIndexFlag:
 # WARNING: USE THIS WITH CAUTION
 # OverrideScale: bgScale
 
+# OverrideRotation, replacing the original rotation of the parallax, in degrees
+# OverrideRotation: a slider name or a value
+# WARNING: USE THIS WITH CAUTION
+# OverrideRotation: rotation
+
+# OverrideRotationSpeed, the rotation speed of the parallax, in degrees per second
+# the speed is accumulated onto the rotation above
+# OverrideRotationSpeed: a slider name or a value
+# WARNING: USE THIS WITH CAUTION
+# OverrideRotationSpeed: rotationSpeed
+
+# OverrideRotationOriginX, OverrideRotationOriginY, the rotation center of the parallax,
+# counted in texture pixels from the top left corner of the texture canvas,
+# so a 320x180 texture rotates around its own center with X: 160, Y: 90
+# for a looping parallax the canvas used is the tile that currently covers the screen
+# if not set, the rotation center is the center of the texture canvas
+# OverrideRotationOriginX: a slider name or a value
+# OverrideRotationOriginY: a slider name or a value
+# WARNING: USE THIS WITH CAUTION
+# OverrideRotationOriginX: rotationOriginX
+# OverrideRotationOriginY: rotationOriginY
+
 # ExpressionType, define the expressions type used in this file, by default 0
 # ChroniaHelper math expression as 0
 # FrostHelper Session Expression as 1

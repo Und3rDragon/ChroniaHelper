@@ -5,6 +5,7 @@ using ChroniaHelper.Imports;
 using ChroniaHelper.Utils;
 using ChroniaHelper.Utils.ChroniaSystem;
 using ChroniaHelper.Utils.MathExpression;
+using Microsoft.Xna.Framework.Graphics;
 using MonoMod.Cil;
 using static ChroniaHelper.Cores.ExtendedAttributes;
 using Credits = ChroniaHelper.Cores.ExtendedAttributes.Credits;
@@ -48,6 +49,133 @@ public static class ModifiedParallaxUtils
             });
         }
     }
+
+    
+    public static float EvaluateExpression(this string expression, int expressionType)
+    {
+        if (expressionType == 1 && expression.tryCreateSessionExpression(out var exp))
+        {
+            return exp.getFloatSessionExpressionValue();
+        }
+
+        return expression.ParseMathExpression();
+    }
+
+    public static void RotatedRender(Parallax parallax, Scene scene, float rotation, float? originX, float? originY)
+    {
+        Level level = scene as Level;
+
+        if (level == null || parallax.Texture == null)
+        {
+            return;
+        }
+
+        Vector2 camera = (level.Camera.Position + parallax.CameraOffset).Floor();
+        Vector2 position = (parallax.Position - camera * parallax.Scroll).Floor();
+
+        float alpha = parallax.fadeIn * parallax.Alpha * parallax.FadeAlphaMultiplier;
+        if (parallax.FadeX != null)
+        {
+            alpha *= parallax.FadeX.Value(camera.X + 160f);
+        }
+        if (parallax.FadeY != null)
+        {
+            alpha *= parallax.FadeY.Value(camera.Y + 90f);
+        }
+
+        Color color = parallax.Color;
+        if (alpha < 1f)
+        {
+            color *= alpha;
+        }
+
+        if (color.A <= 1)
+        {
+            return;
+        }
+
+        MTexture texture = parallax.Texture;
+        float scale = texture.ScaleFix;
+
+        // 旋转中心使用画布坐标（画布左上角为 0, 0），未设置时取画布中心
+        Vector2 rotationOrigin = new Vector2(texture.Width, texture.Height) / 2f;
+        rotationOrigin.X = originX ?? rotationOrigin.X;
+        rotationOrigin.Y = originY ?? rotationOrigin.Y;
+
+        // 绘制原点保持原版取值，使旋转中心不会连带改变贴图位置
+        Vector2 drawOrigin = -texture.DrawOffset / scale;
+
+        SpriteEffects flip = SpriteEffects.None;
+        if (parallax.FlipX)
+        {
+            flip |= SpriteEffects.FlipHorizontally;
+        }
+        if (parallax.FlipY)
+        {
+            flip |= SpriteEffects.FlipVertically;
+        }
+
+        // 缩放后的重复间距，与贴图缩放后的循环保持一致
+        float stepX = Math.Max(1f, texture.Width * scale), stepY = Math.Max(1f, texture.Height * scale);
+
+        // 画布左上角：循环时把绘制位置折叠进一格，取当前覆盖屏幕的那一格
+        Vector2 canvasTopLeft = position;
+        if (parallax.LoopX)
+        {
+            canvasTopLeft.X -= (float)Math.Floor(canvasTopLeft.X / stepX) * stepX;
+        }
+        if (parallax.LoopY)
+        {
+            canvasTopLeft.Y -= (float)Math.Floor(canvasTopLeft.Y / stepY) * stepY;
+        }
+
+        Vector2 pivot = canvasTopLeft + rotationOrigin * scale;
+        Vector2 topLeft = position;
+
+        // 屏幕四角绕旋转中心反向旋转，求出旋转后仍需覆盖的区域
+        float minX = float.MaxValue, maxX = float.MinValue, minY = float.MaxValue, maxY = float.MinValue;
+        for (int i = 0; i < 4; i++)
+        {
+            Vector2 corner = new Vector2(i % 2 == 0 ? 0f : 320f, i < 2 ? 0f : 180f);
+            Vector2 unrotated = pivot + Rotate(corner - pivot, -rotation);
+
+            minX = Math.Min(minX, unrotated.X);
+            maxX = Math.Max(maxX, unrotated.X);
+            minY = Math.Min(minY, unrotated.Y);
+            maxY = Math.Max(maxY, unrotated.Y);
+        }
+
+        int minI = 0, maxI = 0, minJ = 0, maxJ = 0;
+
+        if (parallax.LoopX)
+        {
+            minI = (int)Math.Floor((minX - topLeft.X) / stepX) - 1;
+            maxI = (int)Math.Ceiling((maxX - topLeft.X) / stepX) + 1;
+        }
+        if (parallax.LoopY)
+        {
+            minJ = (int)Math.Floor((minY - topLeft.Y) / stepY) - 1;
+            maxJ = (int)Math.Ceiling((maxY - topLeft.Y) / stepY) + 1;
+        }
+
+        for (int i = minI; i <= maxI; i++)
+        {
+            for (int j = minJ; j <= maxJ; j++)
+            {
+                Vector2 anchor = position + new Vector2(i * stepX, j * stepY);
+                Vector2 drawPosition = pivot + Rotate(anchor - pivot, rotation);
+
+                Draw.SpriteBatch.Draw(texture.Texture.Texture_Safe, drawPosition, null, color, rotation, drawOrigin, scale, flip, 0f);
+            }
+        }
+    }
+
+    private static Vector2 Rotate(Vector2 value, float radians)
+    {
+        float cos = (float)Math.Cos(radians), sin = (float)Math.Sin(radians);
+
+        return new Vector2(value.X * cos - value.Y * sin, value.X * sin + value.Y * cos);
+    }
 }
 
 public class ParallaxMeta
@@ -73,6 +201,10 @@ public class ParallaxMeta
     public string OverrideScrollX { get; set; } = null;
     public string OverrideScrollY { get; set; } = null;
     public string OverrideScale { get; set; } = null;
+    public string OverrideRotationOriginX { get; set; } = null;
+    public string OverrideRotationOriginY { get; set; } = null;
+    public string OverrideRotation { get; set; } = null;
+    public string OverrideRotationSpeed { get; set; } = null;
     public int? ExpressionType { get; set; } = null;
 }
 
@@ -107,6 +239,11 @@ public class ModifiedAnimatedParallax : Parallax
     /// Chronia Expression as 0, Frost Session Expression as 1
     /// </summary>
     private int expressionType = 0;
+
+    private string overrideRotationOriginX = null, overrideRotationOriginY = null;
+    private string overrideRotation = null, overrideRotationSpeed = null;
+    private float rotationRadians = 0f, rotationOffset = 0f;
+    private bool rotationEnabled = false;
 
     public ModifiedAnimatedParallax(MTexture texture) : base(texture)
     {
@@ -242,11 +379,33 @@ public class ModifiedAnimatedParallax : Parallax
                 overrideScale = meta.OverrideScale;
             }
 
+            if(meta.OverrideRotationOriginX != null)
+            {
+                overrideRotationOriginX = meta.OverrideRotationOriginX;
+            }
+
+            if(meta.OverrideRotationOriginY != null)
+            {
+                overrideRotationOriginY = meta.OverrideRotationOriginY;
+            }
+
+            if(meta.OverrideRotation != null)
+            {
+                overrideRotation = meta.OverrideRotation;
+            }
+
+            if(meta.OverrideRotationSpeed != null)
+            {
+                overrideRotationSpeed = meta.OverrideRotationSpeed;
+            }
+
             if(meta.ExpressionType != null)
             {
                 expressionType = meta.ExpressionType.Value;
             }
         }
+
+        rotationEnabled = overrideRotation != null || overrideRotationSpeed != null;
         
         AnalyzeIndexFlags();
         
@@ -419,6 +578,22 @@ public class ModifiedAnimatedParallax : Parallax
                 resetFlag.SetFlag(false);
             }
         }
+
+        if (rotationEnabled)
+        {
+            if (overrideRotationSpeed.HasValidContent())
+            {
+                rotationOffset += MathHelper.ToRadians(overrideRotationSpeed.EvaluateExpression(expressionType)) * Engine.DeltaTime;
+            }
+
+            float angle = 0f;
+            if (overrideRotation.HasValidContent())
+            {
+                angle = MathHelper.ToRadians(overrideRotation.EvaluateExpression(expressionType));
+            }
+
+            rotationRadians = angle + rotationOffset;
+        }
         
         if (alphaExpression != null)
         {
@@ -535,6 +710,19 @@ public class ModifiedAnimatedParallax : Parallax
             }
         }
     }
+
+    public override void Render(Scene scene)
+    {
+        if (!rotationEnabled)
+        {
+            base.Render(scene);
+            return;
+        }
+
+        ModifiedParallaxUtils.RotatedRender(this, scene, rotationRadians,
+            overrideRotationOriginX.HasValidContent() ? overrideRotationOriginX.EvaluateExpression(expressionType) : null,
+            overrideRotationOriginY.HasValidContent() ? overrideRotationOriginY.EvaluateExpression(expressionType) : null);
+    }
 }
 
 [Credits("Maddie for Maddie's Helping Hand codes")]
@@ -552,6 +740,11 @@ public class ModifiedStaticParallax : Parallax
     /// Chronia Expression as 0, Frost Session Expression as 1
     /// </summary>
     private int expressionType = 0;
+
+    private string overrideRotationOriginX = null, overrideRotationOriginY = null;
+    private string overrideRotation = null, overrideRotationSpeed = null;
+    private float rotationRadians = 0f, rotationOffset = 0f;
+    private bool rotationEnabled = false;
 
     public ModifiedStaticParallax(MTexture texture) : base(texture)
     {
@@ -617,11 +810,33 @@ public class ModifiedStaticParallax : Parallax
                 overrideScale = meta.OverrideScale;
             }
 
+            if(meta.OverrideRotationOriginX != null)
+            {
+                overrideRotationOriginX = meta.OverrideRotationOriginX;
+            }
+
+            if(meta.OverrideRotationOriginY != null)
+            {
+                overrideRotationOriginY = meta.OverrideRotationOriginY;
+            }
+
+            if(meta.OverrideRotation != null)
+            {
+                overrideRotation = meta.OverrideRotation;
+            }
+
+            if(meta.OverrideRotationSpeed != null)
+            {
+                overrideRotationSpeed = meta.OverrideRotationSpeed;
+            }
+
             if (meta.ExpressionType != null)
             {
                 expressionType = meta.ExpressionType.Value;
             }
         }
+
+        rotationEnabled = overrideRotation != null || overrideRotationSpeed != null;
     }
 
     public Vc2? originalPosition = null;
@@ -759,5 +974,34 @@ public class ModifiedStaticParallax : Parallax
                 scale = overrideScale.ParseMathExpression();
             }
         }
+
+        if (rotationEnabled)
+        {
+            if (overrideRotationSpeed.HasValidContent())
+            {
+                rotationOffset += MathHelper.ToRadians(overrideRotationSpeed.EvaluateExpression(expressionType)) * Engine.DeltaTime;
+            }
+
+            float angle = 0f;
+            if (overrideRotation.HasValidContent())
+            {
+                angle = MathHelper.ToRadians(overrideRotation.EvaluateExpression(expressionType));
+            }
+
+            rotationRadians = angle + rotationOffset;
+        }
+    }
+
+    public override void Render(Scene scene)
+    {
+        if (!rotationEnabled)
+        {
+            base.Render(scene);
+            return;
+        }
+
+        ModifiedParallaxUtils.RotatedRender(this, scene, rotationRadians,
+            overrideRotationOriginX.HasValidContent() ? overrideRotationOriginX.EvaluateExpression(expressionType) : null,
+            overrideRotationOriginY.HasValidContent() ? overrideRotationOriginY.EvaluateExpression(expressionType) : null);
     }
 }
