@@ -8,6 +8,7 @@ style.effects.ChroniaHelper/WindRainFG.description.fadingX=Several faders separa
 style.effects.ChroniaHelper/WindRainFG.description.fadingY=Several faders separated by ";" \nEach fader contains 4 numbers separated by a comma, representing "positionFrom", "positionTo", "alphaFrom", "alphaTo" \nFor example: "100,200,0,1"
 style.effects.ChroniaHelper/WaterSurface.name=Water Surface
 style.effects.ChroniaHelper/ModifiedAnimatedParallax.name=Modified Animated Parallax
+style.effects.ChroniaHelper/CloudscapeDynamic.name=Cloudscape Dynamic
 
 # ================= WIPs
 

@@ -1,5 +1,6 @@
 ﻿using Celeste.Mod.Backdrops;
 using Celeste.Mod.Core;
+using ChroniaHelper.Components;
 using ChroniaHelper.Utils.CloudscapeDynamic;
 using Microsoft.Xna.Framework.Graphics;
 using System.Collections.Generic;
@@ -43,8 +44,8 @@ public class CloudscapeDynamic : Backdrop
         };
         public ChroniaColor Sky { get; } = ChroniaColorUtils.ParseHex("4f9af7ff");
 
-        public float InnerRadius { get; } = 40.0f;
-        public float OuterRadius { get; } = 400.0f;
+        public string InnerRadius { get; } = "40";
+        public string OuterRadius { get; } = "400";
         public int Count { get; } = 24;
 
         public bool Lightning { get; } = false;
@@ -64,18 +65,23 @@ public class CloudscapeDynamic : Backdrop
         public float LightningMaxDuration { get; } = 1.0f;
         public float LightningIntensity { get; } = 0.4f;
 
-        public Vector2 Offset { get; } = Vector2.Zero;
-        public Vector2 Parallax { get; } = Vector2.One * 0.05f;
+        public string OffsetX { get; } = "0";
+        public string OffsetY { get; } = "0";
+        public string DeltaOffsetX { get; } = "0";
+        public string DeltaOffsetY { get; } = "0";
+
+        public string ParallaxX { get; } = "0.05";
+        public string ParallaxY { get; } = "0.05";
 
         public float InnerDensity { get; } = 1.0f;
         public float OuterDensity { get; } = 1.0f;
-        public float InnerRotation { get; } = 0.002f;
-        public float OuterRotation { get; } = 0.2f;
+        public string InnerRotation { get; } = "0.002";
+        public string OuterRotation { get; } = "0.2";
         public float RotationExponent { get; } = 2.0f;
 
         public bool HasBackgroundColor { get; } = true;
         public bool Additive { get; } = false;
-        public float BufferAlpha { get; } = 1.0f;
+        public string Alpha { get; } = "1";
 
         public ZoomBehaviors ZoomBehavior { get; } = ZoomBehaviors.StaySame;
 
@@ -91,8 +97,8 @@ public class CloudscapeDynamic : Backdrop
                           .ToArray();
             Sky = ChroniaColorUtils.ParseHex(child.Attr("bgColor", "4f9af7ff"));
 
-            InnerRadius = MathHelper.Max(child.AttrFloat("innerRadius", 40f), 10);
-            OuterRadius = child.AttrFloat("outerRadius", 400f);
+            InnerRadius = child.Attr("innerRadius", "40");
+            OuterRadius = child.Attr("outerRadius", "400");
             Count = child.AttrInt("rings", 24);
 
             Lightning = child.AttrBool("lightning", false);
@@ -108,18 +114,23 @@ public class CloudscapeDynamic : Backdrop
             LightningMaxDuration = MathHelper.Max(child.AttrFloat("lightningMaxDuration", 1.0f), 0);
             LightningIntensity = MathHelper.Clamp(child.AttrFloat("lightningIntensity", 0.5f), 0f, 1f);
 
-            Offset = new Vector2(child.AttrFloat("offsetX"), child.AttrFloat("offsetY"));
-            Parallax = new Vector2(child.AttrFloat("parallaxX", 0.05f), child.AttrFloat("parallaxY", 0.05f));
+            OffsetX = child.Attr("offsetX", "0");
+            OffsetY = child.Attr("offsetY", "0");
+            DeltaOffsetX = child.Attr("deltaOffsetX", "0");
+            DeltaOffsetY = child.Attr("deltaOffsetY", "0");
+
+            ParallaxX = child.Attr("parallaxX", "0.05");
+            ParallaxY = child.Attr("parallaxY", "0.05");
 
             InnerDensity = MathHelper.Clamp(child.AttrFloat("innerDensity", 1f), 0f, 2f);
             OuterDensity = MathHelper.Clamp(child.AttrFloat("outerDensity", 1f), 0f, 2f);
-            InnerRotation = child.AttrFloat("innerRotation", 0.002f);
-            OuterRotation = child.AttrFloat("outerRotation", 0.2f);
+            InnerRotation = child.Attr("innerRotation", "0.002");
+            OuterRotation = child.Attr("outerRotation", "0.2");
             RotationExponent = MathHelper.Max(child.AttrFloat("rotationExponent", 2f), 1f);
 
             HasBackgroundColor = child.AttrBool("hasBackgroundColor", true);
             Additive = child.AttrBool("additive", false);
-            BufferAlpha = child.AttrFloat("alpha", 1f);
+            Alpha = child.Attr("alpha", "1");
             ZoomBehavior = (ZoomBehaviors)child.AttrInt("zoomBehavior", 0);
         }
     }
@@ -207,7 +218,9 @@ public class CloudscapeDynamic : Backdrop
 
     private ChroniaColor sky;
 
-    private readonly Vector2 offset, parallax;
+    private readonly SelectiveMathExpression innerRadius, outerRadius;
+    private readonly SelectiveMathExpression offsetX, offsetY, deltaOffsetX, deltaOffsetY;
+    private readonly SelectiveMathExpression parallaxX, parallaxY;
 
     private bool lightning;
     private float lightningMinDelay, lightningMaxDelay;
@@ -216,7 +229,7 @@ public class CloudscapeDynamic : Backdrop
     private ChroniaColor[] lightningColors;
     private ChroniaColor lightningFlashColor;
 
-    private readonly float innerRotation, outerRotation;
+    private readonly SelectiveMathExpression innerRotation, outerRotation;
     private readonly float rotationExponent;
 
     private readonly BlendState blend;
@@ -228,7 +241,7 @@ public class CloudscapeDynamic : Backdrop
 
     private readonly ChroniaColor[] colors;
     private readonly Color[] colorBufferData;
-    private readonly float BufferAlpha;
+    private readonly SelectiveMathExpression alpha;
 
     private readonly ZoomBehaviors ZoomBehavior;
 
@@ -250,8 +263,16 @@ public class CloudscapeDynamic : Backdrop
             ? BlendState.Additive
             : BlendState.AlphaBlend;
 
-        offset = options.Offset;
-        parallax = options.Parallax;
+        innerRadius = new(options.InnerRadius, 40f, new Clamper.Float(10f, float.MaxValue));
+        outerRadius = new(options.OuterRadius, 400f);
+
+        offsetX = new(options.OffsetX);
+        offsetY = new(options.OffsetY);
+        deltaOffsetX = new(options.DeltaOffsetX);
+        deltaOffsetY = new(options.DeltaOffsetY);
+
+        parallaxX = new(options.ParallaxX);
+        parallaxY = new(options.ParallaxY);
 
         lightning = options.Lightning;
         lightningMinDelay = options.LightningMinDelay;
@@ -262,11 +283,11 @@ public class CloudscapeDynamic : Backdrop
         lightningColors = options.LightningColors;
         lightningFlashColor = options.LightningFlashColor;
 
-        innerRotation = options.InnerRotation;
-        outerRotation = options.OuterRotation;
+        innerRotation = new(options.InnerRotation);
+        outerRotation = new(options.OuterRotation);
         rotationExponent = options.RotationExponent;
 
-        BufferAlpha = options.BufferAlpha;
+        alpha = new(options.Alpha, 1f, new Clamper.Float(0f, 1f));
         ZoomBehavior = options.ZoomBehavior;
 
         Calc.PushRandom(options.Seed);
@@ -278,8 +299,8 @@ public class CloudscapeDynamic : Backdrop
 
         int count = options.Count;
 
-        float a = MathHelper.Min(options.InnerRadius, options.OuterRadius);
-        float b = MathHelper.Max(options.InnerRadius, options.OuterRadius);
+        float a = MathHelper.Min(innerRadius.Value, outerRadius.Value);
+        float b = MathHelper.Max(innerRadius.Value, outerRadius.Value);
         float d = b - a;
 
         short id = 0; // cloud ID for color lookup
@@ -472,7 +493,12 @@ public class CloudscapeDynamic : Backdrop
         var zoom = nonVanillaZoom ? level.Zoom : 1f;
         var cameraZoomOutOffset = new Vector2(160f / zoom - 160f, 90f / zoom - 90f);
 
-        var translate = offset - (camera.Position + cameraZoomOutOffset) * parallax;
+        var offset = new Vector2(offsetX.Value, offsetY.Value);
+        var parallax = new Vector2(parallaxX.Value, parallaxY.Value);
+        var deltaOffset = new Vector2(deltaOffsetX.Value, deltaOffsetY.Value);
+
+        // deltaOffset 作用在视差计算之后的最终位置，不参与视差
+        var translate = offset - (camera.Position + cameraZoomOutOffset) * parallax + deltaOffset;
 
         // assuming that GameplayBuffers.Level is the buffer the styleground is being rendered to is wrong.
         // in some cases, (with styleground masks for instance), the backdrop is redirected to be rendered onto another buffer.
@@ -505,8 +531,8 @@ public class CloudscapeDynamic : Backdrop
             ZoomBehaviors.StaySame => translate,
             _ => translate,
         });
-        parameters["inner_rotation"].SetValue(innerRotation);
-        parameters["outer_rotation"].SetValue(outerRotation);
+        parameters["inner_rotation"].SetValue(innerRotation.Value);
+        parameters["outer_rotation"].SetValue(outerRotation.Value);
         parameters["rotation_exponent"].SetValue(rotationExponent);
         parameters["time"].SetValue(age);
         parameters["dimensions"].SetValue(new Vector2(buffer.Width, buffer.Height));
@@ -526,13 +552,14 @@ public class CloudscapeDynamic : Backdrop
         Engine.Instance.GraphicsDevice.SetRenderTarget(rt);
 
         Renderer.StartSpritebatch(blend);
+        Color bufferTint = ChroniaColor.White.Parsed(alpha.Value);
         switch (ZoomBehavior)
         {
             case ZoomBehaviors.StaySame:
-                Draw.SpriteBatch.Draw(buffer, Vector2.Zero, null, ChroniaColor.White.Parsed(BufferAlpha), 0f, Vector2.Zero, 1f / zoom, SpriteEffects.None, 0f);
+                Draw.SpriteBatch.Draw(buffer, Vector2.Zero, null, bufferTint, 0f, Vector2.Zero, 1f / zoom, SpriteEffects.None, 0f);
                 break;
             case ZoomBehaviors.Adjust:
-                Draw.SpriteBatch.Draw(buffer, Vector2.Zero, ChroniaColor.White.Parsed(BufferAlpha));
+                Draw.SpriteBatch.Draw(buffer, Vector2.Zero, bufferTint);
                 break;
         }
         Renderer.EndSpritebatch();
