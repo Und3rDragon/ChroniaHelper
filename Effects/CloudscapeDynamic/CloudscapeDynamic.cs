@@ -236,7 +236,16 @@ public class CloudscapeDynamic : Backdrop
 
     // 变化检测数值
     private const float deltaRadiusThreshold = 0.5f;
+    private const float deltaRotationThreshold = 0.000001f;
     private float deltaTimeThreshold => 0.5f * Engine.DeltaTime;
+
+    // 一次性布局：每朵云属于哪个环、用哪张贴图、相对圆心的角度；重建时只改远近不改角度
+    private struct CloudSlot
+    {
+        public short Ring;
+        public short Texture;
+        public float Angle;
+    }
 
     private readonly Options options;
 
@@ -250,6 +259,13 @@ public class CloudscapeDynamic : Backdrop
 
     private float builtInnerRadius, builtOuterRadius;
     private float nextRebuildTime;
+
+    private CloudSlot[] slots;
+
+    // 各环已经"还清"的旋转角度：旋转速度变化时折算进顶点角度，避免画面瞬移
+    private readonly float[] ringAngle;
+    private float bakedTime;
+    private float lastInnerRotation, lastOuterRotation;
     private readonly SelectiveMathExpression alpha;
 
     private readonly ZoomBehaviors ZoomBehavior;
@@ -301,6 +317,10 @@ public class CloudscapeDynamic : Backdrop
 
         this.options = options;
 
+        ringAngle = new float[options.Count];
+        lastInnerRotation = innerRotation.Value;
+        lastOuterRotation = outerRotation.Value;
+
         Build(innerRadius.Value, outerRadius.Value);
     }
 
@@ -312,81 +332,78 @@ public class CloudscapeDynamic : Backdrop
         builtInnerRadius = inner;
         builtOuterRadius = outer;
 
-        mesh?.Dispose();
-        mesh = new();
-
-        List<WarpedCloud> clouds = new();
-        List<Ring> rings = new();
-
-        int count = options.Count;
-
         float a = MathHelper.Min(inner, outer);
         float b = MathHelper.Max(inner, outer);
         float d = b - a;
 
-        Calc.PushRandom(options.Seed);
+        if (slots is null)
+            GenerateSlots(a, d);
 
-        short id = 0; // cloud ID for color lookup
+        mesh?.Dispose();
+        mesh = new();
 
-        // ring iteration
-        for (short r = 0; r < count; r++)
+        int count = options.Count;
+
+        List<WarpedCloud> clouds = new();
+        List<Ring> rings = new();
+
+        List<WarpedCloud> cloudsInRing = new();
+        short currentRing = -1;
+
+        for (int i = 0; i < slots.Length; i++)
         {
-            float percent = (float) r / count;
+            CloudSlot slot = slots[i];
+            float percent = (float) slot.Ring / count;
 
-            ChroniaColor color = ChroniaColorUtils.ColorArrayLerp(percent * (options.Colors.Length - 1), options.Colors);
-            float radius = a + (d * percent);
-            float density = MathHelper.Lerp(options.InnerDensity, options.OuterDensity, percent);
-
-            if (density == 0)
-                continue;
-
-            List<WarpedCloud> cloudsInRing = new();
-
-            float rotation = Calc.Random.NextFloat(MathHelper.TwoPi);
-
-            // cloud iteration
-            float angle = 0f;
-            while (angle < MathHelper.TwoPi)
+            if (slot.Ring != currentRing)
             {
-                WarpedCloud cloud = new(this, color);
-                clouds.Add(cloud);
-                cloudsInRing.Add(cloud);
+                if (cloudsInRing.Count > 0)
+                    rings.Add(new((float) currentRing / count, cloudsInRing.ToArray()));
 
-                int index = mesh.VertexCount;
-
-                MTexture texture = Calc.Random.Choose(cloudTextures);
-                float halfHeight = texture.Height / 2f;
-
-                float centralAngle = texture.Width / radius;
-                float step = centralAngle / LEVEL_OF_DETAIL;
-
-                for (int i = 0; i < LEVEL_OF_DETAIL; i++)
-                {
-                    float th = rotation + angle + (step * i);
-
-                    // custom vertices hold polar coordinates. cartesian coordinates are computed in the shader.
-                    float uvx = MathHelper.Lerp(texture.LeftUV, texture.RightUV, (float) i / (LEVEL_OF_DETAIL - 1));
-                    CloudscapeVertex closer = new(th, radius - halfHeight, new(uvx, texture.TopUV), id, r);
-                    CloudscapeVertex farther = new(th, radius + halfHeight, new(uvx, texture.BottomUV), id, r);
-                    mesh.AddVertices(closer, farther);
-
-                    if (i != LEVEL_OF_DETAIL - 1)
-                    {
-                        int o = index + (i * 2);
-                        mesh.AddTriangle(o + 0, o + 1, o + 2);
-                        mesh.AddTriangle(o + 1, o + 2, o + 3);
-                    }
-                }
-
-                ++id;
-                angle += centralAngle / density;
+                cloudsInRing = new();
+                currentRing = slot.Ring;
             }
 
-            // add ring to regroup clouds
-            rings.Add(new(percent, cloudsInRing.ToArray()));
+            ChroniaColor color = ChroniaColorUtils.ColorArrayLerp(percent * (options.Colors.Length - 1), options.Colors);
+
+            float radius = a + (d * percent);
+
+            MTexture texture = cloudTextures[slot.Texture];
+            float halfHeight = texture.Height / 2f;
+
+            // 角度宽度按像素宽度换算，半径变化时每朵云在屏幕上保持同样的宽窄，只有离圆心的距离改变
+            float halfAngle = texture.Width / 2f / radius;
+            float step = halfAngle * 2f / LEVEL_OF_DETAIL;
+            float startTh = slot.Angle + ringAngle[slot.Ring] - halfAngle;
+
+            WarpedCloud cloud = new(this, color);
+            clouds.Add(cloud);
+            cloudsInRing.Add(cloud);
+
+            int index = mesh.VertexCount;
+            short id = (short) i;
+
+            for (int j = 0; j < LEVEL_OF_DETAIL; j++)
+            {
+                float th = startTh + (step * j);
+
+                // custom vertices hold polar coordinates. cartesian coordinates are computed in the shader.
+                float uvx = MathHelper.Lerp(texture.LeftUV, texture.RightUV, (float) j / (LEVEL_OF_DETAIL - 1));
+                CloudscapeVertex closer = new(th, radius - halfHeight, new(uvx, texture.TopUV), id, slot.Ring);
+                CloudscapeVertex farther = new(th, radius + halfHeight, new(uvx, texture.BottomUV), id, slot.Ring);
+                mesh.AddVertices(closer, farther);
+
+                if (j != LEVEL_OF_DETAIL - 1)
+                {
+                    int o = index + (j * 2);
+                    mesh.AddTriangle(o + 0, o + 1, o + 2);
+                    mesh.AddTriangle(o + 1, o + 2, o + 3);
+                }
+            }
         }
 
-        Calc.PopRandom();
+        if (cloudsInRing.Count > 0)
+            rings.Add(new((float) currentRing / count, cloudsInRing.ToArray()));
 
         mesh.Bake();
 
@@ -399,16 +416,90 @@ public class CloudscapeDynamic : Backdrop
     }
 
     /// <summary>
-    /// 比较内外半径表达式的最新输出与上次烘焙使用的数值，只有真正变化并且已过重建间隔时才返回 true。
+    /// 生成一次性的云片布局（环号、贴图、角度）。<br/>
+    /// 之后所有重建都沿用这份布局，数值变化时云片不会重新洗牌。
     /// </summary>
-    /// <param name="inner">本次求值的内半径</param>
-    /// <param name="outer">本次求值的外半径</param>
-    private bool RadiusChanged(float inner, float outer)
+    private void GenerateSlots(float a, float d)
     {
-        bool changed = Math.Abs(inner - builtInnerRadius) >= deltaRadiusThreshold
-                    || Math.Abs(outer - builtOuterRadius) >= deltaRadiusThreshold;
+        List<CloudSlot> result = new();
 
-        if (!changed || age < nextRebuildTime)
+        int count = options.Count;
+
+        Calc.PushRandom(options.Seed);
+
+        for (short r = 0; r < count; r++)
+        {
+            float percent = (float) r / count;
+
+            float radius = a + (d * percent);
+            float density = MathHelper.Lerp(options.InnerDensity, options.OuterDensity, percent);
+
+            if (density == 0 || radius <= 0)
+                continue;
+
+            float rotation = Calc.Random.NextFloat(MathHelper.TwoPi);
+
+            float angle = 0f;
+
+            while (angle < MathHelper.TwoPi)
+            {
+                int texture = (int) (Calc.Random.NextFloat() * cloudTextures.Length);
+                MTexture tex = cloudTextures[texture];
+
+                result.Add(new CloudSlot
+                {
+                    Ring = r,
+                    Texture = (short) texture,
+                    Angle = rotation + angle
+                });
+
+                angle += (tex.Width / radius) / density;
+            }
+        }
+
+        Calc.PopRandom();
+
+        slots = result.ToArray();
+    }
+
+    /// <summary>
+    /// 某个环当前的旋转速度（弧度 / 秒），与 shader 里的算法保持一致。
+    /// </summary>
+    private float RingSpeed(float percent, float inner, float outer)
+    {
+        return (outer - inner) * (float) Math.Pow(Math.Abs(percent), rotationExponent) + inner;
+    }
+
+    /// <summary>
+    /// 旋转速度改变时，把各环到现在为止已经转过的角度折算进顶点角度，并把 shader 使用的时间归零，避免画面瞬移。
+    /// </summary>
+    private void RebaseRotation(float inner, float outer)
+    {
+        float local = age - bakedTime;
+
+        for (int r = 0; r < ringAngle.Length; r++)
+        {
+            float percent = (float) r / options.Count;
+            ringAngle[r] += RingSpeed(percent, lastInnerRotation, lastOuterRotation) * local;
+        }
+
+        bakedTime = age;
+        lastInnerRotation = inner;
+        lastOuterRotation = outer;
+    }
+
+    /// <summary>
+    /// 判断半径或旋转速度是否真的变化，并处理重建间隔。
+    /// </summary>
+    private bool RebuildNeeded(float inner, float outer, float innerRot, float outerRot)
+    {
+        bool radiusChanged = Math.Abs(inner - builtInnerRadius) >= deltaRadiusThreshold
+                          || Math.Abs(outer - builtOuterRadius) >= deltaRadiusThreshold;
+
+        bool rotationChanged = Math.Abs(innerRot - lastInnerRotation) >= deltaRotationThreshold
+                            || Math.Abs(outerRot - lastOuterRotation) >= deltaRotationThreshold;
+
+        if ((!radiusChanged && !rotationChanged) || age < nextRebuildTime)
             return false;
 
         nextRebuildTime = age + deltaTimeThreshold;
@@ -507,9 +598,14 @@ public class CloudscapeDynamic : Backdrop
 
         float inner = innerRadius.Value;
         float outer = outerRadius.Value;
+        float innerRot = innerRotation.Value;
+        float outerRot = outerRotation.Value;
 
-        if (RadiusChanged(inner, outer))
+        if (RebuildNeeded(inner, outer, innerRot, outerRot))
+        {
+            RebaseRotation(innerRot, outerRot);
             Build(inner, outer);
+        }
 
         // calculate colors once for each cloud, and store them in the color buffer texture.
         // it will be sent to the gpu so it can be sampled, instead of changing the color of each vertex (old & slow method)
@@ -574,7 +670,8 @@ public class CloudscapeDynamic : Backdrop
         parameters["color_texture"].SetValue(colorBuffer);
 
         // rotation is calculated in the shader, since we're only doing one draw call now.
-        parameters["ring_count"].SetValue(rings.Length);
+        // 用环的总数而不是实际建出来的环数，保证 shader 里的 percent 与 RingSpeed 的算法一致
+        parameters["ring_count"].SetValue(options.Count);
         parameters["color_buffer_size"].SetValue(colorBuffer.Width);
         parameters["offset"].SetValue(ZoomBehavior switch
         {
@@ -585,7 +682,7 @@ public class CloudscapeDynamic : Backdrop
         parameters["inner_rotation"].SetValue(innerRotation.Value);
         parameters["outer_rotation"].SetValue(outerRotation.Value);
         parameters["rotation_exponent"].SetValue(rotationExponent);
-        parameters["time"].SetValue(age);
+        parameters["time"].SetValue(age - bakedTime);
         parameters["dimensions"].SetValue(new Vector2(buffer.Width, buffer.Height));
 
         var technique = cloudShader.Techniques[0];
