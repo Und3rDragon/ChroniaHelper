@@ -236,7 +236,7 @@ public class CloudscapeDynamic : Backdrop
 
     // 变化检测数值
     private const float deltaRadiusThreshold = 0.5f;
-    private const float deltaTimeThreshold = 0.05f;
+    private float deltaTimeThreshold => 0.5f * Engine.DeltaTime;
 
     private readonly Options options;
 

@@ -480,6 +480,9 @@ public class Refill : Entity
     public override void Update()
     {
         base.Update();
+
+        ExA.Tag("Added for eevee-adapt purposes");
+        centerPosition = Position;
         
         if (connectTag.IsNotNullOrEmpty())
         {
