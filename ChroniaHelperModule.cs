@@ -6,6 +6,7 @@ using Celeste.Mod.Helpers;
 using Celeste.Mod.Meta;
 using ChroniaHelper.Components;
 using ChroniaHelper.Cores;
+using ChroniaHelper.Effects.CloudscapeDynamic;
 using ChroniaHelper.Imports;
 using ChroniaHelper.Modules;
 using ChroniaHelper.Settings;
@@ -135,6 +136,8 @@ public class ChroniaHelperModule : EverestModule
         
         LoadingManager.Unload();
 
+        CloudscapeDynamic.Unload();
+
         On.Celeste.Celeste.OnExiting -= OnGameExiting;
 
         Everest.Events.LevelLoader.OnLoadingThread -= LevelLoader_OnLoadingThread;
@@ -145,6 +148,11 @@ public class ChroniaHelperModule : EverestModule
         IL.Celeste.AreaData.Load -= HookAreaDataLoad;
 
         Everest.Events.Level.OnExit -= OnLevelExit;
+    }
+
+    public override void LoadContent(bool firstLoad)
+    {
+        CloudscapeDynamic.LoadContent();
     }
 
     private static bool IsFromHelpers(ModAsset asset)
