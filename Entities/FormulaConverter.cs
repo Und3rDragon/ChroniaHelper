@@ -139,6 +139,6 @@ public class FormulaConverter : GeneralSetupController
             return timerSlider.GetSlider();
         }
 
-        return MaP.level?.Session.GetSlider(variable) ?? 0f;
+        return MaP.level?.Session?.GetSlider(variable) ?? 0f;
     }
 }

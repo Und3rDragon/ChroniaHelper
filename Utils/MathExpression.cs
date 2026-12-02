@@ -84,7 +84,7 @@ public static class MathExpression
         }
         if (variable == "time" || variable == "Time") 
         {
-            return (new DateTime(MaP.level?.Session.Time ?? 0) - new DateTime(0)).TotalMilliseconds / 1000; // double
+            return (new DateTime(MaP.level?.Session?.Time ?? 0) - new DateTime(0)).TotalMilliseconds / 1000; // double
         }
         if (new string[] { "playerX", "playerx", "player_x"}.Contains(variable))
         {
@@ -123,7 +123,7 @@ public static class MathExpression
             return 0;
         }
 
-        return MaP.level?.Session.GetSlider(variable) ?? 0.0;
+        return MaP.level?.Session?.GetSlider(variable) ?? 0.0;
     }
 }
 
