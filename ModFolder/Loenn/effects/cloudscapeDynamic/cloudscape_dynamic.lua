@@ -37,9 +37,10 @@ return {
         lightningColors = {
             fieldType = "list_scroll",
             elementSeparator = ",",
-            elementDefault = "ffffff",
+            elementDefault = "ffffffff",
             elementOptions = {
-                fieldType = "color"
+                fieldType = "color",
+                useAlpha = true,
             }
         },
         lightningFlashColor = {
@@ -77,7 +78,11 @@ return {
             maximumValue = 1.0
         },
         zoomBehavior = {
-            options = { "StaySame", "Adjust" },
+            fieldType = "integer",
+            options = { 
+                "StaySame", 
+                "Adjust" 
+            },
             editable = false
         }
     },
@@ -89,8 +94,8 @@ return {
         outerRadius = 400.0,
         rings = 24,
         lightning = false,
-        lightningColors = "384bc8,7a50d0,c84ddd,3397e2",
-        lightningFlashColor = "ffffff",
+        lightningColors = "384bc8ff,7a50d0ff,c84dddff,3397e2ff",
+        lightningFlashColor = "ffffffff",
         lightningMinDelay = 5.0,
         lightningMaxDelay = 40.0,
         lightningMinDuration = 0.5,
@@ -108,6 +113,6 @@ return {
         hasBackgroundColor = true,
         additive = false,
         alpha = 1.0,
-        zoomBehavior = "StaySame"
+        zoomBehavior = 0
     }
 }

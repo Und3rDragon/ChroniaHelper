@@ -1,6 +1,5 @@
 ﻿using Celeste.Mod.Backdrops;
 using Celeste.Mod.Core;
-using ChroniaHelper.Utils;
 using ChroniaHelper.Utils.CloudscapeDynamic;
 using Microsoft.Xna.Framework.Graphics;
 using System.Collections.Generic;
@@ -36,13 +35,13 @@ public class CloudscapeDynamic : Backdrop
     {
         public int Seed { get; } = 0;
 
-        public Color[] Colors { get; } = new[]
+        public ChroniaColor[] Colors { get; } = new[]
         {
-            CloudscapeColor.HexToColorWithAlphaNonPremultiplied("6d8adaff"),
-            CloudscapeColor.HexToColorWithAlphaNonPremultiplied("aea0c1ff"),
-            CloudscapeColor.HexToColorWithAlphaNonPremultiplied("d9cbbcff"),
+            ChroniaColorUtils.ParseHex("6d8adaff"),
+            ChroniaColorUtils.ParseHex("aea0c1ff"),
+            ChroniaColorUtils.ParseHex("d9cbbcff"),
         };
-        public Color Sky { get; } = CloudscapeColor.HexToColorWithAlphaNonPremultiplied("4f9af7ff");
+        public ChroniaColor Sky { get; } = ChroniaColorUtils.ParseHex("4f9af7ff");
 
         public float InnerRadius { get; } = 40.0f;
         public float OuterRadius { get; } = 400.0f;
@@ -50,14 +49,14 @@ public class CloudscapeDynamic : Backdrop
 
         public bool Lightning { get; } = false;
 
-        public Color[] LightningColors { get; } = new[]
+        public ChroniaColor[] LightningColors { get; } = new[]
         {
-            Calc.HexToColor("384bc8"),
-            Calc.HexToColor("7a50d0"),
-            Calc.HexToColor("c84ddd"),
-            Calc.HexToColor("3397e2"),
+            ChroniaColorUtils.ParseHex("384bc8ff"),
+            ChroniaColorUtils.ParseHex("7a50d0ff"),
+            ChroniaColorUtils.ParseHex("c84dddff"),
+            ChroniaColorUtils.ParseHex("3397e2ff"),
         };
-        public Color LightningFlashColor { get; } = Color.White;
+        public ChroniaColor LightningFlashColor { get; } = ChroniaColor.White;
 
         public float LightningMinDelay { get; } = 5.0f;
         public float LightningMaxDelay { get; } = 40.0f;
@@ -88,9 +87,9 @@ public class CloudscapeDynamic : Backdrop
 
             Colors = child.Attr("colors", "6d8adaff,aea0c1ff,d9cbbcff")
                           .Split(',')
-                          .Select(str => CloudscapeColor.HexToColorWithAlphaNonPremultiplied(str.Trim()))
+                          .Select(str => ChroniaColorUtils.ParseHex(str))
                           .ToArray();
-            Sky = CloudscapeColor.HexToColorWithAlphaNonPremultiplied(child.Attr("bgColor", "4f9af7ff").Trim());
+            Sky = ChroniaColorUtils.ParseHex(child.Attr("bgColor", "4f9af7ff"));
 
             InnerRadius = MathHelper.Max(child.AttrFloat("innerRadius", 40f), 10);
             OuterRadius = child.AttrFloat("outerRadius", 400f);
@@ -99,9 +98,9 @@ public class CloudscapeDynamic : Backdrop
             Lightning = child.AttrBool("lightning", false);
             LightningColors = child.Attr("lightningColors", "384bc8,7a50d0,c84ddd,3397e2")
                                    .Split(',')
-                                   .Select(str => Calc.HexToColor(str.Trim()))
+                                   .Select(str => ChroniaColorUtils.ParseHex(str))
                                    .ToArray();
-            LightningFlashColor = Calc.HexToColor(child.Attr("lightningFlashColor", "ffffff").Trim());
+            LightningFlashColor = ChroniaColorUtils.ParseHex(child.Attr("lightningFlashColor", "ffffff"));
 
             LightningMinDelay = MathHelper.Max(child.AttrFloat("lightningMinDelay", 5.0f), 0);
             LightningMaxDelay = MathHelper.Max(child.AttrFloat("lightningMaxDelay", 40.0f), 0);
@@ -121,7 +120,7 @@ public class CloudscapeDynamic : Backdrop
             HasBackgroundColor = child.AttrBool("hasBackgroundColor", true);
             Additive = child.AttrBool("additive", false);
             BufferAlpha = child.AttrFloat("alpha", 1f);
-            ZoomBehavior = child.AttrEnum("zoomBehavior", ZoomBehaviors.StaySame);
+            ZoomBehavior = (ZoomBehaviors)child.AttrInt("zoomBehavior", 0);
         }
     }
 
@@ -129,8 +128,8 @@ public class CloudscapeDynamic : Backdrop
     {
         private readonly CloudscapeDynamic parent;
 
-        public Color IdleColor { get; set; }
-        private Color targetColorA, targetColorB, flashColor;
+        public ChroniaColor IdleColor { get; set; }
+        private ChroniaColor targetColorA, targetColorB, flashColor;
 
         private float timer = 0f;
         private float flashDuration = 1f, flashTimer = 0f;
@@ -138,25 +137,25 @@ public class CloudscapeDynamic : Backdrop
 
         private float oldPercent;
 
-        private Color color;
+        private ChroniaColor color;
 
-        public WarpedCloud(CloudscapeDynamic parent, Color idleColor)
+        public WarpedCloud(CloudscapeDynamic parent, ChroniaColor idleColor)
         {
             this.parent = parent;
             IdleColor = color = idleColor;
             timer = Calc.Random.Range(parent.lightningMinDelay, parent.lightningMaxDelay) * Calc.Random.NextFloat();
         }
 
-        public Color CalculateColor(bool force = false)
+        public ChroniaColor CalculateColor(bool force = false)
         {
             float percent = flashTimer / flashDuration;
             if (oldPercent == percent && !force)
                 return color;
 
             float sin = ((float) Math.Sin(percent * 10) + 1) / 2f;
-            Color target = Color.Lerp(targetColorA, targetColorB, sin);
-            Color lightning = Color.Lerp(IdleColor, target, Ease.BounceIn(percent) * (1 - Ease.CubeIn(percent)));
-            color = intensity > 0 ? Color.Lerp(lightning, flashColor, intensity * Ease.ExpoIn(percent)) : lightning;
+            ChroniaColor target = ChroniaColorUtils.Lerp(targetColorA, targetColorB, sin);
+            ChroniaColor lightning = ChroniaColorUtils.Lerp(IdleColor, target, Ease.BounceIn(percent) * (1 - Ease.CubeIn(percent)));
+            color = intensity > 0 ? ChroniaColorUtils.Lerp(lightning, flashColor, intensity * Ease.ExpoIn(percent)) : lightning;
 
             oldPercent = percent;
 
@@ -174,8 +173,8 @@ public class CloudscapeDynamic : Backdrop
                     flashColor = parent.lightningFlashColor;
                     flashTimer = flashDuration = Calc.Random.Range(parent.lightningMinDuration, parent.lightningMaxDuration);
                     intensity = CoreModule.Settings.AllowLightning ? parent.lightningIntensity * Ease.CubeIn(Calc.Random.NextFloat()) : 0;
-                    targetColorA = ColorUtils.ColorArrayLerp(Calc.Random.NextFloat() * (parent.lightningColors.Length - 1), parent.lightningColors);
-                    targetColorB = ColorUtils.ColorArrayLerp(Calc.Random.NextFloat() * (parent.lightningColors.Length - 1), parent.lightningColors);
+                    targetColorA = ChroniaColorUtils.ColorArrayLerp(Calc.Random.NextFloat() * (parent.lightningColors.Length - 1), parent.lightningColors);
+                    targetColorB = ChroniaColorUtils.ColorArrayLerp(Calc.Random.NextFloat() * (parent.lightningColors.Length - 1), parent.lightningColors);
                 }
             }
 
@@ -195,7 +194,7 @@ public class CloudscapeDynamic : Backdrop
             this.clouds = clouds;
         }
 
-        public void ApplyIdleColor(Color color, Color[] array)
+        public void ApplyIdleColor(ChroniaColor color, ChroniaColor[] array)
         {
             for (int i = 0; i < clouds.Length; i++)
             {
@@ -206,7 +205,7 @@ public class CloudscapeDynamic : Backdrop
         }
     }
 
-    private Color sky;
+    private ChroniaColor sky;
 
     private readonly Vector2 offset, parallax;
 
@@ -214,8 +213,8 @@ public class CloudscapeDynamic : Backdrop
     private float lightningMinDelay, lightningMaxDelay;
     private float lightningMinDuration, lightningMaxDuration;
     private float lightningIntensity;
-    private Color[] lightningColors;
-    private Color lightningFlashColor;
+    private ChroniaColor[] lightningColors;
+    private ChroniaColor lightningFlashColor;
 
     private readonly float innerRotation, outerRotation;
     private readonly float rotationExponent;
@@ -227,7 +226,8 @@ public class CloudscapeDynamic : Backdrop
     private readonly WarpedCloud[] clouds;
     private readonly Ring[] rings;
 
-    private readonly Color[] colors;
+    private readonly ChroniaColor[] colors;
+    private readonly Color[] colorBufferData;
     private readonly float BufferAlpha;
 
     private readonly ZoomBehaviors ZoomBehavior;
@@ -244,7 +244,7 @@ public class CloudscapeDynamic : Backdrop
 
         sky = options.HasBackgroundColor
             ? options.Sky
-            : Color.Transparent;
+            : new ChroniaColor(Color.Transparent, 0f);
 
         blend = options.Additive
             ? BlendState.Additive
@@ -289,7 +289,7 @@ public class CloudscapeDynamic : Backdrop
         {
             float percent = (float) r / count;
 
-            Color color = ColorUtils.ColorArrayLerp(percent * (options.Colors.Length - 1), options.Colors);
+            ChroniaColor color = ChroniaColorUtils.ColorArrayLerp(percent * (options.Colors.Length - 1), options.Colors);
             float radius = a + (d * percent);
             float density = MathHelper.Lerp(options.InnerDensity, options.OuterDensity, percent);
 
@@ -348,7 +348,8 @@ public class CloudscapeDynamic : Backdrop
         this.rings = rings.ToArray();
 
         EnsureValidColorBuffer();
-        colors = new Color[this.clouds.Length];
+        colors = new ChroniaColor[this.clouds.Length];
+        colorBufferData = new Color[this.clouds.Length];
 
         Calc.PopRandom();
     }
@@ -395,14 +396,14 @@ public class CloudscapeDynamic : Backdrop
     /// <param name="gradientFrom">内圈颜色</param>
     /// <param name="gradientTo">外圈颜色</param>
     /// <param name="lerp">两者的插值比例</param>
-    public void ConfigureColors(Color bg, Color[] gradientFrom, Color[] gradientTo, float lerp)
+    public void ConfigureColors(ChroniaColor bg, ChroniaColor[] gradientFrom, ChroniaColor[] gradientTo, float lerp)
     {
         sky = bg;
         foreach (Ring ring in rings)
         {
-            Color from = ColorUtils.ColorArrayLerp(ring.Lerp * (gradientFrom.Length - 1), gradientFrom);
-            Color to = ColorUtils.ColorArrayLerp(ring.Lerp * (gradientTo.Length - 1), gradientTo);
-            ring.ApplyIdleColor(Color.Lerp(from, to, lerp), colors);
+            ChroniaColor from = ChroniaColorUtils.ColorArrayLerp(ring.Lerp * (gradientFrom.Length - 1), gradientFrom);
+            ChroniaColor to = ChroniaColorUtils.ColorArrayLerp(ring.Lerp * (gradientTo.Length - 1), gradientTo);
+            ring.ApplyIdleColor(ChroniaColorUtils.Lerp(from, to, lerp), colors);
         }
     }
 
@@ -411,7 +412,7 @@ public class CloudscapeDynamic : Backdrop
     /// </summary>
     public void ConfigureLightning(
         bool enable,
-        Color[] lightningColors, Color lightningFlashColor,
+        ChroniaColor[] lightningColors, ChroniaColor lightningFlashColor,
         float lightningMinDelay, float lightningMaxDelay,
         float lightningMinDuration, float lightningMaxDuration,
         float lightningIntensity)
@@ -453,7 +454,11 @@ public class CloudscapeDynamic : Backdrop
         base.BeforeRender(scene);
 
         EnsureValidColorBuffer();
-        colorBuffer.SetData(colors);
+
+        for (int i = 0; i < colors.Length; i++)
+            colorBufferData[i] = colors[i].Parsed();
+
+        colorBuffer.SetData(colorBufferData);
     }
 
     public override void Render(Scene scene)
@@ -481,7 +486,7 @@ public class CloudscapeDynamic : Backdrop
         var buffer = EnsureValidBuffer();
 
         Engine.Graphics.GraphicsDevice.SetRenderTarget(buffer);
-        Engine.Graphics.GraphicsDevice.Clear(sky);
+        Engine.Graphics.GraphicsDevice.Clear(sky.Parsed());
         Engine.Graphics.GraphicsDevice.BlendState = BlendState.AlphaBlend;
         Engine.Graphics.GraphicsDevice.RasterizerState = RasterizerState.CullNone;
 
@@ -524,10 +529,10 @@ public class CloudscapeDynamic : Backdrop
         switch (ZoomBehavior)
         {
             case ZoomBehaviors.StaySame:
-                Draw.SpriteBatch.Draw(buffer, Vector2.Zero, null, Color.White * BufferAlpha, 0f, Vector2.Zero, 1f / zoom, SpriteEffects.None, 0f);
+                Draw.SpriteBatch.Draw(buffer, Vector2.Zero, null, ChroniaColor.White.Parsed(BufferAlpha), 0f, Vector2.Zero, 1f / zoom, SpriteEffects.None, 0f);
                 break;
             case ZoomBehaviors.Adjust:
-                Draw.SpriteBatch.Draw(buffer, Vector2.Zero, Color.White * BufferAlpha);
+                Draw.SpriteBatch.Draw(buffer, Vector2.Zero, ChroniaColor.White.Parsed(BufferAlpha));
                 break;
         }
         Renderer.EndSpritebatch();
