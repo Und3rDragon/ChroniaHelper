@@ -234,13 +234,22 @@ public class CloudscapeDynamic : Backdrop
 
     private readonly BlendState blend;
 
-    private Texture2D colorBuffer;
-    private readonly Mesh<CloudscapeVertex> mesh;
-    private readonly WarpedCloud[] clouds;
-    private readonly Ring[] rings;
+    // 变化检测数值
+    private const float deltaRadiusThreshold = 0.5f;
+    private const float deltaTimeThreshold = 0.05f;
 
-    private readonly ChroniaColor[] colors;
-    private readonly Color[] colorBufferData;
+    private readonly Options options;
+
+    private Texture2D colorBuffer;
+    private Mesh<CloudscapeVertex> mesh;
+    private WarpedCloud[] clouds;
+    private Ring[] rings;
+
+    private ChroniaColor[] colors;
+    private Color[] colorBufferData;
+
+    private float builtInnerRadius, builtOuterRadius;
+    private float nextRebuildTime;
     private readonly SelectiveMathExpression alpha;
 
     private readonly ZoomBehaviors ZoomBehavior;
@@ -290,8 +299,20 @@ public class CloudscapeDynamic : Backdrop
         alpha = new(options.Alpha, 1f, new Clamper.Float(0f, 1f));
         ZoomBehavior = options.ZoomBehavior;
 
-        Calc.PushRandom(options.Seed);
+        this.options = options;
 
+        Build(innerRadius.Value, outerRadius.Value);
+    }
+
+    /// <summary>
+    /// 按内外半径烘焙云层网格并重建颜色缓冲。
+    /// </summary>
+    private void Build(float inner, float outer)
+    {
+        builtInnerRadius = inner;
+        builtOuterRadius = outer;
+
+        mesh?.Dispose();
         mesh = new();
 
         List<WarpedCloud> clouds = new();
@@ -299,9 +320,11 @@ public class CloudscapeDynamic : Backdrop
 
         int count = options.Count;
 
-        float a = MathHelper.Min(innerRadius.Value, outerRadius.Value);
-        float b = MathHelper.Max(innerRadius.Value, outerRadius.Value);
+        float a = MathHelper.Min(inner, outer);
+        float b = MathHelper.Max(inner, outer);
         float d = b - a;
+
+        Calc.PushRandom(options.Seed);
 
         short id = 0; // cloud ID for color lookup
 
@@ -363,6 +386,8 @@ public class CloudscapeDynamic : Backdrop
             rings.Add(new(percent, cloudsInRing.ToArray()));
         }
 
+        Calc.PopRandom();
+
         mesh.Bake();
 
         this.clouds = clouds.ToArray();
@@ -371,14 +396,34 @@ public class CloudscapeDynamic : Backdrop
         EnsureValidColorBuffer();
         colors = new ChroniaColor[this.clouds.Length];
         colorBufferData = new Color[this.clouds.Length];
+    }
 
-        Calc.PopRandom();
+    /// <summary>
+    /// 比较内外半径表达式的最新输出与上次烘焙使用的数值，只有真正变化并且已过重建间隔时才返回 true。
+    /// </summary>
+    /// <param name="inner">本次求值的内半径</param>
+    /// <param name="outer">本次求值的外半径</param>
+    private bool RadiusChanged(float inner, float outer)
+    {
+        bool changed = Math.Abs(inner - builtInnerRadius) >= deltaRadiusThreshold
+                    || Math.Abs(outer - builtOuterRadius) >= deltaRadiusThreshold;
+
+        if (!changed || age < nextRebuildTime)
+            return false;
+
+        nextRebuildTime = age + deltaTimeThreshold;
+        return true;
     }
 
     private void EnsureValidColorBuffer()
     {
-        if (colorBuffer is null || colorBuffer.IsDisposed)
-            colorBuffer = new(Engine.Graphics.GraphicsDevice, clouds.Length, 1);
+        int width = Math.Max(clouds.Length, 1);
+
+        if (colorBuffer is null || colorBuffer.IsDisposed || colorBuffer.Width != width)
+        {
+            colorBuffer?.Dispose();
+            colorBuffer = new(Engine.Graphics.GraphicsDevice, width, 1);
+        }
     }
 
     private VirtualRenderTarget EnsureValidBuffer()
@@ -459,6 +504,12 @@ public class CloudscapeDynamic : Backdrop
             return;
 
         age += Engine.DeltaTime;
+
+        float inner = innerRadius.Value;
+        float outer = outerRadius.Value;
+
+        if (RadiusChanged(inner, outer))
+            Build(inner, outer);
 
         // calculate colors once for each cloud, and store them in the color buffer texture.
         // it will be sent to the gpu so it can be sampled, instead of changing the color of each vertex (old & slow method)
