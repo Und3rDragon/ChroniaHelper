@@ -87,4 +87,13 @@ public class RefillWall : Refill
         }
     }
 
+    public override void Update()
+    {
+        base.Update();
+
+        ExA.Tag("Added for eevee-adapt purposes");
+        Vector2 centerPosition = base.Collider.Center;
+        base.centerPosition = base.Position + centerPosition;
+    }
+
 }

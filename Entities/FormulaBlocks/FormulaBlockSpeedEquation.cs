@@ -142,6 +142,6 @@ public class FormulaBlockSpeedEquation : GroupedBaseSolid
             return elapsed;
         }
         
-        return MaP.level?.Session.GetSlider(variable) ?? 0f;
+        return MaP.level?.Session?.GetSlider(variable) ?? 0f;
     }
 }

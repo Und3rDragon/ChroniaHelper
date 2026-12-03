@@ -1,4 +1,5 @@
-﻿using System.Diagnostics;
+﻿using ChroniaHelper.Settings;
+using System.Diagnostics;
 using System.Reflection.Emit;
 using YamlDotNet.Serialization;
 
@@ -31,6 +32,7 @@ public class ChroniaHelperSettings : EverestModuleSettings
         public Aligning aligning { get; set; } = Aligning.Middle;
     }
 
+    [ChroniaSubMenu("ChroniaHelper HUD")]
     [SettingSubMenu]
     public class StaminaDisplayer : CommonDisplayer
     {
@@ -39,6 +41,7 @@ public class ChroniaHelperSettings : EverestModuleSettings
 
     public StaminaDisplayer staminaMeterMenu { get; set; } = new();
 
+    [ChroniaSubMenu("ChroniaHelper HUD")]
     [SettingSubMenu]
     public class DashesDisplayer : CommonDisplayer
     {
@@ -47,6 +50,7 @@ public class ChroniaHelperSettings : EverestModuleSettings
 
     public DashesDisplayer dashesCounter { get; set; } = new();
 
+    [ChroniaSubMenu("ChroniaHelper HUD")]
     [SettingSubMenu]
     public class RealTimeClockDisplayer : CommonDisplayer
     {
@@ -55,6 +59,7 @@ public class ChroniaHelperSettings : EverestModuleSettings
 
     public RealTimeClockDisplayer realTimeClock { get; set; } = new();
 
+    [ChroniaSubMenu("ChroniaHelper HUD")]
     [SettingSubMenu]
     public class StateMachineDisplayer : CommonDisplayer
     {
@@ -63,6 +68,7 @@ public class ChroniaHelperSettings : EverestModuleSettings
 
     public StateMachineDisplayer stateMachineDisplayer { get; set; } = new();
 
+    [ChroniaSubMenu("ChroniaHelper HUD")]
     [SettingSubMenu]
     public class SpeedDisplayer : CommonDisplayer
     {
@@ -72,6 +78,7 @@ public class ChroniaHelperSettings : EverestModuleSettings
 
     public SpeedDisplayer speedDisplayer { get; set; } = new();
 
+    [ChroniaSubMenu("ChroniaHelper HUD")]
     [SettingSubMenu]
     public class PlayerSpriteDisplayer : CommonDisplayer
     {
@@ -80,6 +87,7 @@ public class ChroniaHelperSettings : EverestModuleSettings
     }
     public PlayerSpriteDisplayer playerSpriteDisplayer { get; set; } = new();
 
+    [ChroniaSubMenu("ChroniaHelper HUD")]
     [SettingSubMenu]
     public class PlayerPositionDisplayer : CommonDisplayer
     {
@@ -89,6 +97,7 @@ public class ChroniaHelperSettings : EverestModuleSettings
     }
     public PlayerPositionDisplayer playerPositionDisplayer { get; set; } = new();
 
+    [ChroniaSubMenu("ChroniaHelper HUD")]
     [SettingSubMenu]
     public class DeathsDisplayer : CommonDisplayer
     {
@@ -97,6 +106,7 @@ public class ChroniaHelperSettings : EverestModuleSettings
 
     public DeathsDisplayer deathsDisplayer { get; set; } = new();
 
+    [ChroniaSubMenu("ChroniaHelper HUD")]
     [SettingSubMenu]
     public class TotalDeathsDisplayer : CommonDisplayer
     {
@@ -105,6 +115,7 @@ public class ChroniaHelperSettings : EverestModuleSettings
 
     public TotalDeathsDisplayer totalDeathsDisplayer { get; set; } = new();
 
+    [ChroniaSubMenu("ChroniaHelper HUD")]
     [SettingSubMenu]
     public class SaveFileDeathsDisplayer : CommonDisplayer
     {
@@ -113,6 +124,7 @@ public class ChroniaHelperSettings : EverestModuleSettings
 
     public SaveFileDeathsDisplayer saveFileDeathsDisplayer { get; set; } = new();
 
+    [ChroniaSubMenu("ChroniaHelper HUD")]
     [SettingSubMenu]
     public class MapNameDisplayer : CommonDisplayer
     {
@@ -121,6 +133,7 @@ public class ChroniaHelperSettings : EverestModuleSettings
     }
     public MapNameDisplayer mapNameDisplayer { get; set; } = new();
 
+    [ChroniaSubMenu("ChroniaHelper HUD")]
     [SettingSubMenu]
     public class RoomNameDisplayer : CommonDisplayer
     {
@@ -128,6 +141,7 @@ public class ChroniaHelperSettings : EverestModuleSettings
     }
     public RoomNameDisplayer roomNameDisplayer { get; set; } = new();
 
+    [ChroniaSubMenu("ChroniaHelper HUD")]
     [SettingSubMenu]
     public class MapAuthorNameDisplayer : CommonDisplayer
     {
@@ -135,6 +149,7 @@ public class ChroniaHelperSettings : EverestModuleSettings
     }
     public MapAuthorNameDisplayer mapAuthorNameDisplayer { get; set; } = new();
 
+    [ChroniaSubMenu("ChroniaHelper HUD")]
     [SettingSubMenu]
     public class LevelBloomDisplayer : CommonDisplayer
     {
@@ -142,6 +157,7 @@ public class ChroniaHelperSettings : EverestModuleSettings
     }
     public LevelBloomDisplayer levelBloomDisplayer { get; set; } = new();
 
+    [ChroniaSubMenu("ChroniaHelper HUD")]
     [SettingSubMenu]
     public class LevelLightingDisplayer : CommonDisplayer
     {
@@ -149,6 +165,7 @@ public class ChroniaHelperSettings : EverestModuleSettings
     }
     public LevelLightingDisplayer levelLightingDisplayer { get; set; } = new();
 
+    [ChroniaSubMenu("ChroniaHelper HUD")]
     [SettingSubMenu]
     public class CameraOffsetDisplayer : CommonDisplayer
     {
@@ -158,6 +175,7 @@ public class ChroniaHelperSettings : EverestModuleSettings
 
     public CameraOffsetDisplayer cameraOffsetDisplayer { get; set; } = new();
 
+    [ChroniaSubMenu("ChroniaHelper HUD")]
     [SettingSubMenu]
     public class CommandStopclockDisplayer : CommonDisplayer
     {
@@ -169,6 +187,7 @@ public class ChroniaHelperSettings : EverestModuleSettings
     }
     public CommandStopclockDisplayer commandStopclockDisplayer { get; set; } = new();
 
+    [ChroniaSubMenu("ChroniaHelper HUD")]
     [SettingSubMenu]
     public class InputDisplayer
     {
@@ -193,6 +212,7 @@ public class ChroniaHelperSettings : EverestModuleSettings
     }
     public InputDisplayer inputDisplayer { get; set; } = new();
 
+    [ChroniaSubMenu("ChroniaHelper HUD")]
     [SettingSubMenu]
     public class MousePositionDisplayer : CommonDisplayer
     {
@@ -201,6 +221,7 @@ public class ChroniaHelperSettings : EverestModuleSettings
     }
     public MousePositionDisplayer mousePositionDisplayer { get; set; } = new();
 
+    [ChroniaSubMenu("ChroniaHelper HUD")]
     [SettingSubMenu]
     public class EntityInfoDisplayer
     {

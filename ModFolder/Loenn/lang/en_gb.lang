@@ -8,6 +8,7 @@ style.effects.ChroniaHelper/WindRainFG.description.fadingX=Several faders separa
 style.effects.ChroniaHelper/WindRainFG.description.fadingY=Several faders separated by ";" \nEach fader contains 4 numbers separated by a comma, representing "positionFrom", "positionTo", "alphaFrom", "alphaTo" \nFor example: "100,200,0,1"
 style.effects.ChroniaHelper/WaterSurface.name=Water Surface
 style.effects.ChroniaHelper/ModifiedAnimatedParallax.name=Modified Animated Parallax
+style.effects.ChroniaHelper/CloudscapeDynamic.name=Cloudscape Dynamic
 
 # ================= WIPs
 
@@ -1931,6 +1932,18 @@ entities.ChroniaHelper/CustomSpawnPoint.attributes.description.autoChangeRespawn
 entities.ChroniaHelper/CustomSpawnPoint.attributes.description.cameraCatchupSpeed=Whether to set up Camera Catch Up Speed when player enters the effect zone\n-1 means not to adjust anything
 entities.ChroniaHelper/CustomSpawnPoint.attributes.description.clearFlagsBeforeSet=Whether to clear the flags first before setting flags
 
+# ================= Entity Muter
+
+entities.ChroniaHelper/EntityMuter.placements.name.main=Entity Muter
+entities.ChroniaHelper/EntityMuter.attributes.description.Types=Type names to mute, separated by comma\nStart with "*" to match the type and its subclasses\nLeave it empty to match every entity
+entities.ChroniaHelper/EntityMuter.attributes.description.all=Whether to mute all matched entities inside the box\nDisabled: only the first matched entity gets muted
+
+# ================= Lightning Muter
+
+entities.ChroniaHelper/LightningMuter.placements.name.lightning=Lightning Muter
+entities.ChroniaHelper/LightningMuter.attributes.description.flag=Mute the lightning ambience while this flag is set\nLeave it empty to always mute
+entities.ChroniaHelper/LightningMuter.attributes.description.AudioPlayingClass=Mute the audio of this entity class instead of the lightning ambience\nLeave it empty to mute the lightning ambience
+
 # ================= Loenn Menu
 
 ui.menubar.ChroniaHelper_convertPastedPaths=Convert Pasted Paths [ChroniaHelper]
@@ -1942,3 +1955,11 @@ ui.menubar.ChroniaHelper_convertBoosterPaths=Convert Booster Paths To Chronia Cu
 ui.menubar.ChroniaHelper_convertSpikePaths=Convert Spike Paths To Vanilla Spikes [ChroniaHelper]
 ui.menubar.ChroniaHelper_convertChroniaSpikePaths=Convert Spike Paths To Chronia Spikes [ChroniaHelper]
 
+ui.menubar.ChroniaHelper_completeDependencies=One-Click Dependency Filler[ChroniaHelper]
+ui.menubar.ChroniaHelper_completeDeps_noMap=No map is loaded.
+ui.menubar.ChroniaHelper_completeDeps_unpackaged=This map is not inside a mod folder.
+ui.menubar.ChroniaHelper_completeDeps_noYaml=This mod has no everest.yaml.
+ui.menubar.ChroniaHelper_completeDeps_none=Scanned %d maps, no missing dependencies.
+ui.menubar.ChroniaHelper_completeDeps_failed=Failed to write everest.yaml.
+ui.menubar.ChroniaHelper_completeDeps_noMaps=No maps found in the mod's Maps folder.
+ui.menubar.ChroniaHelper_completeDeps_added=Scanned %d maps, added %d dependencies: %s

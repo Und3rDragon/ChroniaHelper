@@ -1926,6 +1926,18 @@ entities.ChroniaHelper/CustomSpawnPoint.attributes.description.autoChangeRespawn
 entities.ChroniaHelper/CustomSpawnPoint.attributes.description.cameraCatchupSpeed=玩家进入效果区域时是否设置 Camera Catch Up Speed\n-1 表示不做任何调整
 entities.ChroniaHelper/CustomSpawnPoint.attributes.description.clearFlagsBeforeSet=设置 flag 前是否先清空 flag
 
+# ================= Entity Muter
+
+entities.ChroniaHelper/EntityMuter.placements.name.main=Entity Muter
+entities.ChroniaHelper/EntityMuter.attributes.description.Types=要静音的实体类型名，用逗号分隔\n以 "*" 开头表示匹配该类型及其子类\n留空表示匹配所有实体
+entities.ChroniaHelper/EntityMuter.attributes.description.all=是否静音框内所有匹配到的实体\n关闭时只静音第一个匹配到的实体
+
+# ================= Lightning Muter
+
+entities.ChroniaHelper/LightningMuter.placements.name.lightning=Lightning Muter
+entities.ChroniaHelper/LightningMuter.attributes.description.flag=该 flag 成立时静音雷电环境音\n留空表示始终静音
+entities.ChroniaHelper/LightningMuter.attributes.description.AudioPlayingClass=改为静音该类实体的音频，而不是雷电环境音\n留空表示静音雷电环境音
+
 # ================= Loenn Menu
 
 ui.menubar.ChroniaHelper_convertPastedPaths=转换粘贴的路径 [ChroniaHelper]
@@ -1937,3 +1949,11 @@ ui.menubar.ChroniaHelper_convertBoosterPaths=把 Booster 路径转换为 Chronia
 ui.menubar.ChroniaHelper_convertSpikePaths=把尖刺路径转换为原版 Spikes [ChroniaHelper]
 ui.menubar.ChroniaHelper_convertChroniaSpikePaths=把尖刺路径转换为 Chronia 的 Spikes [ChroniaHelper]
 
+ui.menubar.ChroniaHelper_completeDependencies=一键依赖补全 [ChroniaHelper]
+ui.menubar.ChroniaHelper_completeDeps_noMap=没有正在编辑的地图
+ui.menubar.ChroniaHelper_completeDeps_unpackaged=这张地图不在任何 Mod 文件夹里
+ui.menubar.ChroniaHelper_completeDeps_noYaml=这个 Mod 没有 everest.yaml
+ui.menubar.ChroniaHelper_completeDeps_none=已扫描 %d 张地图，没有缺失的依赖
+ui.menubar.ChroniaHelper_completeDeps_failed=写入 everest.yaml 失败
+ui.menubar.ChroniaHelper_completeDeps_noMaps=Maps 文件夹里没有找到地图
+ui.menubar.ChroniaHelper_completeDeps_added=已扫描 %d 张地图，补全 %d 个依赖：%s

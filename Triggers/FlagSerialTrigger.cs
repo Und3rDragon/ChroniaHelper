@@ -57,7 +57,10 @@ public class FlagSerialTrigger : FlagManageTrigger
 
             ChroniaFlagUtils.SetFlag(serialFlag.Replace(targetSymbol, i.ToString()), true);
 
-            yield return interval;
+            if(interval > 0f)
+            {
+                yield return interval;
+            }
         }
 
     }

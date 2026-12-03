@@ -82,4 +82,10 @@ public static class ExtendedAttributes
     {
         public Todo(params string[] creditsInfo) { }
     }
+
+    /// <summary>
+    /// A universal function to index and locate some notes
+    /// </summary>
+    /// <param name="notes"></param>
+    public static void Tag(params object[] notes) { }
 }

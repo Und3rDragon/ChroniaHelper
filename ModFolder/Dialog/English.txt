@@ -1,6 +1,7 @@
 UnderDragon_ChroniaHelper_wiki=Portable Wiki set
 UnderDragon_ChroniaHelper=ChroniaHelper Toolsets
 ChroniaHelper_wikiSet=Portable Wiki
+ChroniaHelper_colorgradeLocator=Colorgrade Locator
 
 wiki_all=Wiki Collection
 wiki_everest=Everest Wiki (Official Wiki)

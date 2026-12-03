@@ -1,6 +1,7 @@
 UnderDragon_ChroniaHelper_wiki=便携Wiki
 UnderDragon_ChroniaHelper=ChroniaHelper辅助地图
 ChroniaHelper_wikiSet=便携Wiki
+ChroniaHelper_colorgradeLocator=Colorgrade 定位器
 
 wiki_all=Wiki 合集
 wiki_everest=Everest Wiki (Official Wiki)
