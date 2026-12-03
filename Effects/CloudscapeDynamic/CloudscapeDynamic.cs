@@ -288,8 +288,8 @@ public class CloudscapeDynamic : Backdrop
             ? BlendState.Additive
             : BlendState.AlphaBlend;
 
-        innerRadius = new(options.InnerRadius, 40f, new Clamper.Float(10f, float.MaxValue));
-        outerRadius = new(options.OuterRadius, 400f);
+        innerRadius = new(options.InnerRadius, 40f, new Clamper.Float(10f, 1000000f));
+        outerRadius = new(options.OuterRadius, 400f, new Clamper.Float(10f, 1000000f));
 
         offsetX = new(options.OffsetX);
         offsetY = new(options.OffsetY);
