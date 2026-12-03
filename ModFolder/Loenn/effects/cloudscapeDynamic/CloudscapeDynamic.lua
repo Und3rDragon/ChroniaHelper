@@ -40,11 +40,13 @@ cloudscapeDynamic.fieldInformation = {
         elementSeparator = ",",
         elementDefault = "ffffff",
         elementOptions = {
-            fieldType = "color"
+            fieldType = "color",
+            useAlpha = true
         }
     },
     lightningFlashColor = {
-        fieldType = "color"
+        fieldType = "color",
+        useAlpha = true,
     },
     lightningMinDelay = {
         minimumValue = 0.0
@@ -91,8 +93,8 @@ cloudscapeDynamic.defaultData = {
     outerRadius = "400",
     rings = 24,
     lightning = false,
-    lightningColors = "384bc8,7a50d0,c84ddd,3397e2",
-    lightningFlashColor = "ffffff",
+    lightningColors = "384bc8ff,7a50d0ff,c84dddff,3397e2ff",
+    lightningFlashColor = "ffffffff",
     lightningMinDelay = 5.0,
     lightningMaxDelay = 40.0,
     lightningMinDuration = 0.5,
