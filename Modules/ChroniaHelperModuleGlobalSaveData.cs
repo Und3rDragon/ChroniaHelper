@@ -164,7 +164,7 @@ namespace ChroniaHelper.Modules
                 }
                 catch (Exception ex)
                 {
-                    Log.Info($"Failed to load global data from {filePath}: {ex}");
+                    Log.Warn($"Failed to load global data from {filePath}: {ex}");
                 }
             }
         }
@@ -233,9 +233,16 @@ namespace ChroniaHelper.Modules
                     {
                         value = Enum.ToObject(underlyingType, Convert.ToInt32(value));
                     }
-                    else
+                    else if (value is string || value.GetType().IsPrimitive)
                     {
                         value = Convert.ChangeType(value, underlyingType);
+                    }
+                    else
+                    {
+                        // 集合等复杂类型不实现 IConvertible（从 YAML 读出来是 List<object> / Dictionary<object, object>），
+                        // 先转回文本，再按成员声明的类型重新反序列化。
+                        value = YamlHelper.Deserializer.Deserialize(
+                            YamlHelper.Serializer.Serialize(value), underlyingType);
                     }
                 }
 
@@ -251,7 +258,7 @@ namespace ChroniaHelper.Modules
             }
             catch (Exception ex)
             {
-                Log.Info($"Failed to set value for member '{member.Name}': {ex}");
+                Log.Warn($"Failed to set value for member '{member.Name}': {ex}");
             }
         }
     }
