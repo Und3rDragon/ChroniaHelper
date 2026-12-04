@@ -102,11 +102,11 @@ public class CloudscapeDynamic : Backdrop
             Count = child.AttrInt("rings", 24);
 
             Lightning = child.AttrBool("lightning", false);
-            LightningColors = child.Attr("lightningColors", "384bc8,7a50d0,c84ddd,3397e2")
+            LightningColors = child.Attr("lightningColors", "384bc8ff,7a50d0ff,c84dddff,3397e2ff")
                                    .Split(',')
                                    .Select(str => ChroniaColorUtils.ParseHex(str))
                                    .ToArray();
-            LightningFlashColor = ChroniaColorUtils.ParseHex(child.Attr("lightningFlashColor", "ffffff"));
+            LightningFlashColor = ChroniaColorUtils.ParseHex(child.Attr("lightningFlashColor", "ffffffff"));
 
             LightningMinDelay = MathHelper.Max(child.AttrFloat("lightningMinDelay", 5.0f), 0);
             LightningMaxDelay = MathHelper.Max(child.AttrFloat("lightningMaxDelay", 40.0f), 0);
