@@ -186,6 +186,8 @@ public class CustomCoreBlock : Solid
 
     public Tuple<bool, CColor> iceBreak, fireBreak, iceRespawn, fireRespawn;
 
+    public float respawnTime;
+
     public CustomCoreBlock(Vector2 position, float width, float height, EntityData data)
         : base(position, width, height, safe: false)
     {
@@ -211,6 +213,9 @@ public class CustomCoreBlock : Solid
         fireBreak = new(data.Attr("fireBreakParticleColor").IsNullOrEmpty(), data.PackColor("fireBreakParticleColor"));
         iceRespawn = new(data.Attr("iceRespawnParticleColor").IsNullOrEmpty(), data.PackColor("iceRespawnParticleColor"));
         fireRespawn = new(data.Attr("fireRespawnParticleColor").IsNullOrEmpty(), data.PackColor("fireRespawnParticleColor"));
+
+        respawnTime = data.Float("respawnTime", 1.6f);
+        respawnTime = respawnTime <= 0f ? 1.6f : respawnTime;
     }
     
     public CustomCoreBlock(EntityData data, Vector2 offset)
@@ -551,7 +556,7 @@ public class CustomCoreBlock : Solid
         state = States.Broken;
         Collidable = false;
         DisableStaticMovers();
-        respawnTimer = 1.6f;
+        respawnTimer = respawnTime;
         Vector2 direction = new Vector2(0f, 1f);
         if (!iceMode)
         {
