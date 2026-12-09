@@ -387,6 +387,20 @@ public class Commands
     {
         s.SetFlag(state, global, perDeath, perRoom);
     }
+
+    [Command("chronia_setcounter",
+        "string: counter name, int: value")]
+    public static void _setCounter(string s, int number = 0)
+    {
+        s.SetCounter(number);
+    }
+
+    [Command("chronia_setslider",
+        "string: slider name, float: value")]
+    public static void _setSlider(string s, float number = 0f)
+    {
+        s.SetSlider(number);
+    }
 }
 
 public static class CommandLog
