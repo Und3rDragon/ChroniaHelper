@@ -21,7 +21,9 @@ CustomCoreBlock.placements = {
             fireBreakParticleColor = "",
             iceRespawnParticleColor = "",
             fireRespawnParticleColor = "",
-            notCoreMode = false
+            notCoreMode = false,
+
+            respawnTime = 1.6,
         }
     },
     {
@@ -38,7 +40,9 @@ CustomCoreBlock.placements = {
             fireBreakParticleColor = "",
             iceRespawnParticleColor = "",
             fireRespawnParticleColor = "",
-            notCoreMode = true
+            notCoreMode = true,
+
+            respawnTime = 1.6,
         }
     },
 }
