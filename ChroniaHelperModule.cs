@@ -260,5 +260,16 @@ public class ChroniaHelperModule : EverestModule
         menu.Add(ColorgradeLocator.CreateMenu());
     }
     
-    
+    private static void HideSubMenu(TextMenu menu, int start, string dialogKey, string fallback)
+    {
+        string label = Extensions.DialogCleanOrNull(dialogKey) ?? fallback;
+
+        for (int i = menu.Items.Count - 1; i >= start; i--)
+        {
+            if (menu.Items[i] is TextMenuExt.SubMenu submenu && submenu.Label == label)
+                menu.Items.RemoveAt(i);
+        }
+
+        menu.RecalculateSize();
+    }
 }
