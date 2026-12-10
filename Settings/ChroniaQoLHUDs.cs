@@ -1,4 +1,5 @@
-﻿using ChroniaHelper.Modules;
+using static ChroniaHelper.Cores.ExtendedAttributes;
+using ChroniaHelper.Modules;
 using ChroniaHelper.Utils;
 using System.Reflection;
 

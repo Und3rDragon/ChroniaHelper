@@ -1,4 +1,5 @@
-﻿using ChroniaHelper.Settings;
+﻿using static ChroniaHelper.Cores.ExtendedAttributes;
+using ChroniaHelper.Settings;
 using System.Diagnostics;
 using System.Reflection.Emit;
 using YamlDotNet.Serialization;
