@@ -2,6 +2,7 @@
 using ChroniaHelper.References;
 using ChroniaHelper.Utils;
 using ChroniaHelper.Utils.ChroniaSystem;
+using ChroniaHelper.Utils.ImGuiGUIs;
 using ChroniaHelper.Utils.LogicExpression;
 using ChroniaHelper.Utils.MathExpression;
 using ChroniaHelper.Utils.StopwatchSystem;
@@ -17,6 +18,13 @@ public class Commands
     {
         MaP.currentSaveData?.Item2.CheatMode = true;
         MaP.currentSaveData?.Item2.VariantMode = true;
+    }
+
+    [Command("chronia_imgui", 
+        "Toggle the ChroniaHelper ImGui window (requires ImGuiHelper)")]
+    public static void ToggleChroniaImgui()
+    {
+        SessionChroniaColorGUI.Toggle();
     }
 
     [Command("chronia_math_expression", 

@@ -1,4 +1,6 @@
-﻿using ChroniaHelper.Settings;
+﻿using Microsoft.Xna.Framework.Input;
+using static ChroniaHelper.Cores.ExtendedAttributes;
+using ChroniaHelper.Settings;
 using System.Diagnostics;
 using System.Reflection.Emit;
 using YamlDotNet.Serialization;
@@ -243,4 +245,23 @@ public class ChroniaHelperSettings : EverestModuleSettings
         public List<string> renderTarget = new();
     }
     public EntityInfoDisplayer entityInfoDisplayer { get; set; } = new();
+
+    [SettingSubMenu]
+    public class ImGuiSetting
+    {
+        /// <summary>
+        /// 打开/关闭 ImGui 窗口的按键
+        /// </summary>
+        [DefaultButtonBinding(0, Keys.OemSemicolon)]
+        [SettingName("ChroniaHelper_imGuiButton")]
+        public ButtonBinding GuiBinding { get; set; }
+
+        // 在这一栏里挂出「键盘配置 / 游戏手柄配置」两行
+        public void CreateGuiBindingEntry(TextMenuExt.SubMenu menu, bool inGame)
+        {
+            SubMenuBindings.Attach(menu, this);
+        }
+    }
+    [SettingName("ChroniaHelper_imGuiWindow")]
+    public ImGuiSetting imGuiSetting { get; set; } = new();
 }
