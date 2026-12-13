@@ -1720,6 +1720,8 @@ entities.ChroniaHelper/SampleJumpThroughRight.attributes.name.letSeekersThrough=
 entities.ChroniaHelper/SampleJumpThroughRight.attributes.description.letSeekersThrough=开启后，seeker 会忽略该板子
 entities.ChroniaHelper/SampleJumpThroughRight.attributes.name.cornerCorrect=Corner Correct
 entities.ChroniaHelper/SampleJumpThroughRight.attributes.description.cornerCorrect=开启后，玩家冲刺撞到板子边缘时\n会被轻微推到板子表面
+entities.ChroniaHelper/SampleJumpThroughRight.attributes.name.pushPlayer=推挤玩家
+entities.ChroniaHelper/SampleJumpThroughRight.attributes.description.pushPlayer=开启后，接触板子的玩家会被吸附到板面\n可用于增大上冲、蹭墙时的左右位置容错
 entities.ChroniaHelper/SampleJumpThroughRight.attributes.name.attached=Attached
 entities.ChroniaHelper/SampleJumpThroughRight.attributes.description.attached=开启后，板子会粘住所接触的实体块\n并随之移动
 entities.ChroniaHelper/SampleJumpThroughDown.attributes.name.texture=Texture
@@ -1748,6 +1750,8 @@ entities.ChroniaHelper/SampleJumpThroughLeft.attributes.name.letSeekersThrough=L
 entities.ChroniaHelper/SampleJumpThroughLeft.attributes.description.letSeekersThrough=开启后，seeker 会忽略该板子
 entities.ChroniaHelper/SampleJumpThroughLeft.attributes.name.cornerCorrect=Corner Correct
 entities.ChroniaHelper/SampleJumpThroughLeft.attributes.description.cornerCorrect=开启后，玩家冲刺撞到板子边缘时\n会被轻微推到板子表面
+entities.ChroniaHelper/SampleJumpThroughLeft.attributes.name.pushPlayer=推挤玩家
+entities.ChroniaHelper/SampleJumpThroughLeft.attributes.description.pushPlayer=开启后，接触板子的玩家会被吸附到板面\n可用于增大上冲、蹭墙时的左右位置容错
 entities.ChroniaHelper/SampleJumpThroughLeft.attributes.name.attached=Attached
 entities.ChroniaHelper/SampleJumpThroughLeft.attributes.description.attached=开启后，板子会粘住所接触的实体块\n并随之移动
 

@@ -129,22 +129,23 @@ local sizeField = function(horizontal)
     return horizontal and "width" or "height"
 end
 
--- 是否属于侧向板（左右朝向）
-local isSideways = function(placement)
-    return placement == "left" or placement == "right"
-end
+-- 各朝向专属字段：上板沿用原版行为，下板与侧向板共用 Push Player，侧向板另有墙面相关选项
+local placementFields = {
+    up = {},
+    down = {"squishPlayer", "pushPlayer"},
+    left = {"allowClimbing", "allowWallJumping", "letSeekersThrough", "pushPlayer"},
+    right = {"allowClimbing", "allowWallJumping", "letSeekersThrough", "pushPlayer"}
+}
+
+-- 除两轴尺寸以外的所有可选字段
+local optionalFields = {"allowClimbing", "allowWallJumping", "letSeekersThrough", "squishPlayer", "pushPlayer", "cornerCorrect"}
 
 -- 字段顺序：尺寸、通用字段、朝向专属字段
-local boardFieldOrder = function(horizontal)
-    local order = {"x", "y", sizeField(horizontal), "texture", "surfaceIndex", "animationDelay", "cornerCorrect"}
+local boardFieldOrder = function(placement)
+    local order = {"x", "y", sizeField(boardDefinition[placement].horizontal), "texture", "surfaceIndex", "animationDelay", "cornerCorrect"}
 
-    if not horizontal then
-        table.insert(order, "allowClimbing")
-        table.insert(order, "allowWallJumping")
-        table.insert(order, "letSeekersThrough")
-    else
-        table.insert(order, "squishPlayer")
-        table.insert(order, "pushPlayer")
+    for _, field in ipairs(placementFields[placement]) do
+        table.insert(order, field)
     end
 
     table.insert(order, "attached")
@@ -310,29 +311,27 @@ local boardSelection = function(entity, horizontal)
     return utils.rectangle(x, y, cellSize, entity.height or cellSize)
 end
 
--- 隐藏字段：另一轴的尺寸，以及其它朝向的专属字段
+-- 隐藏字段：另一轴的尺寸，以及不属于该朝向的选项
 local boardIgnoredFields = function(entity)
     local placement = placementByName[entity._name]
-    local horizontal = placement and boardDefinition[placement] and boardDefinition[placement].horizontal
+    local definition = placement and boardDefinition[placement]
 
-    if horizontal == nil then
+    if definition == nil then
         return {"_id", "_name"}
     end
 
-    local ignored = {"_id", "_name", sizeField(not horizontal)}
+    local ignored = {"_id", "_name", sizeField(not definition.horizontal)}
 
-    if isSideways(placement) then
-        table.insert(ignored, "squishPlayer")
-        table.insert(ignored, "pushPlayer")
-    else
-        table.insert(ignored, "allowClimbing")
-        table.insert(ignored, "allowWallJumping")
-        table.insert(ignored, "letSeekersThrough")
+    local shown = {}
+
+    for _, field in ipairs(placementFields[placement]) do
+        shown[field] = true
     end
 
-    -- 朝上的板沿用原版跳穿板行为，不使用冲刺角修正
-    if placement == "up" then
-        table.insert(ignored, "cornerCorrect")
+    for _, field in ipairs(optionalFields) do
+        if not shown[field] then
+            table.insert(ignored, field)
+        end
     end
 
     return ignored
@@ -356,7 +355,7 @@ local makeBoard = function(placement)
             data = data
         },
         fieldInformation = {},
-        fieldOrder = boardFieldOrder(horizontal),
+        fieldOrder = boardFieldOrder(placement),
         ignoredFields = function(entity)
             return boardIgnoredFields(entity)
         end,

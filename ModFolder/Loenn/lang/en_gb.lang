@@ -1726,6 +1726,8 @@ entities.ChroniaHelper/SampleJumpThroughRight.attributes.name.letSeekersThrough=
 entities.ChroniaHelper/SampleJumpThroughRight.attributes.description.letSeekersThrough=If enabled, seekers will ignore the board
 entities.ChroniaHelper/SampleJumpThroughRight.attributes.name.cornerCorrect=Corner Correct
 entities.ChroniaHelper/SampleJumpThroughRight.attributes.description.cornerCorrect=If enabled, the player dashing against the edge of the board\nwill be nudged onto the board surface
+entities.ChroniaHelper/SampleJumpThroughRight.attributes.name.pushPlayer=Push Player
+entities.ChroniaHelper/SampleJumpThroughRight.attributes.description.pushPlayer=If enabled, a player touching the board will be pulled onto its surface\nUseful for giving upward boosts and wall boosts more horizontal tolerance
 entities.ChroniaHelper/SampleJumpThroughRight.attributes.name.attached=Attached
 entities.ChroniaHelper/SampleJumpThroughRight.attributes.description.attached=If enabled, the board will stick to the solid it touches\nand move along with it
 entities.ChroniaHelper/SampleJumpThroughDown.attributes.name.texture=Texture
@@ -1754,6 +1756,8 @@ entities.ChroniaHelper/SampleJumpThroughLeft.attributes.name.letSeekersThrough=L
 entities.ChroniaHelper/SampleJumpThroughLeft.attributes.description.letSeekersThrough=If enabled, seekers will ignore the board
 entities.ChroniaHelper/SampleJumpThroughLeft.attributes.name.cornerCorrect=Corner Correct
 entities.ChroniaHelper/SampleJumpThroughLeft.attributes.description.cornerCorrect=If enabled, the player dashing against the edge of the board\nwill be nudged onto the board surface
+entities.ChroniaHelper/SampleJumpThroughLeft.attributes.name.pushPlayer=Push Player
+entities.ChroniaHelper/SampleJumpThroughLeft.attributes.description.pushPlayer=If enabled, a player touching the board will be pulled onto its surface\nUseful for giving upward boosts and wall boosts more horizontal tolerance
 entities.ChroniaHelper/SampleJumpThroughLeft.attributes.name.attached=Attached
 entities.ChroniaHelper/SampleJumpThroughLeft.attributes.description.attached=If enabled, the board will stick to the solid it touches\nand move along with it
 
