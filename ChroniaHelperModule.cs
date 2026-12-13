@@ -67,6 +67,7 @@ public class ChroniaHelperModule : EverestModule
     public static bool LakeSideLoaded => CheckDependency("LakeSideCode", "0.1.0");
     public static bool ExCamLoaded => CheckDependency("ExtendedCameraDynamics", "1.2.0");
     public static bool BounceHelperLoaded => CheckDependency("BounceHelper", "1.14.0");
+    public static bool ImGuiHelperLoaded => CheckDependency("ImGuiHelper", "0.1.0");
 
     public static bool CheckDependency(string modName, string minimumVersion)
     {
@@ -128,6 +129,20 @@ public class ChroniaHelperModule : EverestModule
         // BounceHelper 兼容：上冲反弹后的处理
         LoadingManager.LoadHook(typeof(References.BounceHelperUtils));
         Everest.Events.Level.OnExit += OnLevelExit;
+
+        // ImGui 窗口：装了 ImGuiHelper 才注册
+        if (ChroniaHelperModule.ImGuiHelperLoaded)
+        {
+            ChroniaHelper.Utils.ImGuiGUIs.SessionChroniaColorGUI.Load();
+        }
+    }
+
+    public override void OnInputInitialize()
+    {
+        base.OnInputInitialize();
+
+        // 子菜单里的按键绑定：Everest 只初始化顶层绑定，这里补嵌套的那些
+        ChroniaHelper.Settings.SubMenuBindings.Initialize(ChroniaHelperModule.Settings);
     }
 
     public override void Unload()
@@ -148,6 +163,11 @@ public class ChroniaHelperModule : EverestModule
         IL.Celeste.AreaData.Load -= HookAreaDataLoad;
 
         Everest.Events.Level.OnExit -= OnLevelExit;
+
+        if (ChroniaHelperModule.ImGuiHelperLoaded)
+        {
+            ChroniaHelper.Utils.ImGuiGUIs.SessionChroniaColorGUI.Unload();
+        }
     }
 
     public override void LoadContent(bool firstLoad)
@@ -206,6 +226,13 @@ public class ChroniaHelperModule : EverestModule
     public static void LateInitialize(On.Celeste.GameLoader.orig_Begin orig, GameLoader self)
     {
         orig(self);
+
+        // ImGui 窗口：加载期没挂上时在这里补挂一次
+        if (ChroniaHelperModule.ImGuiHelperLoaded)
+        {
+            ChroniaHelper.Utils.ImGuiGUIs.SessionChroniaColorGUI.Load();
+        }
+
         // Temporary.
         SolidModifierComponent.player_WallJumpCheck_getNum = (player, dir) =>
         {

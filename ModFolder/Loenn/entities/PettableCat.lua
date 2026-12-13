@@ -14,6 +14,7 @@ cat.placements = {
         petCatFlag = "CatHasBeenPet",
         catGroup = -1,
         depth = 0,
+        right = false,
     }
 }
 

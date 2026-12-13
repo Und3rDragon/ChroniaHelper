@@ -54,6 +54,15 @@
 		<CelesteModReference Include="LakeSideCode" />
 	</ItemGroup>
 
+	<ItemGroup>
+		<!-- ImGui 界面：可选依赖，未安装时不会触碰 ImGuiHelper / ImGui.NET 的类型 -->
+		<CelesteModReference Include="ImGuiHelper" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="ImGui.NET" Version="1.91.0.1" />
+	</ItemGroup>
+
     <!--Implement dependencies here in an ItemGroup-->
 
 

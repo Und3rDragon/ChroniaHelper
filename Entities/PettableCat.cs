@@ -1,6 +1,7 @@
 ﻿using Celeste.Mod.Entities;
 using ChroniaHelper.Cores;
 using ChroniaHelper.Utils;
+using ChroniaHelper.Utils.ChroniaSystem;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -31,6 +32,9 @@ public class PettableCat : NPC
     private string catPetSound;
 
     private Vc2 interactor;
+
+    // 勾选后整只猫（含抚摸时出现的角色）左右镜像，玩家从右侧靠近
+    private readonly bool right;
 
     public PettableCat(EntityData data, Vector2 offset)
        : base(data.Position + offset)
@@ -63,6 +67,15 @@ public class PettableCat : NPC
         Depth = data.Int("depth", 0);
 
         interactor = new Vc2(0f, data.Float("interactorY", -4f));
+
+        right = data.Bool("right", false);
+
+        if (right)
+        {
+            CatSprite.Scale.X = -1f;
+            ThePetterSprite.Scale.X = -1f;
+            ThePetterSprite.Position = CatSprite.Position + new Vector2(8f, 0f);
+        }
     }
 
     public override void Added(Scene scene)
@@ -88,7 +101,9 @@ public class PettableCat : NPC
 
     private IEnumerator ThePetting(Player player)
     {
-        yield return PlayerApproachLeftSide(player, turnToFace: true, 6f); //Level.ZoomBack(0.5f);
+        yield return right
+            ? PlayerApproachRightSide(player, turnToFace: true, 6f)
+            : PlayerApproachLeftSide(player, turnToFace: true, 6f);
         friendposition = player.Sprite.Position;
         PettingInProgress = true;
         CatSprite.Play("pet");
@@ -105,7 +120,10 @@ public class PettableCat : NPC
         OnPettingEnd(Level);
         CatSprite.Play("idle");
         //CatSprite.Position = CatAnchor;
-        base.SceneAs<Level>().Session.SetFlag(catFlag);
+        if (catFlag.HasValidContent())
+        {
+            catFlag.SetFlag(true);
+        }
     }
 
     private void OnPettingEnd(Level level)
