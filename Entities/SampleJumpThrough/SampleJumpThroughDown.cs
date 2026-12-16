@@ -6,6 +6,7 @@ using Mono.Cecil.Cil;
 using MonoMod.Cil;
 using MonoMod.RuntimeDetour;
 using MonoMod.Utils;
+using System.Collections;
 using System.Reflection;
 using static ChroniaHelper.Cores.ExtendedAttributes;
 
@@ -358,6 +359,11 @@ public class SampleJumpThroughDown : JumpThru {
     private bool cornerCorrect;
     private bool attached;
 
+    private float crumbleDelay;
+    private bool createDebris;
+    private bool destroyAttached;
+    private string crumbleSfx;
+
     private Vector2 shakeOffset;
 
     public SampleJumpThroughDown(EntityData data, Vector2 offset)
@@ -368,11 +374,20 @@ public class SampleJumpThroughDown : JumpThru {
         columns = data.Width / 8;
         Depth = -60;
         overrideTexture = data.Attr("texture", "default");
-        animationDelay = data.Float("animationDelay", 0f);
+        animationDelay = data.Float("animationDelay", -1f);
         pushPlayer = data.Bool("pushPlayer", false);
         cornerCorrect = data.Bool("cornerCorrect", false);
         attached = data.Bool("attached", defaultValue: false);
         squishPlayer = data.Bool("squishPlayer", defaultValue: attached);
+
+        crumbleDelay = data.Float("crumbleDelay", -1f);
+        createDebris = data.Bool("createDebris", defaultValue: true);
+        destroyAttached = data.Bool("destroyAttached", defaultValue: false);
+        crumbleSfx = data.Attr("crumbleSfx", SFX.game_10_quake_rockbreak);
+
+        if (crumbleDelay >= 0f) {
+            Add(new Coroutine(CrumbleSequence()));
+        }
 
         if (attached) {
             Add(new StaticMover {
@@ -443,6 +458,38 @@ public class SampleJumpThroughDown : JumpThru {
                 Add(image);
             }
         }
+
+        if (attached) {
+            // 收集吸附在本板上的 StaticMover，使其随板一同移动
+            // 原版 Spike / Spring 的检查器只认「朝上」的面，这里补一段几何判定，
+            // 让贴着下表面的附属性实体也能挂上本板
+            foreach (StaticMover component in scene.Tracker.GetComponents<StaticMover>()) {
+                if (component.Platform is not null) {
+                    continue;
+                }
+
+                if (component.IsRiding(this) || IsRestingUnderBoard(component)) {
+                    staticMovers.Add(component);
+                    component.Platform = this;
+                    component.OnAttach?.Invoke(this);
+                }
+            }
+        }
+    }
+
+    /// <summary>
+    /// 附属实体的检查器是否把它判在板的下表面一侧（朝下的板专有）。
+    /// 原版尖刺与弹簧的 StaticMover 只按「自己脚下」找平台，朝下的板上永远命中不了，
+    /// 因此这里改用几何重叠来收编它们。
+    /// </summary>
+    private bool IsRestingUnderBoard(StaticMover component) {
+        Entity entity = component.Entity;
+        return entity is not null
+            && entity.Bottom <= Top + 2f
+            && entity.Bottom >= Top - 8f
+            && entity.Left >= Left - 8f
+            && entity.Right <= Right + 8f
+            && CollideCheck(entity);
     }
 
     public override void MoveVExact(int move) {
@@ -472,6 +519,64 @@ public class SampleJumpThroughDown : JumpThru {
             return false;
         }
         return orig(self);
+    }
+
+    /// <summary>
+    /// 玩家站上（或反重力下贴上）板面后开始倒计时，时间到后板体碎裂。
+    /// </summary>
+    private IEnumerator CrumbleSequence() {
+        while (!PlayerOnBoard()) {
+            yield return null;
+        }
+
+        for (float time = 0f; time < crumbleDelay; time += Engine.DeltaTime) {
+            yield return null;
+        }
+
+        Break();
+    }
+
+    /// <summary>
+    /// 玩家是否正站在（反重力下则是贴在）板面上。
+    /// 反重力时玩家位于板上方，正常重力时玩家位于板下方。
+    /// </summary>
+    private bool PlayerOnBoard() {
+        Player p = CollideFirst<Player>();
+        if (p is null) {
+            return false;
+        }
+
+        // 板体材质面在下边缘，玩家贴着哪一侧取决于重力方向
+        bool playerAbove = p.Center.Y <= Center.Y;
+        bool inverted = APIGravityHelper.playerInverted;
+
+        return inverted ? playerAbove : !playerAbove;
+    }
+
+    /// <summary>
+    /// 碎裂：播放音效、关闭碰撞、按需生成碎屑并销毁吸附的实体。
+    /// </summary>
+    public void Break() {
+        if (!Collidable) {
+            return;
+        }
+
+        Audio.Play(crumbleSfx, Position);
+        Collidable = false;
+
+        if (createDebris) {
+            for (int i = 0; i < Width; i += 8) {
+                if (!Scene.CollideCheck<Solid>(new Rectangle((int) X + i, (int) Y, 8, 8))) {
+                    Scene.Add(Engine.Pooler.Create<Debris>().Init(Position + new Vector2(i + 4, 4), '9', true).BlastFrom(TopCenter));
+                }
+            }
+        }
+
+        if (destroyAttached) {
+            DestroyStaticMovers();
+        }
+
+        RemoveSelf();
     }
 
     public override void Update() {

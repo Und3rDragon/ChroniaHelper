@@ -1,6 +1,7 @@
 ﻿using Celeste.Mod.Entities;
 using ChroniaHelper.Cores.SampleJumpThrough;
 using MonoMod.Utils;
+using System.Collections;
 
 namespace ChroniaHelper.Entities;
 
@@ -22,6 +23,11 @@ public class SampleJumpThroughUp : JumpThru
 
     private readonly bool attached;
 
+    private float crumbleDelay;
+    private bool createDebris;
+    private bool destroyAttached;
+    private string crumbleSfx;
+
     private readonly StaticMover staticMover;
     private Platform Platform;
 
@@ -33,8 +39,18 @@ public class SampleJumpThroughUp : JumpThru
 
     public SampleJumpThroughUp(EntityData data, Vector2 offset)
         : this(data.Position + offset, data.Width, data.Attr("texture", "default"),
-               data.Int("surfaceIndex", -1), data.Float("animationDelay", 0f),
-               data.Bool("attached", defaultValue: false)) { }
+               data.Int("surfaceIndex", -1), data.Float("animationDelay", -1f),
+               data.Bool("attached", defaultValue: false)) {
+
+        crumbleDelay = data.Float("crumbleDelay", -1f);
+        createDebris = data.Bool("createDebris", defaultValue: true);
+        destroyAttached = data.Bool("destroyAttached", defaultValue: false);
+        crumbleSfx = data.Attr("crumbleSfx", SFX.game_10_quake_rockbreak);
+
+        if (crumbleDelay >= 0f) {
+            Add(new Coroutine(CrumbleSequence()));
+        }
+    }
 
     public SampleJumpThroughUp(Vector2 position, int width, string overrideTexture, int overrideSoundIndex = -1, float animationDelay = 0f, bool attached = false)
         : base(position, width, safe: false)
@@ -282,5 +298,46 @@ public class SampleJumpThroughUp : JumpThru
 
         this.X += move;
         MoveStaticMovers(Vector2.UnitX * move);
+    }
+
+    /// <summary>
+    /// 玩家站上板面后开始倒计时，时间到后板体碎裂。
+    /// </summary>
+    private IEnumerator CrumbleSequence() {
+        while (!HasPlayerRider()) {
+            yield return null;
+        }
+
+        for (float time = 0f; time < crumbleDelay; time += Engine.DeltaTime) {
+            yield return null;
+        }
+
+        Break();
+    }
+
+    /// <summary>
+    /// 碎裂：播放音效、关闭碰撞、按需生成碎屑并销毁吸附的实体。
+    /// </summary>
+    public void Break() {
+        if (!Collidable) {
+            return;
+        }
+
+        Audio.Play(crumbleSfx, Position);
+        Collidable = false;
+
+        if (createDebris) {
+            for (int i = 0; i < Width; i += 8) {
+                if (!Scene.CollideCheck<Solid>(new Rectangle((int) X + i, (int) Y, 8, 8))) {
+                    Scene.Add(Engine.Pooler.Create<Debris>().Init(Position + new Vector2(i + 4, 4), '9', true).BlastFrom(TopCenter));
+                }
+            }
+        }
+
+        if (destroyAttached) {
+            DestroyStaticMovers();
+        }
+
+        RemoveSelf();
     }
 }

@@ -53,8 +53,7 @@ local fieldTable = {
         info = {fieldType = "integer"}
     },
     animationDelay = {
-        data = 0,
-        info = {fieldType = "number"}
+        data = -1,
     },
     attached = {
         data = false,
@@ -83,6 +82,21 @@ local fieldTable = {
     pushPlayer = {
         data = false,
         info = {fieldType = "boolean"}
+    },
+    crumbleDelay = {
+        data = -1,
+    },
+    createDebris = {
+        data = true,
+        info = {fieldType = "boolean"}
+    },
+    destroyAttached = {
+        data = false,
+        info = {fieldType = "boolean"}
+    },
+    crumbleSfx = {
+        data = "event:/new_content/game/10_farewell/quake_rockbreak",
+        info = {fieldType = "string"}
     }
 }
 
@@ -149,6 +163,10 @@ local boardFieldOrder = function(placement)
     end
 
     table.insert(order, "attached")
+    table.insert(order, "crumbleDelay")
+    table.insert(order, "createDebris")
+    table.insert(order, "destroyAttached")
+    table.insert(order, "crumbleSfx")
 
     return order
 end
