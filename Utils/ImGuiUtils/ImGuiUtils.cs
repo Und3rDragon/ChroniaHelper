@@ -1,10 +1,12 @@
 ﻿using ImGuiNET;
+using System.Text;
+using Vector2 = System.Numerics.Vector2;
 using Vector4 = System.Numerics.Vector4;
 
 namespace ChroniaHelper.Utils;
 
 /// <summary>
-/// ImGui 界面通用辅助：颜色互转、带透明度条的颜色编辑控件、提示标记。
+/// ImGui 界面通用辅助：颜色互转、常用控件（列表 / 表格 / 文本输入、提示标记）。
 /// 仅在安装了 ImGuiHelper 时使用。
 /// </summary>
 public static class ImGuiUtils
@@ -68,6 +70,65 @@ public static class ImGuiUtils
     public static void TextColored(CColor color, string text)
     {
         ImGui.TextColored(color.ToImGuiColor(), text);
+    }
+
+    // 开一个带边框、可滚动的列表区域；画完条目后必须调用 EndList
+    public static bool BeginList(string id, Vector2 size = default)
+    {
+        return ImGui.BeginChild(id, size, ImGuiChildFlags.Border);
+    }
+
+    public static void EndList()
+    {
+        ImGui.EndChild();
+    }
+
+    // 占满剩余高度的列表表格：width <= 0 的列按比例拉伸，其余走固定宽度；表头自动生成。
+    // 返回 true 时必须在画完行后调用 EndTable
+    public static bool BeginTable(string id, params (string title, float width)[] columns)
+    {
+        if (!ImGui.BeginTable(id, columns.Length,
+                ImGuiTableFlags.RowBg | ImGuiTableFlags.BordersInnerV | ImGuiTableFlags.ScrollY | ImGuiTableFlags.SizingStretchProp,
+                new Vector2(0f, -1f)))
+        {
+            return false;
+        }
+
+        foreach ((string title, float width) in columns)
+        {
+            if (width > 0f)
+            {
+                ImGui.TableSetupColumn(title, ImGuiTableColumnFlags.WidthFixed, width);
+                continue;
+            }
+
+            ImGui.TableSetupColumn(title, ImGuiTableColumnFlags.WidthStretch, 1f);
+        }
+
+        ImGui.TableHeadersRow();
+        return true;
+    }
+
+    public static void EndTable()
+    {
+        ImGui.EndTable();
+    }
+
+    // 固定宽度的单行文本输入框，缓冲由调用方持有并复用
+    public static void TextInput(string id, byte[] buffer, float width = 0f)
+    {
+        if (width > 0f)
+        {
+            ImGui.SetNextItemWidth(width);
+        }
+
+        ImGui.InputText(id, buffer, (uint)buffer.Length);
+    }
+
+    // 取出文本输入缓冲里的当前内容
+    public static string GetText(byte[] buffer)
+    {
+        return Encoding.UTF8.GetString(buffer).TrimEnd('\0').Trim();
     }
 
     private static byte ToByte(float value)

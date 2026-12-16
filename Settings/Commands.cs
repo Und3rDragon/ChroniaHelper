@@ -24,7 +24,7 @@ public class Commands
         "Toggle the ChroniaHelper ImGui window (requires ImGuiHelper)")]
     public static void ToggleChroniaImgui()
     {
-        SessionChroniaColorGUI.Toggle();
+        ChroniaHelperWindow.Instance.Toggle();
     }
 
     [Command("chronia_math_expression", 

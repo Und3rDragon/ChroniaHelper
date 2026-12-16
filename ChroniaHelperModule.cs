@@ -133,7 +133,7 @@ public class ChroniaHelperModule : EverestModule
         // ImGui 窗口：装了 ImGuiHelper 才注册
         if (ChroniaHelperModule.ImGuiHelperLoaded)
         {
-            ChroniaHelper.Utils.ImGuiGUIs.SessionChroniaColorGUI.Load();
+            ChroniaHelper.Utils.ImGuiGUIs.ChroniaHelperWindow.Instance.Load();
         }
     }
 
@@ -166,7 +166,7 @@ public class ChroniaHelperModule : EverestModule
 
         if (ChroniaHelperModule.ImGuiHelperLoaded)
         {
-            ChroniaHelper.Utils.ImGuiGUIs.SessionChroniaColorGUI.Unload();
+            ChroniaHelper.Utils.ImGuiGUIs.ChroniaHelperWindow.Instance.Unload();
         }
     }
 
@@ -230,7 +230,7 @@ public class ChroniaHelperModule : EverestModule
         // ImGui 窗口：加载期没挂上时在这里补挂一次
         if (ChroniaHelperModule.ImGuiHelperLoaded)
         {
-            ChroniaHelper.Utils.ImGuiGUIs.SessionChroniaColorGUI.Load();
+            ChroniaHelper.Utils.ImGuiGUIs.ChroniaHelperWindow.Instance.Load();
         }
 
         // Temporary.
