@@ -252,12 +252,13 @@ public class ChroniaHelperSettings : EverestModuleSettings
         /// <summary>
         /// 打开/关闭 ImGui 窗口的按键
         /// </summary>
-        [DefaultButtonBinding(0, Keys.OemSemicolon)]
+        [DefaultButtonBinding(0, 0)]
         [SettingName("ChroniaHelper_imGuiButton")]
-        public ButtonBinding GuiBinding { get; set; }
+        public ButtonBinding GuiToggleBinding { get; set; }
 
         // 在这一栏里挂出「键盘配置 / 游戏手柄配置」两行
-        public void CreateGuiBindingEntry(TextMenuExt.SubMenu menu, bool inGame)
+        // 注意：函数名必须是Create<ButtonBinding名字>Entry才可以
+        public void CreateGuiToggleBindingEntry(TextMenuExt.SubMenu menu, bool inGame)
         {
             SubMenuBindings.Attach(menu, this);
         }

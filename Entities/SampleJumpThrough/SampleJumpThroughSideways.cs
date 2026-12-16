@@ -5,6 +5,7 @@ using Mono.Cecil.Cil;
 using MonoMod.Cil;
 using MonoMod.RuntimeDetour;
 using MonoMod.Utils;
+using System.Collections;
 using System.Reflection;
 using static ChroniaHelper.Cores.ExtendedAttributes;
 
@@ -320,6 +321,11 @@ public class SampleJumpThroughSideways : Entity {
     private bool cornerCorrect;
         private bool attached;
 
+    private float crumbleDelay;
+    private bool createDebris;
+    private bool destroyAttached;
+    private string crumbleSfx;
+
         /// <summary>
         /// 粘连组件，用于在玩家抓住板面时把触发传递给宿主实体。
         /// </summary>
@@ -384,7 +390,7 @@ public class SampleJumpThroughSideways : Entity {
             playerInteractingSolid = new Solid(Position, Width, Height, safe: false);
             playerInteractingSolid.Collidable = false;
             playerInteractingSolid.Visible = false;
-            if (!AllowLeftToRight) {
+            if (AllowLeftToRight) {
                 playerInteractingSolid.Position.X += 3f;
             }
 
@@ -407,9 +413,19 @@ public class SampleJumpThroughSideways : Entity {
     }
 
     public SampleJumpThroughSideways(EntityData data, Vector2 offset, bool left)
-        : this(data.Position + offset, data.Height, !left, data.Attr("texture", "default"), data.Float("animationDelay", 0f),
+        : this(data.Position + offset, data.Height, !left, data.Attr("texture", "default"), data.Float("animationDelay", -1f),
               data.Bool("allowClimbing", true), data.Bool("allowWallJumping", true), data.Bool("letSeekersThrough", false), data.Int("surfaceIndex", -1),
-              data.Bool("pushPlayer", false), data.Bool("cornerCorrect"), data.Bool("attached", false)) { }
+              data.Bool("pushPlayer", false), data.Bool("cornerCorrect"), data.Bool("attached", false)) {
+
+        crumbleDelay = data.Float("crumbleDelay", -1f);
+        createDebris = data.Bool("createDebris", defaultValue: true);
+        destroyAttached = data.Bool("destroyAttached", defaultValue: false);
+        crumbleSfx = data.Attr("crumbleSfx", SFX.game_10_quake_rockbreak);
+
+        if (crumbleDelay >= 0f) {
+            Add(new Coroutine(CrumbleSequence()));
+        }
+    }
 
     public override void Added(Scene scene) {
         base.Added(scene);
@@ -547,5 +563,68 @@ public class SampleJumpThroughSideways : Entity {
         Position += shakeOffset;
         base.Render();
         Position -= shakeOffset;
+    }
+
+    /// <summary>
+    /// 玩家剐蹭到板面判定区后开始倒计时，时间到后板体碎裂。
+    /// </summary>
+    private IEnumerator CrumbleSequence() {
+        while (!PlayerOnBoard()) {
+            yield return null;
+        }
+
+        for (float time = 0f; time < crumbleDelay; time += Engine.DeltaTime) {
+            yield return null;
+        }
+
+        Break();
+    }
+
+    /// <summary>
+    /// 玩家是否正贴着板体判定区（抓板或仅剐蹭到判定区均算）。
+    /// </summary>
+    private bool PlayerOnBoard() {
+        return GetPlayerClimbing(this, !AllowLeftToRight) is not null || CollideCheck<Player>();
+    }
+
+    /// <summary>
+    /// 取正攀附在板面上的玩家，同时校验玩家所处的一侧与板体朝向是否相符。
+    /// </summary>
+    private static Player GetPlayerClimbing(Entity platform, bool left) {
+        return SampleJumpThroughUtils.GetPlayerClimbing(platform, left);
+    }
+
+    /// <summary>
+    /// 碎裂：播放音效、关闭碰撞、按需生成碎屑并销毁吸附的实体。
+    /// </summary>
+    public void Break() {
+        if (!Collidable) {
+            return;
+        }
+
+        Audio.Play(crumbleSfx, Position);
+        Collidable = false;
+
+        if (createDebris) {
+            for (int i = 0; i < Height; i += 8) {
+                if (!Scene.CollideCheck<Solid>(new Rectangle((int) X, (int) Y + i, 8, 8))) {
+                    Scene.Add(Engine.Pooler.Create<Debris>().Init(Position + new Vector2(4, i + 4), '9', true).BlastFrom(Center));
+                }
+            }
+        }
+
+        if (destroyAttached) {
+            // 销毁吸附在本板上的实体（Sideways 不是 Platform，需自行遍历）
+            if (playerInteractingSolid is not null) {
+                foreach (StaticMover component in Scene.Tracker.GetComponents<StaticMover>()) {
+                    if (component.Platform == playerInteractingSolid) {
+                        component.Destroy();
+                    }
+                }
+                playerInteractingSolid.RemoveSelf();
+            }
+        }
+
+        RemoveSelf();
     }
 }
