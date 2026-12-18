@@ -6,6 +6,7 @@ using ChroniaHelper.Imports;
 using ChroniaHelper.Utils;
 using ChroniaHelper.Utils.ChroniaSystem;
 using Microsoft.Xna.Framework.Input;
+using MonoMod.Cil;
 using MonoMod.Utils;
 using YoctoHelper.Hooks;
 using static ChroniaHelper.Cores.ExtendedAttributes;
@@ -30,6 +31,11 @@ public static class MapProcessor
         On.Celeste.Player.IntroRespawnEnd += AfterRespawn;
         On.Celeste.LevelLoader.StartLevel += OnLevelStart;
         On.Celeste.LevelLoader.LoadingThread_Safe += OverrideLoadingThread;
+
+        if (!Md.FrostHelperLoaded)
+        {
+            IL.Celeste.BloomRenderer.Apply += BloomRenderer_Apply;
+        }
     }
 
     [UnloadHook]
@@ -48,6 +54,11 @@ public static class MapProcessor
         On.Celeste.Player.IntroRespawnEnd -= AfterRespawn;
         On.Celeste.LevelLoader.StartLevel -= OnLevelStart;
         On.Celeste.LevelLoader.LoadingThread_Safe -= OverrideLoadingThread;
+
+        if (!Md.FrostHelperLoaded)
+        {
+            IL.Celeste.BloomRenderer.Apply -= BloomRenderer_Apply;
+        }
     }
 
     // Variables
@@ -494,12 +505,55 @@ public static class MapProcessor
 
     public static Color GetBloomColor()
     {
-        return ChroniaHelperModule.Instance.HookManager.GetHookDataValue<Color>(HookId.BloomColor);
+        if (Md.FrostHelperLoaded)
+        {
+            Color? frost = APIFrostHelper.GetBloomColor?.Invoke();
+            if (frost.HasValue) return frost.Value;
+        }
+
+        return GetBloomChroniaColor().GetValueOrDefault(CColor.White).Parsed();
+    }
+
+    public static CColor? GetBloomChroniaColor()
+    {
+        if (Md.FrostHelperLoaded)
+        {
+            Color? frost = APIFrostHelper.GetBloomColor?.Invoke();
+            if (frost.HasValue) return new CColor(frost.Value);
+        }
+
+        return Md.Session.LevelBloomColor;
     }
 
     public static void SetBloomColor(Color value)
     {
-        ChroniaHelperModule.Instance.HookManager.SetHookDataValue<Color>(HookId.BloomColor, value, false);
+        if (Md.FrostHelperLoaded)
+        {
+            APIFrostHelper.SetBloomColor?.Invoke(value);
+            return;
+        }
+
+        Md.Session.LevelBloomColor = new(value);
+    }
+
+    public static void SetBloomColor(CColor value)
+    {
+        if (Md.FrostHelperLoaded)
+        {
+            APIFrostHelper.SetBloomColor?.Invoke(value.Parsed());
+            return;
+        }
+
+        Md.Session.LevelBloomColor = value;
+    }
+
+    private static void BloomRenderer_Apply(ILContext il)
+    {
+        ILCursor cursor = new(il);
+        while (cursor.TryGotoNext(MoveType.After, instr => instr.MatchCall<Color>("get_White")))
+        {
+            cursor.EmitDelegate(GetBloomColor);
+        }
     }
 
     public static void SetBloomBase(float value, Level level = null)
