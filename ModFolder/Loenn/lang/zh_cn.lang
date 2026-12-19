@@ -1373,7 +1373,7 @@ entities.ChroniaHelper/CodeButton.placements.name.codeButton=Code Button
 
 entities.ChroniaHelper/SetFlagController.placements.name.controller=Set Flag Controller
 entities.ChroniaHelper/SetFlagController.attributes.description.flags=flag 之间用逗号分隔\n带 "!" 的 flag 会关闭\n带 "*" 的 flag 为全局 flag\n带 "?" 的 flag 为死亡后清除的临时 flag\n带 "#" 的 flag 为换房间后清除的临时 flag
-entities.ChroniaHelper/SetFlagController.attributes.description.parameters=模式为 "On Interval" 时，此字段为间隔\n模式为 "On Flags" 时，请输入一串用逗号分隔的 flag\n以 "!" 开头的 flag 表示取反
+entities.ChroniaHelper/SetFlagController.attributes.description.parameters=输入内容取决于 "Mode"：\n"On Interval" - 间隔秒数\n"On Flags Enable/Disable/State" - 一串用逗号分隔的 flag，以 "!" 开头的 flag 表示取反，须全部为真\n"On Chronia Expression Enable/Disable/State" - Chronia 数学表达式，结果不为 0 时状态为真\n"On Frost Session Expression Enable/Disable/State" - Frost Helper 的 Session 表达式\n"On Chronia Flag Logic Expression Enable/Disable/State" - flag 逻辑表达式，用 "&&"、"||" 和 "()"，其他符号视为 flag 名
 entities.ChroniaHelper/SetFlagController.attributes.description.chroniaMathExpession=对于 ChroniaHelper Chronia Expressions，规则如下：\n有一些内置词代表常量，例如 "pi"、"e" 等\n任何无法识别的字符串都会被当作 Session.Slider 的值\n例如 "hahaha"、"Undefined123" 等\n可使用常规运算符号连接不同的值。\n例如 "1+2"、"someSlider-anotherSlider+25"\n只能用括号进行分层。\n例如 "(3+4)*mySlider-(27+3)*15"\n使用 "{}" 可读取游戏内的 flag 值，为真的 flag 等于 1，为假的等于 0\n例如 "{myFlag}+({anotherFlag}-3)*17"\n可使用 "[]" 定义函数，目前仅支持少量表达式，\n例如 "sin"、"cos"、"tan"、"log"、"pow"、"sqrt" 等。\n例如 "8*sin[2*pow[t,2]]+4"
 entities.ChroniaHelper/SetFlagController.attributes.description.chroniaFlagLogicExpression=使用 "&&" 表示与、"||" 表示或、"()" 分层的表达式，\n其它符号都会被视为 flag 名，例如：\n(flagA || flagB) && (flagC || (flagD && flagE))
 entities.ChroniaHelper/SetFlagController.attributes.description.valueType=若设为 "General Toggle" 模式，与 "flags" 说明中描述的不同，\nflag 中的 "!" 会被当作普通字符而不是语法
@@ -1408,7 +1408,7 @@ entities.ChroniaHelper/Balloon.placements.name.balloon=Balloon (Customizable)
 
 entities.ChroniaHelper/SetFlagSequenceController.placements.name.controller=Set Flag Sequence Controller
 entities.ChroniaHelper/SetFlagSequenceController.attributes.description.flagSequence=表示该实体应如何操作 flag 的序列。序列中可以包含 flag 或延迟。\n序列用 ";" 分隔，例如 "flagA;0.5;flagB"。\n延迟直接写一个数字即可。\nflag 可以是多个用逗号分隔的 flag，例如 "flag1,!flag2,?flag3,*flag4"。\n"flag" 表示激活该 flag。\n"!flag" 表示关闭该 flag。\n"?flag" 表示启用一个临时 flag。\n"*flag" 表示设置一个全局 flag。\n示例已填入字段中。
-entities.ChroniaHelper/SetFlagSequenceController.attributes.description.parameters=当 "mode" 设为 "On Flags" 时，在此输入所需的 flag。\n当模式为 "On Chronia Expression" 或 "On Frost Expression" 时，在此输入表达式。
+entities.ChroniaHelper/SetFlagSequenceController.attributes.description.parameters=输入内容取决于 "Mode"：\n"On Interval" - 间隔秒数\n"On Flags Enable/Disable/State" - 一串用逗号分隔的 flag，以 "!" 开头的 flag 表示取反，须全部为真\n"On Chronia Expression Enable/Disable/State" - Chronia 数学表达式，结果不为 0 时状态为真\n"On Frost Session Expression Enable/Disable/State" - Frost Helper 的 Session 表达式\n"On Chronia Flag Logic Expression Enable/Disable/State" - flag 逻辑表达式，用 "&&"、"||" 和 "()"，其他符号视为 flag 名
 entities.ChroniaHelper/SetFlagSequenceController.attributes.description.chroniaMathExpession=对于 ChroniaHelper Chronia Expressions，规则如下：\n有一些内置词代表常量，例如 "pi"、"e" 等\n任何无法识别的字符串都会被当作 Session.Slider 的值\n例如 "hahaha"、"Undefined123" 等\n可使用常规运算符号连接不同的值。\n例如 "1+2"、"someSlider-anotherSlider+25"\n只能用括号进行分层。\n例如 "(3+4)*mySlider-(27+3)*15"\n使用 "{}" 可读取游戏内的 flag 值，为真的 flag 等于 1，为假的等于 0\n例如 "{myFlag}+({anotherFlag}-3)*17"\n可使用 "[]" 定义函数，目前仅支持少量表达式，\n例如 "sin"、"cos"、"tan"、"log"、"pow"、"sqrt" 等。\n例如 "8*sin[2*pow[t,2]]+4"
 entities.ChroniaHelper/SetFlagSequenceController.attributes.description.chroniaFlagLogicExpression=使用 "&&" 表示与、"||" 表示或、"()" 分层的表达式，\n其它符号都会被视为 flag 名，例如：\n(flagA || flagB) && (flagC || (flagD && flagE))
 
@@ -1531,7 +1531,7 @@ entities.ChroniaHelper/ForceMovementController.placements.name.controller=Force 
 
 entities.ChroniaHelper/SetCounterController.placements.name.controller=Set Counter Controller
 entities.ChroniaHelper/SetCounterController.attributes.description.flags=flag 之间用逗号分隔\n带 "!" 的 flag 会关闭\n带 "*" 的 flag 为全局 flag\n带 "?" 的 flag 为死亡后清除的临时 flag\n带 "#" 的 flag 为换房间后清除的临时 flag
-entities.ChroniaHelper/SetCounterController.attributes.description.parameters=模式为 "On Interval" 时，此字段为间隔\n模式为 "On Flags" 时，请输入一串用逗号分隔的 flag\n以 "!" 开头的 flag 表示取反
+entities.ChroniaHelper/SetCounterController.attributes.description.parameters=输入内容取决于 "Mode"：\n"On Interval" - 间隔秒数\n"On Flags Enable/Disable/State" - 一串用逗号分隔的 flag，以 "!" 开头的 flag 表示取反，须全部为真\n"On Chronia Expression Enable/Disable/State" - Chronia 数学表达式，结果不为 0 时状态为真\n"On Frost Session Expression Enable/Disable/State" - Frost Helper 的 Session 表达式\n"On Chronia Flag Logic Expression Enable/Disable/State" - flag 逻辑表达式，用 "&&"、"||" 和 "()"，其他符号视为 flag 名
 entities.ChroniaHelper/SetCounterController.attributes.description.chroniaMathExpession=对于 ChroniaHelper Chronia Expressions，规则如下：\n有一些内置词代表常量，例如 "pi"、"e" 等\n任何无法识别的字符串都会被当作 Session.Slider 的值\n例如 "hahaha"、"Undefined123" 等\n可使用常规运算符号连接不同的值。\n例如 "1+2"、"someSlider-anotherSlider+25"\n只能用括号进行分层。\n例如 "(3+4)*mySlider-(27+3)*15"\n使用 "{}" 可读取游戏内的 flag 值，为真的 flag 等于 1，为假的等于 0\n例如 "{myFlag}+({anotherFlag}-3)*17"\n可使用 "[]" 定义函数，目前仅支持少量表达式，\n例如 "sin"、"cos"、"tan"、"log"、"pow"、"sqrt" 等。\n例如 "8*sin[2*pow[t,2]]+4"
 entities.ChroniaHelper/SetCounterController.attributes.description.chroniaFlagLogicExpression=使用 "&&" 表示与、"||" 表示或、"()" 分层的表达式，\n其它符号都会被视为 flag 名，例如：\n(flagA || flagB) && (flagC || (flagD && flagE))
 entities.ChroniaHelper/SetCounterController.attributes.description.value2=仅在开启 "randomize" 时，与 "value" 一起定义取值范围
@@ -1541,7 +1541,7 @@ entities.ChroniaHelper/SetCounterController.attributes.description.randomizeValu
 
 entities.ChroniaHelper/SetSliderController.placements.name.controller=Set Slider Controller
 entities.ChroniaHelper/SetSliderController.attributes.description.flags=flag 之间用逗号分隔\n带 "!" 的 flag 会关闭\n带 "*" 的 flag 为全局 flag\n带 "?" 的 flag 为死亡后清除的临时 flag\n带 "#" 的 flag 为换房间后清除的临时 flag
-entities.ChroniaHelper/SetSliderController.attributes.description.parameters=模式为 "On Interval" 时，此字段为间隔\n模式为 "On Flags" 时，请输入一串用逗号分隔的 flag\n以 "!" 开头的 flag 表示取反
+entities.ChroniaHelper/SetSliderController.attributes.description.parameters=输入内容取决于 "Mode"：\n"On Interval" - 间隔秒数\n"On Flags Enable/Disable/State" - 一串用逗号分隔的 flag，以 "!" 开头的 flag 表示取反，须全部为真\n"On Chronia Expression Enable/Disable/State" - Chronia 数学表达式，结果不为 0 时状态为真\n"On Frost Session Expression Enable/Disable/State" - Frost Helper 的 Session 表达式\n"On Chronia Flag Logic Expression Enable/Disable/State" - flag 逻辑表达式，用 "&&"、"||" 和 "()"，其他符号视为 flag 名
 entities.ChroniaHelper/SetSliderController.attributes.description.chroniaMathExpession=对于 ChroniaHelper Chronia Expressions，规则如下：\n有一些内置词代表常量，例如 "pi"、"e" 等\n任何无法识别的字符串都会被当作 Session.Slider 的值\n例如 "hahaha"、"Undefined123" 等\n可使用常规运算符号连接不同的值。\n例如 "1+2"、"someSlider-anotherSlider+25"\n只能用括号进行分层。\n例如 "(3+4)*mySlider-(27+3)*15"\n使用 "{}" 可读取游戏内的 flag 值，为真的 flag 等于 1，为假的等于 0\n例如 "{myFlag}+({anotherFlag}-3)*17"\n可使用 "[]" 定义函数，目前仅支持少量表达式，\n例如 "sin"、"cos"、"tan"、"log"、"pow"、"sqrt" 等。\n例如 "8*sin[2*pow[t,2]]+4"
 entities.ChroniaHelper/SetSliderController.attributes.description.chroniaFlagLogicExpression=使用 "&&" 表示与、"||" 表示或、"()" 分层的表达式，\n其它符号都会被视为 flag 名，例如：\n(flagA || flagB) && (flagC || (flagD && flagE))
 entities.ChroniaHelper/SetSliderController.attributes.description.value2=仅在开启 "randomize" 时，与 "value" 一起定义取值范围
@@ -1550,7 +1550,7 @@ entities.ChroniaHelper/SetSliderController.attributes.description.randomizeValue
 # ================= Set Chronia Helper Random Seed Controller
 
 entities.ChroniaHelper/SetChroniaHelperRandomSeedController.placements.name.controller=Set ChroniaHelper Random Seed Controller
-entities.ChroniaHelper/SetChroniaHelperRandomSeedController.attributes.description.parameters=模式为 "On Interval" 时，此字段为间隔\n模式为 "On Flags" 时，请输入一串用逗号分隔的 flag\n以 "!" 开头的 flag 表示取反
+entities.ChroniaHelper/SetChroniaHelperRandomSeedController.attributes.description.parameters=输入内容取决于 "Mode"：\n"On Interval" - 间隔秒数\n"On Flags Enable/Disable/State" - 一串用逗号分隔的 flag，以 "!" 开头的 flag 表示取反，须全部为真\n"On Chronia Expression Enable/Disable/State" - Chronia 数学表达式，结果不为 0 时状态为真\n"On Frost Session Expression Enable/Disable/State" - Frost Helper 的 Session 表达式\n"On Chronia Flag Logic Expression Enable/Disable/State" - flag 逻辑表达式，用 "&&"、"||" 和 "()"，其他符号视为 flag 名
 entities.ChroniaHelper/SetChroniaHelperRandomSeedController.attributes.description.chroniaMathExpession=对于 ChroniaHelper Chronia Expressions，规则如下：\n有一些内置词代表常量，例如 "pi"、"e" 等\n任何无法识别的字符串都会被当作 Session.Slider 的值\n例如 "hahaha"、"Undefined123" 等\n可使用常规运算符号连接不同的值。\n例如 "1+2"、"someSlider-anotherSlider+25"\n只能用括号进行分层。\n例如 "(3+4)*mySlider-(27+3)*15"\n使用 "{}" 可读取游戏内的 flag 值，为真的 flag 等于 1，为假的等于 0\n例如 "{myFlag}+({anotherFlag}-3)*17"\n可使用 "[]" 定义函数，目前仅支持少量表达式，\n例如 "sin"、"cos"、"tan"、"log"、"pow"、"sqrt" 等。\n例如 "8*sin[2*pow[t,2]]+4"
 entities.ChroniaHelper/SetChroniaHelperRandomSeedController.attributes.description.chroniaFlagLogicExpression=使用 "&&" 表示与、"||" 表示或、"()" 分层的表达式，\n其它符号都会被视为 flag 名，例如：\n(flagA || flagB) && (flagC || (flagD && flagE))
 
@@ -1623,7 +1623,7 @@ entities.ChroniaHelper/AnotherTileEntity.placements.name.tile=Another Tile Entit
 
 entities.ChroniaHelper/SetSessionValueSequenceController.placements.name.controller=Set Session Value Sequence Controller
 entities.ChroniaHelper/SetSessionValueSequenceController.attributes.description.sequence=一串以 ';' 分隔的命令，每条命令也可以\n用 ',' 拆成子命令\n\n命令与子命令：\n直接写一个数字（例如 "...; 0.5; ..."）表示延迟\n一个等式，由若干个用 '=' 连接的名字开头（例如 "flagA = flagB = ..."）\n表示这些值会从最后一个值起逐个赋值\n最后一个值显然是最重要的\n若最后一个值为布尔值（例如 "flagA = true"），左侧的名字会被当作 flag\n于是 "flagA" 会被激活\n若最后一个值为整数（例如 "counterA = 1"），左侧的名字会被当作 counter\n于是 "counterA" 会被设为 1\n若最后一个值为浮点数（例如 "sliderA = 1.0"），左侧的名字会被当作 slider\n于是 "sliderA" 会被设为 1.0\n\n声明：\n若已知某些名字是 flag、counter 或 slider，\n可以通过在名字前加前缀来声明类型\n（例如 "flag:flagA"、"counter:counterA"、"slider:sliderA"）\n这样 "flagA" 只会被当作 flag：最终值为真（bool）或非零（数字）时被设为 true\n"counterA" 只会被当作 counter，"sliderA" 只会被当作 slider，\n最终值为数字时会被设置；最终值为布尔真时设为 1，\n布尔假时设为 0。
-entities.ChroniaHelper/SetSessionValueSequenceController.attributes.description.parameters=当 "mode" 设为 "On Flags" 时，在此输入所需的 flag。\n当模式为 "On Chronia Expression" 或 "On Frost Expression" 时，在此输入表达式。
+entities.ChroniaHelper/SetSessionValueSequenceController.attributes.description.parameters=输入内容取决于 "Mode"：\n"On Interval" - 间隔秒数\n"On Flags Enable/Disable/State" - 一串用逗号分隔的 flag，以 "!" 开头的 flag 表示取反，须全部为真\n"On Chronia Expression Enable/Disable/State" - Chronia 数学表达式，结果不为 0 时状态为真\n"On Frost Session Expression Enable/Disable/State" - Frost Helper 的 Session 表达式\n"On Chronia Flag Logic Expression Enable/Disable/State" - flag 逻辑表达式，用 "&&"、"||" 和 "()"，其他符号视为 flag 名
 entities.ChroniaHelper/SetSessionValueSequenceController.attributes.description.chroniaMathExpession=对于 ChroniaHelper Chronia Expressions，规则如下：\n有一些内置词代表常量，例如 "pi"、"e" 等\n任何无法识别的字符串都会被当作 Session.Slider 的值\n例如 "hahaha"、"Undefined123" 等\n可使用常规运算符号连接不同的值。\n例如 "1+2"、"someSlider-anotherSlider+25"\n只能用括号进行分层。\n例如 "(3+4)*mySlider-(27+3)*15"\n使用 "{}" 可读取游戏内的 flag 值，为真的 flag 等于 1，为假的等于 0\n例如 "{myFlag}+({anotherFlag}-3)*17"\n可使用 "[]" 定义函数，目前仅支持少量表达式，\n例如 "sin"、"cos"、"tan"、"log"、"pow"、"sqrt" 等。\n例如 "8*sin[2*pow[t,2]]+4"
 entities.ChroniaHelper/SetSessionValueSequenceController.attributes.description.chroniaFlagLogicExpression=使用 "&&" 表示与、"||" 表示或、"()" 分层的表达式，\n其它符号都会被视为 flag 名，例如：\n(flagA || flagB) && (flagC || (flagD && flagE))
 
@@ -1639,7 +1639,7 @@ entities.ChroniaHelper/ReversedGravityJelly.placements.name.glider=Reversed Grav
 
 entities.ChroniaHelper/GeneralEnviromentController.placements.name.controller=General Environment Controller (Timed Fade)
 entities.ChroniaHelper/GeneralEnviromentController.attributes.description.fadeTime=若等于或小于 0，数值会立即改变。否则作为渐变时长使用
-entities.ChroniaHelper/GeneralEnviromentController.attributes.description.parameters=当 "mode" 设为 "On Flags" 时，在此输入所需的 flag。\n当模式为 "On Chronia Expression" 或 "On Frost Expression" 时，在此输入表达式。
+entities.ChroniaHelper/GeneralEnviromentController.attributes.description.parameters=输入内容取决于 "Mode"：\n"On Interval" - 间隔秒数\n"On Flags Enable/Disable/State" - 一串用逗号分隔的 flag，以 "!" 开头的 flag 表示取反，须全部为真\n"On Chronia Expression Enable/Disable/State" - Chronia 数学表达式，结果不为 0 时状态为真\n"On Frost Session Expression Enable/Disable/State" - Frost Helper 的 Session 表达式\n"On Chronia Flag Logic Expression Enable/Disable/State" - flag 逻辑表达式，用 "&&"、"||" 和 "()"，其他符号视为 flag 名
 entities.ChroniaHelper/GeneralEnviromentController.attributes.description.chroniaMathExpession=对于 ChroniaHelper Chronia Expressions，规则如下：\n有一些内置词代表常量，例如 "pi"、"e" 等\n任何无法识别的字符串都会被当作 Session.Slider 的值\n例如 "hahaha"、"Undefined123" 等\n可使用常规运算符号连接不同的值。\n例如 "1+2"、"someSlider-anotherSlider+25"\n只能用括号进行分层。\n例如 "(3+4)*mySlider-(27+3)*15"\n使用 "{}" 可读取游戏内的 flag 值，为真的 flag 等于 1，为假的等于 0\n例如 "{myFlag}+({anotherFlag}-3)*17"\n可使用 "[]" 定义函数，目前仅支持少量表达式，\n例如 "sin"、"cos"、"tan"、"log"、"pow"、"sqrt" 等。\n例如 "8*sin[2*pow[t,2]]+4"
 entities.ChroniaHelper/GeneralEnviromentController.attributes.description.chroniaFlagLogicExpression=使用 "&&" 表示与、"||" 表示或、"()" 分层的表达式，\n其它符号都会被视为 flag 名，例如：\n(flagA || flagB) && (flagC || (flagD && flagE))
 
@@ -1655,21 +1655,21 @@ entities.ChroniaHelper/FormulaConverter.attributes.description.targetName=公式
 entities.ChroniaHelper/FormulaConverter.attributes.description.isCounter=为真时最终值会设为 counter，否则设为 slider
 entities.ChroniaHelper/FormulaConverter.attributes.description.formulaTimeFields=一串时间值，用于定义时间变量小于某个值时的情况\n会使用匹配的公式进行计算\n例如 "1,3,5" 表示：时间值小于 1 时用第 1 个公式计算，\n时间值小于 3 时用第 2 个公式，\n时间值小于 5 时用第 3 个公式\n注意：若公式数量多于 3 个，\n时间值等于或大于 5 时会使用第 4 个表达式
 entities.ChroniaHelper/FormulaConverter.attributes.description.formulaExpressions=与时间字段相匹配的一组表达式
-entities.ChroniaHelper/FormulaConverter.attributes.description.parameters=当 "mode" 设为 "On Flags" 时，在此输入所需的 flag。\n当模式为 "On Chronia Expression" 或 "On Frost Expression" 时，在此输入表达式。
+entities.ChroniaHelper/FormulaConverter.attributes.description.parameters=输入内容取决于 "Mode"：\n"On Interval" - 间隔秒数\n"On Flags Enable/Disable/State" - 一串用逗号分隔的 flag，以 "!" 开头的 flag 表示取反，须全部为真\n"On Chronia Expression Enable/Disable/State" - Chronia 数学表达式，结果不为 0 时状态为真\n"On Frost Session Expression Enable/Disable/State" - Frost Helper 的 Session 表达式\n"On Chronia Flag Logic Expression Enable/Disable/State" - flag 逻辑表达式，用 "&&"、"||" 和 "()"，其他符号视为 flag 名
 
 # ========================= Set Flag Logic Controller
 
 entities.ChroniaHelper/SetFlagLogicController.placements.name.controller=Set Flag Logic Controller
 entities.ChroniaHelper/SetFlagLogicController.attributes.description.emptyExpressionValue=当 "value" 字段为空时会使用该值
 entities.ChroniaHelper/SetFlagLogicController.attributes.description.emptyRevertExpressionValue=当 "revertValue" 字段为空时会使用该值
-entities.ChroniaHelper/SetFlagLogicController.attributes.description.parameters=当 "mode" 设为 "On Flags" 时，在此输入所需的 flag。\n当模式为 "On Chronia Expression" 或 "On Frost Expression" 时，在此输入表达式。
+entities.ChroniaHelper/SetFlagLogicController.attributes.description.parameters=输入内容取决于 "Mode"：\n"On Interval" - 间隔秒数\n"On Flags Enable/Disable/State" - 一串用逗号分隔的 flag，以 "!" 开头的 flag 表示取反，须全部为真\n"On Chronia Expression Enable/Disable/State" - Chronia 数学表达式，结果不为 0 时状态为真\n"On Frost Session Expression Enable/Disable/State" - Frost Helper 的 Session 表达式\n"On Chronia Flag Logic Expression Enable/Disable/State" - flag 逻辑表达式，用 "&&"、"||" 和 "()"，其他符号视为 flag 名
 entities.ChroniaHelper/SetFlagLogicController.attributes.description.chroniaMathExpession=对于 ChroniaHelper Chronia Expressions，规则如下：\n有一些内置词代表常量，例如 "pi"、"e" 等\n任何无法识别的字符串都会被当作 Session.Slider 的值\n例如 "hahaha"、"Undefined123" 等\n可使用常规运算符号连接不同的值。\n例如 "1+2"、"someSlider-anotherSlider+25"\n只能用括号进行分层。\n例如 "(3+4)*mySlider-(27+3)*15"\n使用 "{}" 可读取游戏内的 flag 值，为真的 flag 等于 1，为假的等于 0\n例如 "{myFlag}+({anotherFlag}-3)*17"\n可使用 "[]" 定义函数，目前仅支持少量表达式，\n例如 "sin"、"cos"、"tan"、"log"、"pow"、"sqrt" 等。\n例如 "8*sin[2*pow[t,2]]+4"
 entities.ChroniaHelper/SetFlagLogicController.attributes.description.chroniaFlagLogicExpression=使用 "&&" 表示与、"||" 表示或、"()" 分层的表达式，\n其它符号都会被视为 flag 名，例如：\n(flagA || flagB) && (flagC || (flagD && flagE))
 
 # ========================== Set General Environment Controller
 
 entities.ChroniaHelper/SetGeneralEnvironmentController.placements.name.controller=General Environment Controller (Session Value)
-entities.ChroniaHelper/SetGeneralEnvironmentController.attributes.description.parameters=当 "mode" 设为 "On Flags" 时，在此输入所需的 flag。\n当模式为 "On Chronia Expression" 或 "On Frost Expression" 时，在此输入表达式。
+entities.ChroniaHelper/SetGeneralEnvironmentController.attributes.description.parameters=输入内容取决于 "Mode"：\n"On Interval" - 间隔秒数\n"On Flags Enable/Disable/State" - 一串用逗号分隔的 flag，以 "!" 开头的 flag 表示取反，须全部为真\n"On Chronia Expression Enable/Disable/State" - Chronia 数学表达式，结果不为 0 时状态为真\n"On Frost Session Expression Enable/Disable/State" - Frost Helper 的 Session 表达式\n"On Chronia Flag Logic Expression Enable/Disable/State" - flag 逻辑表达式，用 "&&"、"||" 和 "()"，其他符号视为 flag 名
 entities.ChroniaHelper/SetGeneralEnvironmentController.attributes.description.chroniaMathExpession=对于 ChroniaHelper Chronia Expressions，规则如下：\n有一些内置词代表常量，例如 "pi"、"e" 等\n任何无法识别的字符串都会被当作 Session.Slider 的值\n例如 "hahaha"、"Undefined123" 等\n可使用常规运算符号连接不同的值。\n例如 "1+2"、"someSlider-anotherSlider+25"\n只能用括号进行分层。\n例如 "(3+4)*mySlider-(27+3)*15"\n使用 "{}" 可读取游戏内的 flag 值，为真的 flag 等于 1，为假的等于 0\n例如 "{myFlag}+({anotherFlag}-3)*17"\n可使用 "[]" 定义函数，目前仅支持少量表达式，\n例如 "sin"、"cos"、"tan"、"log"、"pow"、"sqrt" 等。\n例如 "8*sin[2*pow[t,2]]+4"
 entities.ChroniaHelper/SetGeneralEnvironmentController.attributes.description.chroniaFlagLogicExpression=使用 "&&" 表示与、"||" 表示或、"()" 分层的表达式，\n其它符号都会被视为 flag 名，例如：\n(flagA || flagB) && (flagC || (flagD && flagE))
 
@@ -1839,7 +1839,7 @@ entities.ChroniaHelper/HoldableFlagController.placements.name.controller=Holdabl
 entities.ChroniaHelper/SliderWindController.placements.name.controller=Slider Wind Controller
 entities.ChroniaHelper/SliderWindController.attributes.description.chroniaFlagLogicExpression=使用 "&&" 表示与、"||" 表示或、"()" 分层的表达式，\n其它符号都会被视为 flag 名，例如：\n(flagA || flagB) && (flagC || (flagD && flagE))
 entities.ChroniaHelper/SliderWindController.attributes.description.chroniaMathExpession=对于 ChroniaHelper Chronia Expressions，规则如下：\n有一些内置词代表常量，例如 "pi"、"e" 等\n任何无法识别的字符串都会被当作 Session.Slider 的值\n例如 "hahaha"、"Undefined123" 等\n可使用常规运算符号连接不同的值。\n例如 "1+2"、"someSlider-anotherSlider+25"\n只能用括号进行分层。\n例如 "(3+4)*mySlider-(27+3)*15"\n使用 "{}" 可读取游戏内的 flag 值，为真的 flag 等于 1，为假的等于 0\n例如 "{myFlag}+({anotherFlag}-3)*17"\n可使用 "[]" 定义函数，目前仅支持少量表达式，\n例如 "sin"、"cos"、"tan"、"log"、"pow"、"sqrt" 等。\n例如 "8*sin[2*pow[t,2]]+4"
-entities.ChroniaHelper/SliderWindController.attributes.description.parameters=模式为 "On Interval" 时，此字段为间隔\n模式为 "On Flags" 时，请输入一串用逗号分隔的 flag\n以 "!" 开头的 flag 表示取反
+entities.ChroniaHelper/SliderWindController.attributes.description.parameters=输入内容取决于 "Mode"：\n"On Interval" - 间隔秒数\n"On Flags Enable/Disable/State" - 一串用逗号分隔的 flag，以 "!" 开头的 flag 表示取反，须全部为真\n"On Chronia Expression Enable/Disable/State" - Chronia 数学表达式，结果不为 0 时状态为真\n"On Frost Session Expression Enable/Disable/State" - Frost Helper 的 Session 表达式\n"On Chronia Flag Logic Expression Enable/Disable/State" - flag 逻辑表达式，用 "&&"、"||" 和 "()"，其他符号视为 flag 名
 
 # ========================== Event Volume Fade
 
@@ -1974,6 +1974,24 @@ entities.ChroniaHelper/LightningMuter.placements.name.lightning=Lightning Muter
 entities.ChroniaHelper/LightningMuter.attributes.description.flag=该 flag 成立时静音雷电环境音\n留空表示始终静音
 entities.ChroniaHelper/LightningMuter.attributes.description.AudioPlayingClass=改为静音该类实体的音频，而不是雷电环境音\n留空表示静音雷电环境音
 
+entities.ChroniaHelper/FlagCounterApproachingController.placements.name.controller=标记提速计数器控制器
+entities.ChroniaHelper/FlagCounterApproachingController.attributes.description.targetName=要逐渐靠近目标值的计数器名称。
+entities.ChroniaHelper/FlagCounterApproachingController.attributes.description.valueWhenOff=状态为关时的目标值，填数字或其他计数器名称。
+entities.ChroniaHelper/FlagCounterApproachingController.attributes.description.valueWhenOn=状态为开时的目标值，填数字或其他计数器名称。
+entities.ChroniaHelper/FlagCounterApproachingController.attributes.description.timeOrSpeed="Curve Mode" 为 "Time Curve" 时，为用于拟合逐渐曲线的时间（秒）。\n"Curve Mode" 为 "Static Speed" 时，为每秒的恒定逐渐速度。
+entities.ChroniaHelper/FlagCounterApproachingController.attributes.description.curveMode=数值靠近目标值的方式：\n"Time Curve" - 把 "Time Or Speed" 当作时间参数来拟合曲线\n"Static Speed" - 把 "Time Or Speed" 当作每秒的恒定速度
+entities.ChroniaHelper/FlagCounterApproachingController.attributes.description.cShape=逐渐曲线的形状幂，1 为线性，更大则开头更慢结尾更快。
+entities.ChroniaHelper/FlagCounterApproachingController.attributes.description.cTime=逐渐曲线的时长幂，更大则整体更缓更平。
+entities.ChroniaHelper/FlagCounterApproachingController.attributes.description.parameters=输入内容取决于 "Mode"：\n"On Flags Enable/Disable/State" - 一串用逗号分隔的 flag，以 "!" 开头的 flag 表示取反，须全部为真\n"On Chronia Expression Enable/Disable/State" - Chronia 数学表达式，结果不为 0 时状态为真\n"On Frost Session Expression Enable/Disable/State" - Frost Helper 的 Session 表达式\n"On Chronia Flag Logic Expression Enable/Disable/State" - flag 逻辑表达式，用 "&&"、"||" 和 "()"，其他符号视为 flag 名
+entities.ChroniaHelper/FlagSliderApproachingController.placements.name.controller=标记提速滑动控制器
+entities.ChroniaHelper/FlagSliderApproachingController.attributes.description.targetName=要逐渐靠近目标值的滑动名称。
+entities.ChroniaHelper/FlagSliderApproachingController.attributes.description.valueWhenOff=状态为关时的目标值，填数字或其他滑动名称。
+entities.ChroniaHelper/FlagSliderApproachingController.attributes.description.valueWhenOn=状态为开时的目标值，填数字或其他滑动名称。
+entities.ChroniaHelper/FlagSliderApproachingController.attributes.description.timeOrSpeed="Curve Mode" 为 "Time Curve" 时，为用于拟合逐渐曲线的时间（秒）。\n"Curve Mode" 为 "Static Speed" 时，为每秒的恒定逐渐速度。
+entities.ChroniaHelper/FlagSliderApproachingController.attributes.description.curveMode=数值靠近目标值的方式：\n"Time Curve" - 把 "Time Or Speed" 当作时间参数来拟合曲线\n"Static Speed" - 把 "Time Or Speed" 当作每秒的恒定速度
+entities.ChroniaHelper/FlagSliderApproachingController.attributes.description.cShape=逐渐曲线的形状幂，1 为线性，更大则开头更慢结尾更快。
+entities.ChroniaHelper/FlagSliderApproachingController.attributes.description.cTime=逐渐曲线的时长幂，更大则整体更缓更平。
+entities.ChroniaHelper/FlagSliderApproachingController.attributes.description.parameters=输入内容取决于 "Mode"：\n"On Flags Enable/Disable/State" - 一串用逗号分隔的 flag，以 "!" 开头的 flag 表示取反，须全部为真\n"On Chronia Expression Enable/Disable/State" - Chronia 数学表达式，结果不为 0 时状态为真\n"On Frost Session Expression Enable/Disable/State" - Frost Helper 的 Session 表达式\n"On Chronia Flag Logic Expression Enable/Disable/State" - flag 逻辑表达式，用 "&&"、"||" 和 "()"，其他符号视为 flag 名
 # ================= Loenn Menu
 
 ui.menubar.ChroniaHelper_convertPastedPaths=转换粘贴的路径 [ChroniaHelper]
