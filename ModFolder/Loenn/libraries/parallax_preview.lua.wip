@@ -1,0 +1,106 @@
+local uiWindows = require("ui.windows")
+local uiElements = require("ui.elements")
+local utils = require("utils")
+local atlases = require("atlases")
+local languageRegistry = require("language_registry")
+local mods = require("mods")
+
+local previewMaxWidth = 320 * 3
+local previewMaxHeight = 180 * 3
+
+local previewableEffects = {
+    ["ChroniaHelper/ModifiedAnimatedParallax"] = true,
+    ["ChroniaHelper/ModifiedStaticParallax"] = true,
+}
+
+local function getParallaxEffectPreview(interactionData)
+    local formData = interactionData.formData
+    if not formData then
+        return
+    end
+
+    local texture = formData.texture
+    local sprite = atlases.getResource(texture)
+    if not sprite then
+        local language = languageRegistry.getLanguage()
+        return uiElements.label(tostring(language.ui.styleground_window.preview.unknown_texture))
+    end
+
+    local imageElement = uiElements.image(sprite.image, sprite.quad, sprite.layer)
+
+    local color = formData.color
+    if color then
+        local success, r, g, b, a = utils.parseHexColor(color)
+        if success then
+            imageElement.style.color = {r, g, b, a}
+        end
+    end
+
+    imageElement:layout()
+
+    local imageWidth = imageElement.width / imageElement.scaleX
+    local imageHeight = imageElement.height / imageElement.scaleY
+    local bestScale = utils.getBestScale(imageWidth, imageHeight, previewMaxWidth, previewMaxHeight)
+
+    imageElement.scaleX = bestScale
+    imageElement.scaleY = bestScale
+
+    return imageElement
+end
+
+local function patchStylegroundWindow(stylegroundWindow)
+    if not stylegroundWindow then
+        return
+    end
+
+    local originalGetStylegroundPreview = stylegroundWindow.getStylegroundPreview
+    if type(originalGetStylegroundPreview) ~= "function" or stylegroundWindow._chroniaParallaxPreviewPatched then
+        return
+    end
+
+    stylegroundWindow._chroniaParallaxPreviewPatched = true
+    stylegroundWindow.getStylegroundPreview = function(interactionData)
+        local listTarget = interactionData.listTarget
+        local style = listTarget and listTarget.style
+
+        if style and previewableEffects[style._name] then
+            return getParallaxEffectPreview(interactionData)
+        end
+
+        return originalGetStylegroundPreview(interactionData)
+    end
+end
+
+-- ui/windows registers its handlers with utils.rerequire, so the handler the window
+-- actually uses is a fresh module table. Patch it when ui/windows registers it.
+local originalRegisterWindow = uiWindows.registerWindow
+
+if type(originalRegisterWindow) == "function" and not uiWindows._chroniaParallaxPreviewHookInstalled then
+    uiWindows._chroniaParallaxPreviewHookInstalled = true
+    uiWindows.registerWindow = function(filename, verbose)
+        local result = originalRegisterWindow(filename, verbose)
+
+        if filename and filename:match("stylegrounds_window%.lua$") then
+            patchStylegroundWindow(uiWindows.windowHandlers["stylegrounds_window"])
+        end
+
+        return result
+    end
+end
+
+-- AnotherLoennPlugin's optional styleground preview renders registered effect types
+-- on the map canvas. Let the two ChroniaHelper parallax effects reuse its parallax renderer.
+if mods.hasLoadedMod and mods.hasLoadedMod("AnotherLoennPlugin") then
+    local success, renderers = pcall(mods.requireFromPlugin, "modules.styleground_preview.backdrop_renderers", "AnotherLoennPlugin")
+
+    if success and type(renderers) == "table" and type(renderers.parallax) == "function" then
+        renderers["ChroniaHelper/ModifiedAnimatedParallax"] = renderers.parallax
+        renderers["ChroniaHelper/ModifiedStaticParallax"] = renderers.parallax
+    end
+end
+
+local parallaxPreview = {}
+
+parallaxPreview.name = "ChroniaHelper/ParallaxPreview"
+
+return parallaxPreview

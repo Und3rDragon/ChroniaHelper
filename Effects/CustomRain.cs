@@ -46,23 +46,45 @@ public class CustomRain : Backdrop {
     /// </summary>
     private int activeCount = 0;
 
+    /// <summary>
+    /// 粒子状态的更新间隔（帧）；-1 表示不启用，大于 1 时每间隔指定帧数才推进一次粒子。
+    /// </summary>
+    private int updateInterval = -1;
+
+    /// <summary>
+    /// 距离下一次粒子更新的累计帧数。
+    /// </summary>
+    private long updateTimer = 0;
+
+    /// <summary>
+    /// 上一次更新时引擎的帧计数，用于补偿背景没有更新的帧。
+    /// </summary>
+    private ulong lastFrameCounter = 0;
+
+    /// <summary>
+    /// 最近一次更新时使用的风力偏移。
+    /// </summary>
+    private Vector2 currentWindOffset = Vector2.Zero;
+
     public CustomRain(BinaryPacker.Element child)
         :this(new Vector2(child.AttrFloat("Scrollx"), child.AttrFloat("Scrolly")), 
              child.AttrFloat("angle", 270f), child.AttrFloat("angleDiff", 3f), child.AttrFloat("speedMult", 1f), 
              child.Attr("Amount", "240"), child.Attr("Colors", "161933"), child.AttrFloat("alpha", 1f),
              child.AttrFloat("extendedBorderX", 0f), child.AttrFloat("extendedBorderY", 0f),
-             child.Attr("fadingX"), child.Attr("fadingY"), child.AttrFloat("windStrength")
+             child.Attr("fadingX"), child.Attr("fadingY"), child.AttrFloat("windStrength"),
+             child.AttrInt("updateInterval", -1)
              )
     { }
 
     public CustomRain(Vector2 scroll, float angle, float angleDiff, float speedMult, string count, string colors, float alpha,
-        float extX, float extY, string fadeX, string fadeY, float windStrength
+        float extX, float extY, string fadeX, string fadeY, float windStrength, int updateInterval = -1
         ) 
     {
         this.Scroll = scroll;
         this.windStrength = windStrength;
         this.count = count;
         this.speedMult = speedMult;
+        this.updateInterval = updateInterval;
         if(count.TryParse(out int n))
         {
             trueCount = n;
@@ -161,9 +183,38 @@ public class CustomRain : Backdrop {
 
         Vector2 windOffset = level.Wind * windStrength;
 
+        if (updateInterval <= 1)
+        {
+            currentWindOffset = windOffset;
+            for (int i = 0; i < activeCount; i++) {
+                CustomRainParticle p = particles[i];
+                p.Position += (p.Speed + windOffset) * Engine.DeltaTime;
+                particles[i] = p;
+            }
+            return;
+        }
+
+        ulong frameCounter = Engine.FrameCounter;
+        bool firstUpdate = lastFrameCounter == 0;
+        long elapsedFrames = firstUpdate ? 1 : (long)(frameCounter - lastFrameCounter);
+        lastFrameCounter = frameCounter;
+        if (firstUpdate)
+        {
+            currentWindOffset = windOffset;
+        }
+
+        updateTimer += elapsedFrames;
+        long updateCount = updateTimer / updateInterval;
+        if (updateCount <= 0)
+        {
+            return;
+        }
+        updateTimer %= updateInterval;
+        currentWindOffset = windOffset;
+        float elapsedTime = Engine.DeltaTime * updateInterval * updateCount;
         for (int i = 0; i < activeCount; i++) {
             CustomRainParticle p = particles[i];
-            p.Position += (p.Speed + windOffset) * Engine.DeltaTime;
+            p.Position += (p.Speed + currentWindOffset) * elapsedTime;
             particles[i] = p;
         }
     }
@@ -174,7 +225,6 @@ public class CustomRain : Backdrop {
             Level level = scene as Level;
             Camera camera = level.Camera;
             Vector2 screenSize = Miscs.Screen.Size;
-            Vector2 windOffset = level.Wind * windStrength;
             float colorFactor = alpha * linearFade * visibleFade;
 
             int getCount = activeCount.ClampMax(particles.Count - 1);
@@ -188,7 +238,7 @@ public class CustomRain : Backdrop {
                 Draw.Pixel.DrawCentered(position,
                     p.color * colorFactor,
                     p.Scale,
-                    Calc.Angle(p.Speed + windOffset)
+                    Calc.Angle(p.Speed + currentWindOffset)
                     );
             }
         }
