@@ -2200,3 +2200,59 @@ style.effects.ChroniaHelper/ModifiedStaticParallax.description.overrideRotationS
 style.effects.ChroniaHelper/ModifiedStaticParallax.description.overrideRotationOriginX=Expression or value for the rotation origin X, in texture pixels from the texture's top-left corner. Defaults to the texture centre.
 style.effects.ChroniaHelper/ModifiedStaticParallax.description.overrideRotationOriginY=Expression or value for the rotation origin Y, in texture pixels from the texture's top-left corner. Defaults to the texture centre.
 style.effects.ChroniaHelper/ModifiedStaticParallax.description.expressionType=Expression language used by the dynamic fields.
+
+# ================= Active Font Renderer
+
+style.effects.ChroniaHelper/ActiveFontRenderer.name=Active Font Renderer
+style.effects.ChroniaHelper/ActiveFontRenderer.description.dialogID=要渲染的 Dialog ID、用双引号包裹的文本，或以 # 开头的 keystring。
+style.effects.ChroniaHelper/ActiveFontRenderer.description.fontColor=文本颜色。8 位十六进制颜色可设置透明度。
+style.effects.ChroniaHelper/ActiveFontRenderer.description.outlineColor=描边颜色。
+style.effects.ChroniaHelper/ActiveFontRenderer.description.outlineThickness=描边粗细（像素）。0 表示不描边。
+style.effects.ChroniaHelper/ActiveFontRenderer.description.Scale=文本比例，格式为 "X" 或 "X,Y"。支持与 Custom Core Message 相同的 session 表达式。
+style.effects.ChroniaHelper/ActiveFontRenderer.description.LanguageScaleSpecify=按语言覆盖文本比例，用 ";" 分隔多项；每项为 "语言,X" 或 "语言,X,Y"。
+style.effects.ChroniaHelper/ActiveFontRenderer.description.originX=文本水平锚点，相对于自身尺寸（0 = 左，0.5 = 居中，1 = 右）。
+style.effects.ChroniaHelper/ActiveFontRenderer.description.originY=文本垂直锚点，相对于自身尺寸（0 = 上，0.5 = 居中，1 = 下）。
+style.effects.ChroniaHelper/ActiveFontRenderer.description.alpha=整体不透明度倍率。
+style.effects.ChroniaHelper/ActiveFontRenderer.attribute.dialogID=Dialog ID
+style.effects.ChroniaHelper/ActiveFontRenderer.attribute.fontColor=文字颜色
+style.effects.ChroniaHelper/ActiveFontRenderer.attribute.outlineColor=描边颜色
+style.effects.ChroniaHelper/ActiveFontRenderer.attribute.outlineThickness=描边粗细
+style.effects.ChroniaHelper/ActiveFontRenderer.attribute.Scale=文本比例
+style.effects.ChroniaHelper/ActiveFontRenderer.attribute.LanguageScaleSpecify=语言比例
+style.effects.ChroniaHelper/ActiveFontRenderer.attribute.originX=锚点 X
+style.effects.ChroniaHelper/ActiveFontRenderer.attribute.originY=锚点 Y
+style.effects.ChroniaHelper/ActiveFontRenderer.attribute.alpha=不透明度
+
+# ================= Display Font Renderer
+
+style.effects.ChroniaHelper/DisplayFontRenderer.name=Display Font Renderer
+style.effects.ChroniaHelper/DisplayFontRenderer.description.dialogID=要渲染的 Dialog ID、用双引号包裹的文本，或以 # 开头的 keystring。
+style.effects.ChroniaHelper/DisplayFontRenderer.description.textures=显示字体的图集路径，多项用逗号分隔（从 Gameplay 之后开始，不含编号后缀）。
+style.effects.ChroniaHelper/DisplayFontRenderer.description.characterReference=与字体文件严格对应的字符表，每个字符映射到相同索引的贴图；空格所在索引的贴图用作兜底贴图。
+style.effects.ChroniaHelper/DisplayFontRenderer.description.fontColor=文本颜色。8 位十六进制颜色可设置透明度。
+style.effects.ChroniaHelper/DisplayFontRenderer.description.scale=每一行的缩放比例，用逗号分隔。
+style.effects.ChroniaHelper/DisplayFontRenderer.description.renderMode=Compact：每个贴图紧接上一个贴图排列。Equal Distance：每个贴图按固定间距排列。
+style.effects.ChroniaHelper/DisplayFontRenderer.description.lineDistance=Compact：一行贴图底部到下一行贴图顶部的距离。Equal Distance：各行中心之间的距离。
+style.effects.ChroniaHelper/DisplayFontRenderer.description.letterDistance=Compact：相邻字符贴图之间的间隙。Equal Distance：字符中心之间的距离。
+style.effects.ChroniaHelper/DisplayFontRenderer.description.letterOriginX=每个字符贴图的水平原点（0 = 左，0.5 = 居中，1 = 右）。
+style.effects.ChroniaHelper/DisplayFontRenderer.description.letterOriginY=每个字符贴图的垂直原点（0 = 上，0.5 = 居中，1 = 下）。
+style.effects.ChroniaHelper/DisplayFontRenderer.description.lineOriginX=每一行的水平原点。
+style.effects.ChroniaHelper/DisplayFontRenderer.description.lineOriginY=每一行的垂直原点。
+style.effects.ChroniaHelper/DisplayFontRenderer.description.overallOriginX=整个文本块的水平原点。
+style.effects.ChroniaHelper/DisplayFontRenderer.description.overallOriginY=整个文本块的垂直原点。
+style.effects.ChroniaHelper/DisplayFontRenderer.description.alpha=整体不透明度倍率。
+style.effects.ChroniaHelper/DisplayFontRenderer.attribute.dialogID=Dialog ID
+style.effects.ChroniaHelper/DisplayFontRenderer.attribute.textures=字体贴图
+style.effects.ChroniaHelper/DisplayFontRenderer.attribute.characterReference=字符表
+style.effects.ChroniaHelper/DisplayFontRenderer.attribute.fontColor=文字颜色
+style.effects.ChroniaHelper/DisplayFontRenderer.attribute.scale=行缩放
+style.effects.ChroniaHelper/DisplayFontRenderer.attribute.renderMode=排列模式
+style.effects.ChroniaHelper/DisplayFontRenderer.attribute.lineDistance=行间距
+style.effects.ChroniaHelper/DisplayFontRenderer.attribute.letterDistance=字符间距
+style.effects.ChroniaHelper/DisplayFontRenderer.attribute.letterOriginX=字符原点 X
+style.effects.ChroniaHelper/DisplayFontRenderer.attribute.letterOriginY=字符原点 Y
+style.effects.ChroniaHelper/DisplayFontRenderer.attribute.lineOriginX=行原点 X
+style.effects.ChroniaHelper/DisplayFontRenderer.attribute.lineOriginY=行原点 Y
+style.effects.ChroniaHelper/DisplayFontRenderer.attribute.overallOriginX=整体原点 X
+style.effects.ChroniaHelper/DisplayFontRenderer.attribute.overallOriginY=整体原点 Y
+style.effects.ChroniaHelper/DisplayFontRenderer.attribute.alpha=不透明度

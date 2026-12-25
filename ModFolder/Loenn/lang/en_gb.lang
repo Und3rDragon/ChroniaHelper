@@ -2206,3 +2206,59 @@ style.effects.ChroniaHelper/ModifiedStaticParallax.description.overrideRotationS
 style.effects.ChroniaHelper/ModifiedStaticParallax.description.overrideRotationOriginX=Expression or value for the rotation origin X, in texture pixels from the texture's top-left corner. Defaults to the texture centre.
 style.effects.ChroniaHelper/ModifiedStaticParallax.description.overrideRotationOriginY=Expression or value for the rotation origin Y, in texture pixels from the texture's top-left corner. Defaults to the texture centre.
 style.effects.ChroniaHelper/ModifiedStaticParallax.description.expressionType=Expression language used by the dynamic fields.
+
+# ================= Active Font Renderer
+
+style.effects.ChroniaHelper/ActiveFontRenderer.name=Active Font Renderer
+style.effects.ChroniaHelper/ActiveFontRenderer.description.dialogID=Dialog ID, "quoted" literal text, or #keystring to render.
+style.effects.ChroniaHelper/ActiveFontRenderer.description.fontColor=Color of the text. 8-digit hex colors can set opacity.
+style.effects.ChroniaHelper/ActiveFontRenderer.description.outlineColor=Color of the outline.
+style.effects.ChroniaHelper/ActiveFontRenderer.description.outlineThickness=Outline thickness in pixels. 0 disables the outline.
+style.effects.ChroniaHelper/ActiveFontRenderer.description.Scale=Text scale, written as "X" or "X,Y". Supports session expressions like Custom Core Message.
+style.effects.ChroniaHelper/ActiveFontRenderer.description.LanguageScaleSpecify=Per-language scale overrides separated by ";". Each item is "language,X" or "language,X,Y".
+style.effects.ChroniaHelper/ActiveFontRenderer.description.originX=Horizontal anchor of the text relative to its bounds (0 = left, 0.5 = center, 1 = right).
+style.effects.ChroniaHelper/ActiveFontRenderer.description.originY=Vertical anchor of the text relative to its bounds (0 = top, 0.5 = center, 1 = bottom).
+style.effects.ChroniaHelper/ActiveFontRenderer.description.alpha=Overall opacity multiplier.
+style.effects.ChroniaHelper/ActiveFontRenderer.attribute.dialogID=Dialog ID
+style.effects.ChroniaHelper/ActiveFontRenderer.attribute.fontColor=Font Color
+style.effects.ChroniaHelper/ActiveFontRenderer.attribute.outlineColor=Outline Color
+style.effects.ChroniaHelper/ActiveFontRenderer.attribute.outlineThickness=Outline Thickness
+style.effects.ChroniaHelper/ActiveFontRenderer.attribute.Scale=Scale
+style.effects.ChroniaHelper/ActiveFontRenderer.attribute.LanguageScaleSpecify=Language Scale
+style.effects.ChroniaHelper/ActiveFontRenderer.attribute.originX=Origin X
+style.effects.ChroniaHelper/ActiveFontRenderer.attribute.originY=Origin Y
+style.effects.ChroniaHelper/ActiveFontRenderer.attribute.alpha=Alpha
+
+# ================= Display Font Renderer
+
+style.effects.ChroniaHelper/DisplayFontRenderer.name=Display Font Renderer
+style.effects.ChroniaHelper/DisplayFontRenderer.description.dialogID=Dialog ID, "quoted" literal text, or #keystring to render with the display font.
+style.effects.ChroniaHelper/DisplayFontRenderer.description.textures=Comma-separated atlas paths of the display font (after Gameplay, without frame numbers).
+style.effects.ChroniaHelper/DisplayFontRenderer.description.characterReference=The character reference that matches the font files exactly. Each character maps to the texture at the same index. The index of the space is used as the fallback texture.
+style.effects.ChroniaHelper/DisplayFontRenderer.description.fontColor=Color of the text. 8-digit hex colors can set opacity.
+style.effects.ChroniaHelper/DisplayFontRenderer.description.scale=Scale of each line, separated by commas.
+style.effects.ChroniaHelper/DisplayFontRenderer.description.renderMode=Compact: each sprite follows the previous one. Equal Distance: sprites are placed at equal intervals.
+style.effects.ChroniaHelper/DisplayFontRenderer.description.lineDistance=Compact: distance between the bottom of one line and the top of the next line. Equal Distance: distance between line centers.
+style.effects.ChroniaHelper/DisplayFontRenderer.description.letterDistance=Compact: gap between adjacent character sprites. Equal Distance: distance between character centers.
+style.effects.ChroniaHelper/DisplayFontRenderer.description.letterOriginX=Horizontal origin inside each character sprite (0 = left, 0.5 = center, 1 = right).
+style.effects.ChroniaHelper/DisplayFontRenderer.description.letterOriginY=Vertical origin inside each character sprite (0 = top, 0.5 = center, 1 = bottom).
+style.effects.ChroniaHelper/DisplayFontRenderer.description.lineOriginX=Horizontal origin of each line.
+style.effects.ChroniaHelper/DisplayFontRenderer.description.lineOriginY=Vertical origin of each line.
+style.effects.ChroniaHelper/DisplayFontRenderer.description.overallOriginX=Horizontal origin of the whole text block.
+style.effects.ChroniaHelper/DisplayFontRenderer.description.overallOriginY=Vertical origin of the whole text block.
+style.effects.ChroniaHelper/DisplayFontRenderer.description.alpha=Overall opacity multiplier.
+style.effects.ChroniaHelper/DisplayFontRenderer.attribute.dialogID=Dialog ID
+style.effects.ChroniaHelper/DisplayFontRenderer.attribute.textures=Textures
+style.effects.ChroniaHelper/DisplayFontRenderer.attribute.characterReference=Character Reference
+style.effects.ChroniaHelper/DisplayFontRenderer.attribute.fontColor=Font Color
+style.effects.ChroniaHelper/DisplayFontRenderer.attribute.scale=Scale
+style.effects.ChroniaHelper/DisplayFontRenderer.attribute.renderMode=Render Mode
+style.effects.ChroniaHelper/DisplayFontRenderer.attribute.lineDistance=Line Distance
+style.effects.ChroniaHelper/DisplayFontRenderer.attribute.letterDistance=Letter Distance
+style.effects.ChroniaHelper/DisplayFontRenderer.attribute.letterOriginX=Letter Origin X
+style.effects.ChroniaHelper/DisplayFontRenderer.attribute.letterOriginY=Letter Origin Y
+style.effects.ChroniaHelper/DisplayFontRenderer.attribute.lineOriginX=Line Origin X
+style.effects.ChroniaHelper/DisplayFontRenderer.attribute.lineOriginY=Line Origin Y
+style.effects.ChroniaHelper/DisplayFontRenderer.attribute.overallOriginX=Overall Origin X
+style.effects.ChroniaHelper/DisplayFontRenderer.attribute.overallOriginY=Overall Origin Y
+style.effects.ChroniaHelper/DisplayFontRenderer.attribute.alpha=Alpha

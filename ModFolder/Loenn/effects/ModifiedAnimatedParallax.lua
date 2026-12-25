@@ -59,6 +59,7 @@ modifiedAnimatedParallax.defaultData = {
     expressionType = 0,
 }
 
+--[[
 modifiedAnimatedParallax.fieldOrder = {
     "texture", "only", "exclude", "tag",
     "flag", "notflag", "blendmode", "color",
@@ -75,6 +76,7 @@ modifiedAnimatedParallax.fieldOrder = {
     "overrideRotation", "overrideRotationSpeed", "overrideRotationOriginX", "overrideRotationOriginY",
     "expressionType",
 }
+]]
 
 local fieldInformation = table.shallowcopy(parallax.fieldInformation())
 fieldInformation.fps = {

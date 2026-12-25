@@ -48,6 +48,7 @@ modifiedStaticParallax.defaultData = {
     expressionType = 0,
 }
 
+--[[
 modifiedStaticParallax.fieldOrder = {
     "texture", "only", "exclude", "tag",
     "flag", "notflag", "blendmode", "color",
@@ -61,6 +62,7 @@ modifiedStaticParallax.fieldOrder = {
     "overrideRotation", "overrideRotationSpeed", "overrideRotationOriginX", "overrideRotationOriginY",
     "expressionType",
 }
+]]
 
 local fieldInformation = table.shallowcopy(parallax.fieldInformation())
 fieldInformation.expressionType = {

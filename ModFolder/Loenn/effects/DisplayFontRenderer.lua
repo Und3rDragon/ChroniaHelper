@@ -1,0 +1,76 @@
+return {
+    name = "ChroniaHelper/DisplayFontRenderer",
+    defaultData = {
+        only = "*",
+        exclude = "",
+        flag = "",
+        notflag = "",
+        tag = "",
+        x = 0.0,
+        y = 0.0,
+        scrollx = 1.0,
+        scrolly = 1.0,
+        alpha = 1.0,
+        textures = "ChroniaHelper/DisplayFonts/font",
+        characterReference = require('mods').requireFromPlugin('helpers.chroniaHelper_old').displayFontsReference,
+        dialogID = "",
+        letterOriginX = 0.0,
+        letterOriginY = 0.0,
+        lineOriginX = 0.5,
+        lineOriginY = 0.5,
+        overallOriginX = 0.5,
+        overallOriginY = 0.5,
+        renderMode = 0,
+        lineDistance = 2,
+        letterDistance = 0,
+        fontColor = "ffffff",
+        scale = "1",
+    },
+    fieldOrder = {
+        "only", "exclude", "flag", "notflag", "tag",
+        "x", "y", "scrollx", "scrolly", "alpha",
+        "dialogID", "textures", "characterReference",
+        "fontColor", "scale", "renderMode",
+        "lineDistance", "letterDistance",
+        "letterOriginX", "letterOriginY",
+        "lineOriginX", "lineOriginY",
+        "overallOriginX", "overallOriginY",
+    },
+    canBackground = true,
+    canForeground = true,
+    fieldInformation = {
+        alpha = {
+            minimumValue = 0.0,
+            maximumValue = 1.0,
+        },
+        textures = {
+            fieldType = "list_scroll",
+            minimumElements = 1,
+        },
+        fontColor = {
+            fieldType = "color",
+            useAlpha = true,
+        },
+        scale = {
+            fieldType = "list_scroll",
+            minimumElements = 1,
+            elementOptions = {
+                fieldType = "number",
+            },
+        },
+        renderMode = {
+            fieldType = "integer",
+            options = {
+                ["Compact"] = 0,
+                ["Equal Distance"] = 1,
+            },
+            editable = false,
+        },
+        lineDistance = {
+            fieldType = "number",
+        },
+        letterDistance = {
+            fieldType = "number",
+        },
+    },
+}
