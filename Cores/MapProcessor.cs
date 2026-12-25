@@ -552,9 +552,11 @@ public static class MapProcessor
         ILCursor cursor = new(il);
         while (cursor.TryGotoNext(MoveType.After, instr => instr.MatchCall<Color>("get_White")))
         {
-            cursor.EmitDelegate(GetBloomColor);
+            cursor.EmitDelegate<Func<Color, Color>>(ReplaceBloomColor);
         }
     }
+
+    private static Color ReplaceBloomColor(Color original) => GetBloomColor();
 
     public static void SetBloomBase(float value, Level level = null)
     {

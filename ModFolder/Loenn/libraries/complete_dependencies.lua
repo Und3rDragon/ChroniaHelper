@@ -77,6 +77,13 @@ local function analyzeMaps(files, callback)
                     for modName, _ in pairs(dependencyFinder.analyzeSide(mapSide)) do
                         usedMods[modName] = true
                     end
+
+                    -- Rooms named "_bb_global" (or starting with it) belong to bitsbolts, which map content alone cannot reveal.
+                    for _, room in ipairs(mapSide.map.rooms or {}) do
+                        if room.name and utils.startsWith(room.name, "_bb_global") then
+                            usedMods["bitsbolts"] = true
+                        end
+                    end
                 end
             end
         end
