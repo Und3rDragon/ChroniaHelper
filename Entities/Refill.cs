@@ -482,7 +482,7 @@ public class Refill : Entity
         base.Update();
 
         ExA.Tag("Added for eevee-adapt purposes");
-        centerPosition = Position;
+        centerPosition = Position + Collider.Center;
         
         if (connectTag.IsNotNullOrEmpty())
         {
