@@ -1,7 +1,7 @@
 local fieldOptions = require("mods").requireFromPlugin("helpers.field_options")
 
 return {
-    name = "ChroniaHelper/PinnedCameraTargetLerpFadeTimeTrigger",
+    name = "ChroniaHelper/CameraTargetPinLerpFadeTimeTrigger",
     placements = {
         name = "trigger",
         data = {
@@ -12,6 +12,7 @@ return {
             lerpEnd = 1.0,
             duration = 1.0,
             easing = "Linear",
+            adaptive = false,
         },
     },
     fieldInformation = {
@@ -29,6 +30,6 @@ return {
     },
     fieldOrder = {
         "x", "y", "width", "height",
-        "pinTag", "lerpStart", "lerpEnd", "duration", "easing",
+        "pinTag", "lerpStart", "lerpEnd", "duration", "easing", "adaptive",
     },
 }

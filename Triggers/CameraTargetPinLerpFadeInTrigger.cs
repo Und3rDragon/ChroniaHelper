@@ -3,39 +3,60 @@ using ChroniaHelper.Cores;
 
 namespace ChroniaHelper.Triggers;
 
-[CustomEntity("ChroniaHelper/PinnedCameraTargetLerpFadeInTrigger")]
-public class PinnedCameraTargetLerpFadeInTrigger : Trigger
+[CustomEntity("ChroniaHelper/CameraTargetPinLerpFadeInTrigger")]
+public class CameraTargetPinLerpFadeInTrigger : Trigger
 {
     private readonly string pinTag;
     private readonly float lerpStart, lerpEnd;
     private readonly PositionModes positionMode;
     private readonly bool stopPinningWhenLeave;
+    private readonly bool adaptive;
 
-    public PinnedCameraTargetLerpFadeInTrigger(EntityData data, Vc2 offset) : base(data, offset)
+    public CameraTargetPinLerpFadeInTrigger(EntityData data, Vc2 offset) : base(data, offset)
     {
         pinTag = data.Attr("pinTag", CameraTargetSystem.DefaultPinTag);
         lerpStart = data.Float("lerpStart", 0f);
         lerpEnd = data.Float("lerpEnd", 1f);
         positionMode = data.Enum("positionMode", PositionModes.NoEffect);
         stopPinningWhenLeave = data.Bool("stopPinningWhenLeave", true);
+        adaptive = data.Bool("adaptive", false);
+    }
+
+    private float CurrentProgress(Player player)
+    {
+        return GetPositionLerp(player, positionMode);
     }
 
     private float CurrentLerp(Player player)
     {
-        return MathHelper.Lerp(lerpStart, lerpEnd, GetPositionLerp(player, positionMode));
+        return MathHelper.Lerp(lerpStart, lerpEnd, CurrentProgress(player));
     }
 
     public override void OnEnter(Player player)
     {
         base.OnEnter(player);
-        CameraTargetSystem.SetCameraTarget(this, pinTag, CurrentLerp(player));
+        if (adaptive)
+        {
+            CameraTargetSystem.StartAdaptiveLerp(this, pinTag, lerpStart, lerpEnd, CurrentProgress(player));
+        }
+        else
+        {
+            CameraTargetSystem.SetCameraTarget(this, pinTag, CurrentLerp(player));
+        }
         CameraTargetSystem.Refresh(player);
     }
 
     public override void OnStay(Player player)
     {
         base.OnStay(player);
-        CameraTargetSystem.SetCameraTarget(this, pinTag, CurrentLerp(player));
+        if (adaptive)
+        {
+            CameraTargetSystem.UpdateAdaptiveProgress(this, CurrentProgress(player));
+        }
+        else
+        {
+            CameraTargetSystem.SetCameraTarget(this, pinTag, CurrentLerp(player));
+        }
         CameraTargetSystem.Refresh(player);
     }
 

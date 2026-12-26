@@ -7,6 +7,7 @@ return {
             height = 8,
             pinTag = "cameraTarget",
             lerp = 1.0,
+            adaptive = false,
         },
     },
     fieldInformation = {
@@ -16,6 +17,6 @@ return {
     },
     fieldOrder = {
         "x", "y", "width", "height",
-        "pinTag", "lerp",
+        "pinTag", "lerp", "adaptive",
     },
 }

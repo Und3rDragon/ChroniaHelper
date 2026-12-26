@@ -19,5 +19,5 @@ public class CameraTargetPin : Entity
         cameraZoom = Math.Max(0.0001f, data.Float("cameraZoom", 1f));
     }
 
-    public Vc2 CameraOffset => new Vc2(cameraOffsetX, cameraOffsetY);
+    public Vc2 CameraOffset => new Vc2(cameraOffsetX, cameraOffsetY) * new Vc2(48f, 32f);
 }

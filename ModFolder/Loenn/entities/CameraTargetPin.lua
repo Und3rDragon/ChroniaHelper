@@ -80,8 +80,8 @@ function pin.sprite(room, entity)
         zoom = 0.0001
     end
 
-    local offsetX = tonumber(entity.cameraOffsetX) or 0.0
-    local offsetY = tonumber(entity.cameraOffsetY) or 0.0
+    local offsetX = tonumber(entity.cameraOffsetX) * 48 or 0.0
+    local offsetY = tonumber(entity.cameraOffsetY) * 32 or 0.0
 
     local width = FRAME_WIDTH / zoom
     local height = FRAME_HEIGHT / zoom
