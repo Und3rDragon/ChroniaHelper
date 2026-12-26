@@ -274,6 +274,10 @@ public class ChroniaHelperSession : EverestModuleSession
 
     public CColor? LevelBloomColor { get; set; } = null;
 
+    // Camera Target Pin
+    public string ActiveCameraTargetPin = "";
+    public float CameraTargetPinLerp = 0f;
+
     // Chronia Session Values
 
     public HashSet<string> flagsPerRoom = new();

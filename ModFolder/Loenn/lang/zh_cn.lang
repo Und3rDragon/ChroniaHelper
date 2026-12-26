@@ -2256,3 +2256,49 @@ style.effects.ChroniaHelper/DisplayFontRenderer.attribute.lineOriginY=行原点 
 style.effects.ChroniaHelper/DisplayFontRenderer.attribute.overallOriginX=整体原点 X
 style.effects.ChroniaHelper/DisplayFontRenderer.attribute.overallOriginY=整体原点 Y
 style.effects.ChroniaHelper/DisplayFontRenderer.attribute.alpha=不透明度
+
+# ================= Camera Target Pin
+
+entities.ChroniaHelper/CameraTargetPin.placements.name.pin=Camera Target Pin
+entities.ChroniaHelper/CameraTargetPin.attributes.description.pinTag=用于标识这个 Camera Target Pin 的标签。触发器通过该标签选择当前生效的 Pin。
+entities.ChroniaHelper/CameraTargetPin.attributes.description.cameraOffsetX=该 Pin 生效时的水平镜头偏移（像素）。正值让视野向右移动。
+entities.ChroniaHelper/CameraTargetPin.attributes.description.cameraOffsetY=该 Pin 生效时的垂直镜头偏移（像素）。正值让视野向下移动。
+entities.ChroniaHelper/CameraTargetPin.attributes.description.cameraZoom=该 Pin 生效时的镜头缩放。最小值为 0.0001，1 为正常视野。
+
+# ================= Pinned Camera Target Lerp Fade (In Trigger)
+
+triggers.ChroniaHelper/PinnedCameraTargetLerpFadeInTrigger.placements.name.trigger=Pinned Camera Target Lerp Fade (In Trigger)
+triggers.ChroniaHelper/PinnedCameraTargetLerpFadeInTrigger.attributes.description.pinTag=要针对的 Camera Target Pin 的标签。
+triggers.ChroniaHelper/PinnedCameraTargetLerpFadeInTrigger.attributes.description.lerpStart=触发器起始端的 Lerp 数值（0 = 正常镜头，1 = 完全固定到 Pin）。
+triggers.ChroniaHelper/PinnedCameraTargetLerpFadeInTrigger.attributes.description.lerpEnd=触发器结束端的 Lerp 数值。
+triggers.ChroniaHelper/PinnedCameraTargetLerpFadeInTrigger.attributes.description.positionMode=玩家在触发器内的位置如何换算为当前的 Lerp 数值。
+triggers.ChroniaHelper/PinnedCameraTargetLerpFadeInTrigger.attributes.description.stopPinningWhenLeave=为 true 时，离开触发器会清除镜头固定效果；为 false 时，离开后 Pin 标签与 Lerp 数值保持不变。
+
+# ================= Pinned Camera Target Lerp Fade (Time Fade)
+
+triggers.ChroniaHelper/PinnedCameraTargetLerpFadeTimeTrigger.placements.name.trigger=Pinned Camera Target Lerp Fade (Time Fade)
+triggers.ChroniaHelper/PinnedCameraTargetLerpFadeTimeTrigger.attributes.description.pinTag=要针对的 Camera Target Pin 的标签。
+triggers.ChroniaHelper/PinnedCameraTargetLerpFadeTimeTrigger.attributes.description.lerpStart=渐变开始端的 Lerp 数值（0 = 正常镜头，1 = 完全固定到 Pin）。
+triggers.ChroniaHelper/PinnedCameraTargetLerpFadeTimeTrigger.attributes.description.lerpEnd=渐变结束后的 Lerp 数值。
+triggers.ChroniaHelper/PinnedCameraTargetLerpFadeTimeTrigger.attributes.description.duration=从激活开始到 Lerp 数值到达 Lerp End 所需的时间（秒）。
+triggers.ChroniaHelper/PinnedCameraTargetLerpFadeTimeTrigger.attributes.description.easing=按时间渐变的缓动曲线。
+
+# ================= Camera Target (Target Pin)
+
+triggers.ChroniaHelper/CameraTargetPinTrigger.placements.name.trigger=Camera Target (Target Pin)
+triggers.ChroniaHelper/CameraTargetPinTrigger.attributes.description.pinTag=要针对的 Camera Target Pin 的标签。
+triggers.ChroniaHelper/CameraTargetPinTrigger.attributes.description.lerp=立即应用的 Lerp 数值（0 = 正常镜头，1 = 完全固定到 Pin）。
+
+# ================= Timed Camera Target Fade (Target Pin)
+
+triggers.ChroniaHelper/TimedCameraTargetFadeTrigger.placements.name.trigger=Timed Camera Target Fade (Target Pin)
+triggers.ChroniaHelper/TimedCameraTargetFadeTrigger.attributes.description.pinTag=要针对的 Camera Target Pin 的标签。
+triggers.ChroniaHelper/TimedCameraTargetFadeTrigger.attributes.description.lerpStart=渐变开始端的 Lerp 数值（0 = 正常镜头，1 = 完全固定到 Pin）。
+triggers.ChroniaHelper/TimedCameraTargetFadeTrigger.attributes.description.lerpEnd=渐变结束后的 Lerp 数值。
+triggers.ChroniaHelper/TimedCameraTargetFadeTrigger.attributes.description.duration=从激活开始到 Lerp 数值到达 Lerp End 所需的时间（秒）。
+triggers.ChroniaHelper/TimedCameraTargetFadeTrigger.attributes.description.easing=镜头目标渐变的缓动曲线。
+
+# ================= Clear Camera Target Pin
+
+triggers.ChroniaHelper/ClearCameraTargetPinTrigger.placements.name.trigger=Clear Camera Target Pin
+

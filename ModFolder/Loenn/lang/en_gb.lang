@@ -2262,3 +2262,49 @@ style.effects.ChroniaHelper/DisplayFontRenderer.attribute.lineOriginY=Line Origi
 style.effects.ChroniaHelper/DisplayFontRenderer.attribute.overallOriginX=Overall Origin X
 style.effects.ChroniaHelper/DisplayFontRenderer.attribute.overallOriginY=Overall Origin Y
 style.effects.ChroniaHelper/DisplayFontRenderer.attribute.alpha=Alpha
+
+# ================= Camera Target Pin
+
+entities.ChroniaHelper/CameraTargetPin.placements.name.pin=Camera Target Pin
+entities.ChroniaHelper/CameraTargetPin.attributes.description.pinTag=Tag used to identify this Camera Target Pin. Triggers select the active pin by this tag.
+entities.ChroniaHelper/CameraTargetPin.attributes.description.cameraOffsetX=Horizontal camera offset in pixels when this pin is active. Positive moves the view right.
+entities.ChroniaHelper/CameraTargetPin.attributes.description.cameraOffsetY=Vertical camera offset in pixels when this pin is active. Positive moves the view down.
+entities.ChroniaHelper/CameraTargetPin.attributes.description.cameraZoom=Zoom factor when this pin is active. Minimum 0.0001; 1 is the normal view.
+
+# ================= Pinned Camera Target Lerp Fade (In Trigger)
+
+triggers.ChroniaHelper/PinnedCameraTargetLerpFadeInTrigger.placements.name.trigger=Pinned Camera Target Lerp Fade (In Trigger)
+triggers.ChroniaHelper/PinnedCameraTargetLerpFadeInTrigger.attributes.description.pinTag=Tag of the Camera Target Pin to target.
+triggers.ChroniaHelper/PinnedCameraTargetLerpFadeInTrigger.attributes.description.lerpStart=Lerp value at the start of the trigger (0 = normal camera, 1 = fully pinned).
+triggers.ChroniaHelper/PinnedCameraTargetLerpFadeInTrigger.attributes.description.lerpEnd=Lerp value at the end of the trigger.
+triggers.ChroniaHelper/PinnedCameraTargetLerpFadeInTrigger.attributes.description.positionMode=How the player position inside the trigger determines the current lerp value.
+triggers.ChroniaHelper/PinnedCameraTargetLerpFadeInTrigger.attributes.description.stopPinningWhenLeave=If true, leaving the trigger clears the pinned camera. If false, the pin tag and lerp value stay fixed after leaving.
+
+# ================= Pinned Camera Target Lerp Fade (Time Fade)
+
+triggers.ChroniaHelper/PinnedCameraTargetLerpFadeTimeTrigger.placements.name.trigger=Pinned Camera Target Lerp Fade (Time Fade)
+triggers.ChroniaHelper/PinnedCameraTargetLerpFadeTimeTrigger.attributes.description.pinTag=Tag of the Camera Target Pin to target.
+triggers.ChroniaHelper/PinnedCameraTargetLerpFadeTimeTrigger.attributes.description.lerpStart=Lerp value at the start of the fade (0 = normal camera, 1 = fully pinned).
+triggers.ChroniaHelper/PinnedCameraTargetLerpFadeTimeTrigger.attributes.description.lerpEnd=Lerp value after the fade finishes.
+triggers.ChroniaHelper/PinnedCameraTargetLerpFadeTimeTrigger.attributes.description.duration=Time in seconds from activation until the lerp reaches Lerp End.
+triggers.ChroniaHelper/PinnedCameraTargetLerpFadeTimeTrigger.attributes.description.easing=Easing curve of the timed lerp fade.
+
+# ================= Camera Target (Target Pin)
+
+triggers.ChroniaHelper/CameraTargetPinTrigger.placements.name.trigger=Camera Target (Target Pin)
+triggers.ChroniaHelper/CameraTargetPinTrigger.attributes.description.pinTag=Tag of the Camera Target Pin to target.
+triggers.ChroniaHelper/CameraTargetPinTrigger.attributes.description.lerp=Lerp value applied immediately (0 = normal camera, 1 = fully pinned).
+
+# ================= Timed Camera Target Fade (Target Pin)
+
+triggers.ChroniaHelper/TimedCameraTargetFadeTrigger.placements.name.trigger=Timed Camera Target Fade (Target Pin)
+triggers.ChroniaHelper/TimedCameraTargetFadeTrigger.attributes.description.pinTag=Tag of the Camera Target Pin to target.
+triggers.ChroniaHelper/TimedCameraTargetFadeTrigger.attributes.description.lerpStart=Lerp value at the start of the fade (0 = normal camera, 1 = fully pinned).
+triggers.ChroniaHelper/TimedCameraTargetFadeTrigger.attributes.description.lerpEnd=Lerp value after the fade finishes.
+triggers.ChroniaHelper/TimedCameraTargetFadeTrigger.attributes.description.duration=Time in seconds from activation until the lerp reaches Lerp End.
+triggers.ChroniaHelper/TimedCameraTargetFadeTrigger.attributes.description.easing=Easing curve of the timed camera target fade.
+
+# ================= Clear Camera Target Pin
+
+triggers.ChroniaHelper/ClearCameraTargetPinTrigger.placements.name.trigger=Clear Camera Target Pin
+
