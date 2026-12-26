@@ -1,4 +1,5 @@
-﻿using ChroniaHelper.Entities;
+﻿using System.Reflection;
+using ChroniaHelper.Entities;
 using ChroniaHelper.Imports;
 using ChroniaHelper.Utils;
 using static ChroniaHelper.Cores.ExtendedAttributes;
@@ -25,6 +26,11 @@ public static class CameraTargetSystem
     private static float savedZoom, savedZoomTarget;
     private static Vc2 savedZoomFocus;
     private static Vc2 savedOffset;
+
+    private static bool exCamFieldSearched;
+    private static FieldInfo exCamOverrideField;
+    private static bool exCamOverrideSaved;
+    private static float exCamOverrideBefore;
 
     private static bool anchorApplied;
     private static Player anchorPlayer;
@@ -324,6 +330,7 @@ public static class CameraTargetSystem
 
         if (savedLevel != null && savedLevel != level)
         {
+            RestoreExCamOverride();
             zoomSaved = false;
             savedLevel = null;
         }
@@ -344,10 +351,11 @@ public static class CameraTargetSystem
             if (targetPin != null || clearingTarget)
             {
                 EnsureZoomSaved(level);
+                float baseZoom = ExCamZoomActive ? GetExCamSettingZoom(level, player) : savedZoom;
 
                 Vc2 targetAnchor = targetPin != null ? GetAnchor(targetPin) : Vc2.Zero;
                 Vc2 targetOffsetMix = targetPin != null ? targetPin.CameraOffset : savedOffset;
-                float targetZoom = targetPin != null ? targetPin.cameraZoom : savedZoom;
+                float targetZoom = targetPin != null ? targetPin.cameraZoom : baseZoom;
                 float fromW = adaptiveFromWeight;
                 float toW;
                 float u;
@@ -376,8 +384,8 @@ public static class CameraTargetSystem
 
                 Vc2 anchorMix = weight != 0f ? weightedAnchor / weight : Vc2.Zero;
                 Vc2 offsetMix = weight != 0f ? weightedOffsetMix / weight : savedOffset;
-                float zoomMix = weight != 0f ? weightedZoom / weight : savedZoom;
-                float zoom = savedZoom * (1f - weight) + weightedZoom;
+                float zoomMix = weight != 0f ? weightedZoom / weight : baseZoom;
+                float zoom = baseZoom * (1f - weight) + weightedZoom;
 
                 ApplyCamera(player, level, anchorMix, weight, offsetMix, zoom);
                 lastEffectiveAnchor = anchorMix;
@@ -394,10 +402,11 @@ public static class CameraTargetSystem
             if (pin != null)
             {
                 EnsureZoomSaved(level);
+                float baseZoom = ExCamZoomActive ? GetExCamSettingZoom(level, player) : savedZoom;
                 Vc2 pinAnchor = GetAnchor(pin);
                 Vc2 pinOffsetMix = pin.CameraOffset;
 
-                ApplyCamera(player, level, pinAnchor, lerp, pinOffsetMix, MathHelper.Lerp(savedZoom, pin.cameraZoom, lerp));
+                ApplyCamera(player, level, pinAnchor, lerp, pinOffsetMix, MathHelper.Lerp(baseZoom, pin.cameraZoom, lerp));
                 lastEffectiveAnchor = pinAnchor;
                 lastEffectiveWeight = lerp;
                 lastEffectiveZoom = pin.cameraZoom;
@@ -438,9 +447,72 @@ public static class CameraTargetSystem
         savedZoomTarget = level.ZoomTarget;
         savedZoomFocus = level.ZoomFocusPoint;
         savedOffset = level.CameraOffset;
+        if (ExCamZoomActive)
+        {
+            exCamOverrideSaved = true;
+            exCamOverrideBefore = GetExCamZoomOverride();
+        }
     }
 
     private static bool ExCamZoomActive => APICameraDynamics.extendedCameraHooksEnabled;
+
+    private static FieldInfo FindExCamOverrideField()
+    {
+        if (exCamFieldSearched)
+        {
+            return exCamOverrideField;
+        }
+        exCamFieldSearched = true;
+        Type type = Type.GetType("Celeste.Mod.ExCameraDynamics.Code.Hooks.CameraZoomHooks, ExCameraDynamics");
+        if (type == null)
+        {
+            foreach (Assembly asm in AppDomain.CurrentDomain.GetAssemblies())
+            {
+                type = asm.GetType("Celeste.Mod.ExCameraDynamics.Code.Hooks.CameraZoomHooks", false);
+                if (type != null)
+                {
+                    break;
+                }
+            }
+        }
+        exCamOverrideField = type?.GetField("TriggerZoomOverride", BindingFlags.Public | BindingFlags.Static);
+        return exCamOverrideField;
+    }
+
+    private static float GetExCamZoomOverride()
+    {
+        FieldInfo field = FindExCamOverrideField();
+        return field != null ? (float)field.GetValue(null) : -1f;
+    }
+
+    private static void SetExCamZoomOverride(float value)
+    {
+        FindExCamOverrideField()?.SetValue(null, value);
+    }
+
+    private static void RestoreExCamOverride()
+    {
+        if (!exCamOverrideSaved)
+        {
+            return;
+        }
+        SetExCamZoomOverride(exCamOverrideBefore);
+        exCamOverrideSaved = false;
+    }
+
+    private static float GetExCamSettingZoom(Level level, Player player)
+    {
+        FieldInfo field = FindExCamOverrideField();
+        if (field == null)
+        {
+            return level.Zoom;
+        }
+        float previous = (float)field.GetValue(null);
+        field.SetValue(null, -1f);
+        float zoom = APICameraDynamics.levelGetTriggerZoomAt(level, player.Position);
+        field.SetValue(null, previous);
+        return zoom > 0f ? zoom : level.Zoom;
+    }
 
     private static void ApplyCamera(Player player, Level level, Vc2 anchor, float weight, Vc2 offsetMix, float zoom)
     {
@@ -456,10 +528,21 @@ public static class CameraTargetSystem
 
         level.CameraOffset = effectiveOffset;
 
-        if (!ExCamZoomActive)
+        float appliedZoom = Math.Max(0.0001f, zoom);
+        if (ExCamZoomActive)
+        {
+            if (!exCamOverrideSaved)
+            {
+                exCamOverrideSaved = true;
+                exCamOverrideBefore = GetExCamZoomOverride();
+            }
+            SetExCamZoomOverride(appliedZoom);
+            level.Zoom = level.ZoomTarget = appliedZoom;
+        }
+        else
         {
             level.ZoomFocusPoint = new Vc2(ViewWidth * 0.5f, ViewHeight * 0.5f);
-            level.Zoom = level.ZoomTarget = zoom;
+            level.Zoom = level.ZoomTarget = appliedZoom;
         }
     }
 
@@ -476,6 +559,7 @@ public static class CameraTargetSystem
     private static void RestoreZoom(Level level)
     {
         level.CameraOffset = savedOffset;
+        RestoreExCamOverride();
         if (!ExCamZoomActive)
         {
             level.Zoom = savedZoom;
@@ -496,6 +580,7 @@ public static class CameraTargetSystem
         {
             RestoreZoom(savedLevel);
         }
+        RestoreExCamOverride();
         animating = false;
         animAdaptive = false;
         animSession = null;
