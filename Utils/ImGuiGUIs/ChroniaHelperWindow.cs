@@ -12,5 +12,6 @@ public class ChroniaHelperWindow : ImGuiWindow
     public ChroniaHelperWindow()
     {
         AddTab(new SessionChroniaColorGUI());
+        AddTab(new SessionKeysGUI());
     }
 }

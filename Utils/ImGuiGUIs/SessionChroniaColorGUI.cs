@@ -4,7 +4,8 @@ using ImGuiNET;
 namespace ChroniaHelper.Utils.ImGuiGUIs;
 
 /// <summary>
-/// 主窗口里的「Chronia Colors」页签：用 ImGui 增删改当前会话的 chroniaColors。
+/// 主窗口里的「Chronia Colors」页签：用 ImGui 增删改 chroniaColors，
+/// 勾选 SaveData 时编辑 Md.SaveData 中的，否则编辑 Md.Session 中的。
 /// 颜色改动同时写回 ChroniaSystem 的颜色 counter 与 alpha slider，
 /// 否则逐帧同步会把字典改回旧值。
 /// </summary>
@@ -18,6 +19,8 @@ public class SessionChroniaColorGUI : ImGuiTab
 
     private CColor newColor = CColor.White;
 
+    private bool saveData;
+
     public override string Title => "Chronia Colors";
 
     public override void Draw()
@@ -27,12 +30,22 @@ public class SessionChroniaColorGUI : ImGuiTab
             return;
         }
 
-        Dictionary<string, CColor> colors = Md.Session.chroniaColors;
+        ImGui.Checkbox("SaveData", ref saveData);
+        ImGui.SameLine();
+        ImGuiUtils.HelpMarker("Checked: show Md.SaveData.chroniaColors. Unchecked: show Md.Session.chroniaColors.");
 
-        ImGui.TextUnformatted($"{colors.Count} color(s) in this session");
+        if (saveData && Md.SaveData == null)
+        {
+            ImGui.TextUnformatted("Save data is not available.");
+            return;
+        }
+
+        Dictionary<string, CColor> colors = saveData ? Md.SaveData.chroniaColors : Md.Session.chroniaColors;
+
+        ImGui.TextUnformatted($"{colors.Count} color(s) in {(saveData ? "SaveData" : "this session")}");
         ImGui.SameLine();
         ImGuiUtils.HelpMarker("Edits are also written to the ChroniaHelper color counters and alpha slider, "
-            + "because the level update copies those values back into the dictionary every frame.");
+            + "because the level update copies those values back into the session dictionary every frame.");
 
         ImGui.Separator();
 
@@ -44,7 +57,7 @@ public class SessionChroniaColorGUI : ImGuiTab
 
         if (ImGui.Button("Add"))
         {
-            AddColor(ImGuiUtils.GetText(nameBuffer));
+            AddColor(colors, ImGuiUtils.GetText(nameBuffer));
         }
 
         ImGui.Separator();
@@ -67,7 +80,7 @@ public class SessionChroniaColorGUI : ImGuiTab
                 ImGui.SetNextItemWidth(-1f);
                 if (ImGuiUtils.ColorEdit("##value", ref value))
                 {
-                    Apply(key, value);
+                    Apply(colors, key, value);
                 }
 
                 ImGui.TableNextColumn();
@@ -92,31 +105,31 @@ public class SessionChroniaColorGUI : ImGuiTab
 
         foreach (string key in pendingRemoval)
         {
-            RemoveColor(key);
+            RemoveColor(colors, key);
         }
 
         pendingRemoval.Clear();
     }
 
-    private void AddColor(string name)
+    private void AddColor(Dictionary<string, CColor> colors, string name)
     {
         if (string.IsNullOrEmpty(name))
         {
             return;
         }
 
-        if (Md.Session.chroniaColors.ContainsKey(name))
+        if (colors.ContainsKey(name))
         {
             Log.Warn($"Chronia color \"{name}\" already exists, overwriting its value.");
         }
 
-        Apply(name, newColor);
+        Apply(colors, name, newColor);
         Array.Clear(nameBuffer, 0, nameBuffer.Length);
     }
 
-    private void Apply(string name, CColor color)
+    private void Apply(Dictionary<string, CColor> colors, string name, CColor color)
     {
-        Md.Session.chroniaColors[name] = color;
+        colors[name] = color;
         WriteColorValues(name, color);
     }
 
@@ -129,9 +142,9 @@ public class SessionChroniaColorGUI : ImGuiTab
         $"{ColorPrefix}{name}_A".SetSlider(color.alpha);
     }
 
-    private void RemoveColor(string name)
+    private void RemoveColor(Dictionary<string, CColor> colors, string name)
     {
-        Md.Session.chroniaColors.Remove(name);
+        colors.Remove(name);
 
         Level level = MaP.level;
 
