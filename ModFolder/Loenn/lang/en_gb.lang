@@ -2311,4 +2311,5 @@ triggers.ChroniaHelper/CameraTargetPinTimedFadeTrigger.attributes.description.ad
 # ================= Clear Camera Target Pin
 
 triggers.ChroniaHelper/ClearCameraTargetPinTrigger.placements.name.trigger=Clear Camera Target Pin
+triggers.ChroniaHelper/ClearCameraTargetPinTrigger.attributes.description.adaptive=If true, the camera blends smoothly from its current state back to the normal camera instead of clearing the pin immediately.
 

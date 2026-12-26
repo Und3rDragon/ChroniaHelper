@@ -1,4 +1,5 @@
 ﻿using ChroniaHelper.Entities;
+using ChroniaHelper.Imports;
 using ChroniaHelper.Utils;
 using static ChroniaHelper.Cores.ExtendedAttributes;
 
@@ -23,6 +24,7 @@ public static class CameraTargetSystem
     private static Level savedLevel;
     private static float savedZoom, savedZoomTarget;
     private static Vc2 savedZoomFocus;
+    private static Vc2 savedOffset;
 
     private static bool anchorApplied;
     private static Player anchorPlayer;
@@ -31,6 +33,7 @@ public static class CameraTargetSystem
     private static Vc2 lastEffectiveAnchor;
     private static float lastEffectiveWeight;
     private static float lastEffectiveZoom;
+    private static Vc2 lastEffectiveOffsetMix;
 
     private static bool adaptiveActive;
     private static object adaptiveOwner;
@@ -41,6 +44,7 @@ public static class CameraTargetSystem
     private static float adaptiveFromWeight;
     private static Vc2 adaptiveFromAnchor;
     private static float adaptiveFromZoom;
+    private static Vc2 adaptiveFromOffsetMix;
     private static string adaptiveTargetTag;
     private static float adaptiveLerpStart, adaptiveLerpEnd;
 
@@ -235,6 +239,19 @@ public static class CameraTargetSystem
         Md.Session.CameraTargetPinLerp = lerp;
     }
 
+    public static void StartAdaptiveClear(object owner)
+    {
+        if (Md.Session == null)
+        {
+            return;
+        }
+        CaptureAdaptiveSource(owner, "", 0f, 0f);
+        adaptivePositional = false;
+        adaptiveConverging = true;
+        adaptiveProgress = 0f;
+        adaptiveBlend = 0f;
+    }
+
     private static void CaptureAdaptiveSource(object owner, string pinTag, float lerpStart, float lerpEnd)
     {
         animating = false;
@@ -249,6 +266,7 @@ public static class CameraTargetSystem
         adaptiveFromAnchor = lastEffectiveAnchor;
         adaptiveFromWeight = lastEffectiveWeight;
         adaptiveFromZoom = lastEffectiveZoom;
+        adaptiveFromOffsetMix = lastEffectiveOffsetMix;
         adaptiveTargetTag = pinTag ?? "";
         adaptiveLerpStart = lerpStart;
         adaptiveLerpEnd = lerpEnd;
@@ -321,12 +339,15 @@ public static class CameraTargetSystem
 
         if (adaptiveActive)
         {
-            CameraTargetPin targetPin = FindPin(level, adaptiveTargetTag);
-            if (targetPin != null)
+            bool clearingTarget = string.IsNullOrEmpty(adaptiveTargetTag);
+            CameraTargetPin targetPin = clearingTarget ? null : FindPin(level, adaptiveTargetTag);
+            if (targetPin != null || clearingTarget)
             {
                 EnsureZoomSaved(level);
 
-                Vc2 targetAnchor = GetAnchor(targetPin);
+                Vc2 targetAnchor = targetPin != null ? GetAnchor(targetPin) : Vc2.Zero;
+                Vc2 targetOffsetMix = targetPin != null ? targetPin.CameraOffset : savedOffset;
+                float targetZoom = targetPin != null ? targetPin.cameraZoom : savedZoom;
                 float fromW = adaptiveFromWeight;
                 float toW;
                 float u;
@@ -350,16 +371,19 @@ public static class CameraTargetSystem
                 float keep = 1f - u;
                 float weight = keep * fromW + u * toW;
                 Vc2 weightedAnchor = keep * fromW * adaptiveFromAnchor + u * toW * targetAnchor;
-                float weightedZoom = keep * fromW * adaptiveFromZoom + u * toW * targetPin.cameraZoom;
+                Vc2 weightedOffsetMix = keep * fromW * adaptiveFromOffsetMix + u * toW * targetOffsetMix;
+                float weightedZoom = keep * fromW * adaptiveFromZoom + u * toW * targetZoom;
 
                 Vc2 anchorMix = weight != 0f ? weightedAnchor / weight : Vc2.Zero;
+                Vc2 offsetMix = weight != 0f ? weightedOffsetMix / weight : savedOffset;
                 float zoomMix = weight != 0f ? weightedZoom / weight : savedZoom;
                 float zoom = savedZoom * (1f - weight) + weightedZoom;
 
-                ApplyCamera(player, level, anchorMix, weight, zoom);
+                ApplyCamera(player, level, anchorMix, weight, offsetMix, zoom);
                 lastEffectiveAnchor = anchorMix;
                 lastEffectiveWeight = weight;
                 lastEffectiveZoom = zoomMix;
+                lastEffectiveOffsetMix = offsetMix;
                 adaptiveRendered = true;
             }
         }
@@ -371,11 +395,13 @@ public static class CameraTargetSystem
             {
                 EnsureZoomSaved(level);
                 Vc2 pinAnchor = GetAnchor(pin);
+                Vc2 pinOffsetMix = pin.CameraOffset;
 
-                ApplyCamera(player, level, pinAnchor, lerp, MathHelper.Lerp(savedZoom, pin.cameraZoom, lerp));
+                ApplyCamera(player, level, pinAnchor, lerp, pinOffsetMix, MathHelper.Lerp(savedZoom, pin.cameraZoom, lerp));
                 lastEffectiveAnchor = pinAnchor;
                 lastEffectiveWeight = lerp;
                 lastEffectiveZoom = pin.cameraZoom;
+                lastEffectiveOffsetMix = pinOffsetMix;
             }
             else
             {
@@ -390,6 +416,7 @@ public static class CameraTargetSystem
                 lastEffectiveAnchor = Vc2.Zero;
                 lastEffectiveWeight = 0f;
                 lastEffectiveZoom = level.Zoom;
+                lastEffectiveOffsetMix = savedOffset;
             }
         }
     }
@@ -410,19 +437,30 @@ public static class CameraTargetSystem
         savedZoom = level.Zoom;
         savedZoomTarget = level.ZoomTarget;
         savedZoomFocus = level.ZoomFocusPoint;
+        savedOffset = level.CameraOffset;
     }
 
-    private static void ApplyCamera(Player player, Level level, Vc2 anchor, float weight, float zoom)
+    private static bool ExCamZoomActive => APICameraDynamics.extendedCameraHooksEnabled;
+
+    private static void ApplyCamera(Player player, Level level, Vc2 anchor, float weight, Vc2 offsetMix, float zoom)
     {
-        player.CameraAnchor = anchor;
+        Vc2 effectiveOffset = savedOffset + (offsetMix - savedOffset) * weight;
+        Vc2 adjustedAnchor = anchor + (savedOffset - offsetMix) * (1f - weight);
+
+        player.CameraAnchor = adjustedAnchor;
         player.CameraAnchorLerp = Vc2.One * weight;
         player.CameraAnchorIgnoreX = false;
         player.CameraAnchorIgnoreY = false;
         anchorApplied = true;
         anchorPlayer = player;
 
-        level.ZoomFocusPoint = new Vc2(ViewWidth * 0.5f, ViewHeight * 0.5f);
-        level.Zoom = level.ZoomTarget = zoom;
+        level.CameraOffset = effectiveOffset;
+
+        if (!ExCamZoomActive)
+        {
+            level.ZoomFocusPoint = new Vc2(ViewWidth * 0.5f, ViewHeight * 0.5f);
+            level.Zoom = level.ZoomTarget = zoom;
+        }
     }
 
     private static void RestoreAnchor(Player player)
@@ -437,9 +475,13 @@ public static class CameraTargetSystem
 
     private static void RestoreZoom(Level level)
     {
-        level.Zoom = savedZoom;
-        level.ZoomTarget = savedZoomTarget;
-        level.ZoomFocusPoint = savedZoomFocus;
+        level.CameraOffset = savedOffset;
+        if (!ExCamZoomActive)
+        {
+            level.Zoom = savedZoom;
+            level.ZoomTarget = savedZoomTarget;
+            level.ZoomFocusPoint = savedZoomFocus;
+        }
         zoomSaved = false;
         savedLevel = null;
     }
@@ -467,5 +509,6 @@ public static class CameraTargetSystem
         lastEffectiveAnchor = Vc2.Zero;
         lastEffectiveWeight = 0f;
         lastEffectiveZoom = 0f;
+        lastEffectiveOffsetMix = Vc2.Zero;
     }
 }

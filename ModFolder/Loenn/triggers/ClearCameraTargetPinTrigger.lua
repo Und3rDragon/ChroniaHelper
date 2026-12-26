@@ -5,9 +5,10 @@ return {
         data = {
             width = 8,
             height = 8,
+            adaptive = false,
         },
     },
     fieldOrder = {
-        "x", "y", "width", "height",
+        "x", "y", "width", "height", "adaptive",
     },
 }

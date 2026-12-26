@@ -2305,4 +2305,5 @@ triggers.ChroniaHelper/CameraTargetPinTimedFadeTrigger.attributes.description.ad
 # ================= Clear Camera Target Pin
 
 triggers.ChroniaHelper/ClearCameraTargetPinTrigger.placements.name.trigger=Clear Camera Target Pin
+triggers.ChroniaHelper/ClearCameraTargetPinTrigger.attributes.description.adaptive=勾选后，镜头会从当前状态平滑过渡回正常镜头，而不是立即取消固定。
 
