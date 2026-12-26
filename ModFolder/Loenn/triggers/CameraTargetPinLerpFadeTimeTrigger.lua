@@ -16,14 +16,7 @@ return {
         },
     },
     fieldInformation = {
-        lerpStart = {
-            fieldType = "number",
-        },
-        lerpEnd = {
-            fieldType = "number",
-        },
         duration = {
-            fieldType = "number",
             minimumValue = 0.0,
         },
         easing = fieldOptions.easeMode,

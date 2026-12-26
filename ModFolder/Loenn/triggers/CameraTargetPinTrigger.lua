@@ -10,11 +10,6 @@ return {
             adaptive = false,
         },
     },
-    fieldInformation = {
-        lerp = {
-            fieldType = "number",
-        },
-    },
     fieldOrder = {
         "x", "y", "width", "height",
         "pinTag", "lerp", "adaptive",

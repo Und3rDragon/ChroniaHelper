@@ -54,9 +54,6 @@ return {
         scale = {
             fieldType = "list_scroll",
             minimumElements = 1,
-            elementOptions = {
-                fieldType = "number",
-            },
         },
         renderMode = {
             fieldType = "integer",
@@ -65,12 +62,6 @@ return {
                 ["Equal Distance"] = 1,
             },
             editable = false,
-        },
-        lineDistance = {
-            fieldType = "number",
-        },
-        letterDistance = {
-            fieldType = "number",
         },
     },
 }

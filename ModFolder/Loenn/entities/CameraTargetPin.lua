@@ -16,14 +16,7 @@ pin.placements = {
 }
 
 pin.fieldInformation = {
-    cameraOffsetX = {
-        fieldType = "number",
-    },
-    cameraOffsetY = {
-        fieldType = "number",
-    },
     cameraZoom = {
-        fieldType = "number",
         minimumValue = 0.0001,
     },
 }

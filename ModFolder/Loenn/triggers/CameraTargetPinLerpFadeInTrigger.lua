@@ -17,12 +17,6 @@ return {
     },
     fieldInformation = {
         positionMode = fieldOptions.positionMode,
-        lerpStart = {
-            fieldType = "number",
-        },
-        lerpEnd = {
-            fieldType = "number",
-        },
     },
     fieldOrder = {
         "x", "y", "width", "height",
