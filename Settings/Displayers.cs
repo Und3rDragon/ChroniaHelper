@@ -483,11 +483,7 @@ public class Displayers : HDRenderEntity
             
             string target = $"Bloom: {float.Round(MaP.level?.Bloom.Base ?? 0, 2)} base x {float.Round(MaP.level?.Bloom.Strength ?? 0, 2)} strength";
 
-            if (Md.FrostHelperLoaded)
-            {
-                Color? getBloom = APIFrostHelper.GetBloomColor?.Invoke();
-                target = target + $" (Color: {(getBloom is null ? "Not Available" : ((Color)getBloom).RgbaToHex())})";
-            }
+            target = target + $" (Color: {MaP.GetBloomColor().RgbaToHex()})";
             
             displayUI.origin = ((int)displayer.aligning + 4).ToJustify();
             displayUI.distance = displayer.letterDistance;

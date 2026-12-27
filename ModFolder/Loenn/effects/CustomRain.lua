@@ -15,11 +15,12 @@ return {
         Colors="161933", 
         alpha=1.0,
         windStrength = 0,
+        updateInterval = -1,
         fadingX = "", 
         fadingY = "",
     },
     fieldOrder = {
-        "only", "exclude", "flag", "notflag", "Scrollx","Scrolly","speedMult","Amount","Colors","alpha"
+        "only", "exclude", "flag", "notflag", "Scrollx","Scrolly","speedMult","updateInterval","Amount","Colors","alpha"
     },
     canBackground = true,
     fieldInformation = {
@@ -46,6 +47,10 @@ return {
                 maximumElements = 4,
             },
             elementSeparator = ";",
+        },
+        updateInterval = {
+            fieldType = "integer",
+            minimumValue = -1,
         },
         --[[
         Amount = {

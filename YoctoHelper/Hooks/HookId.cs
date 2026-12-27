@@ -2,7 +2,7 @@
 
 public enum HookId
 {
-    BloomColor,
+    //BloomColor,//obsoleted
     CornerBoost,
     NoCoyoteTime,
     MoonBoost,

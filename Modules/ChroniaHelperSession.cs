@@ -272,20 +272,20 @@ public class ChroniaHelperSession : EverestModuleSession
     /// <summary>上一帧记录的玩家冲刺数，用于检测玩家是否刚冲刺过。</summary>
     public int DashSeedLastDashes { get; set; } = 0;
 
-    [Note("For Chronia Flag-Counter-Slider System")]
+    public CColor? LevelBloomColor { get; set; } = null;
+
+    // Camera Target Pin
+    public string ActiveCameraTargetPin = "";
+    public float CameraTargetPinLerp = 0f;
+
+    // Chronia Session Values
+
     public HashSet<string> flagsPerRoom = new();
-    [Note("For Chronia Flag-Counter-Slider System")]
     public HashSet<string> flagsPerDeath = new();
-    [Note("For Chronia Flag-Counter-Slider System")]
     public Dictionary<string, int> countersPerRoom = new();
-    [Note("For Chronia Flag-Counter-Slider System")]
     public Dictionary<string, int> countersPerDeath = new();
-    [Note("For Chronia Flag-Counter-Slider System")]
     public Dictionary<string, float> slidersPerRoom = new();
-    [Note("For Chronia Flag-Counter-Slider System")]
     public Dictionary<string, float> slidersPerDeath = new();
-    [Note("For Chronia Flag-Counter-Slider System")]
     public Dictionary<string, string> keystrings = new();
-    [Note("For Chronia Flag-Counter-Slider System")]
     public Dictionary<string, ChroniaColor> chroniaColors = new();
 }

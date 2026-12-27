@@ -7,7 +7,6 @@ style.effects.ChroniaHelper/WindRainFG.name=Wind Rain (Combined to Custom Rain)
 style.effects.ChroniaHelper/WindRainFG.description.fadingX=Several faders separated by ";" \nEach fader contains 4 numbers separated by a comma, representing "positionFrom", "positionTo", "alphaFrom", "alphaTo" \nFor example: "100,200,0,1"
 style.effects.ChroniaHelper/WindRainFG.description.fadingY=Several faders separated by ";" \nEach fader contains 4 numbers separated by a comma, representing "positionFrom", "positionTo", "alphaFrom", "alphaTo" \nFor example: "100,200,0,1"
 style.effects.ChroniaHelper/WaterSurface.name=Water Surface
-style.effects.ChroniaHelper/ModifiedAnimatedParallax.name=Modified Animated Parallax
 style.effects.ChroniaHelper/CloudscapeDynamic.name=Cloudscape Dynamic
 
 # ================= WIPs
@@ -1374,7 +1373,7 @@ entities.ChroniaHelper/CodeButton.placements.name.codeButton=Code Button
 
 entities.ChroniaHelper/SetFlagController.placements.name.controller=Set Flag Controller
 entities.ChroniaHelper/SetFlagController.attributes.description.flags=Separate flags with a comma \nFlags contain "!" will disable \nFlags contain "*" will be global flag \nFlags contain "?" will be temporary by death \nFlags contain "#" will be temporary by room
-entities.ChroniaHelper/SetFlagController.attributes.description.parameters=When mode is "On Interval", this field will be the interval \nWhen mode is "On Flags", enter a series of flags separated by comma \nFlag begins with "!" is inverted
+entities.ChroniaHelper/SetFlagController.attributes.description.parameters=The input source depends on "Mode":\n"On Interval" - the interval in seconds\n"On Flags Enable/Disable/State" - a list of flags separated by comma; a flag starting with "!" is inverted, and all of them must be true\n"On Chronia Expression Enable/Disable/State" - a Chronia math expression; the state is true when its result is not 0\n"On Frost Session Expression Enable/Disable/State" - a Frost Helper session expression\n"On Chronia Flag Logic Expression Enable/Disable/State" - a flag logic expression using "&&", "||" and "()"
 entities.ChroniaHelper/SetFlagController.attributes.description.chroniaMathExpession=For ChroniaHelper Chronia Expressions, the rules are as follows:\nThere are built-in words that represents a constant, like "pi", "e", etc.\nAny unrecognizable string will be treated as a Session.Slider value\nEg. "hahaha", "Undefined123", etc.\nYou can use normal algorithm symbols to connect different values.\nEg. "1+2", "someSlider-anotherSlider+25"\nYou can ONLY do the layering by using a bracket.\nEg. "(3+4)*mySlider-(27+3)*15"\nBy using a "{}", you can read flag values in game, true flags equal as 1, false flags equal as 0\nEg. "{myFlag}+({anotherFlag}-3)*17"\nYou can use "[]" to define a function, currently only a small amount of expressions are supported,\nlike "sin", "cos", "tan", "log", "pow", "sqrt" etc.\nEg. "8*sin[2*pow[t,2]]+4"
 entities.ChroniaHelper/SetFlagController.attributes.description.chroniaFlagLogicExpression=An expression using "&&" as "and", "||" as "or", and "()" for layering,\nany other symbols will be seen as flag names, for eg.:\n(flagA || flagB) && (flagC || (flagD && flagE))
 entities.ChroniaHelper/SetFlagController.attributes.description.valueType=If set to "General Toggle" mode, unlike what's described in "flags" tooltip, \nthe "!" in the flags will be seen as a normal character instead of a syntax
@@ -1383,6 +1382,11 @@ entities.ChroniaHelper/SetFlagController.attributes.description.valueType=If set
 
 entities.ChroniaHelper/CameraGrid.placements.name.grid=Camera Grid
 entities.ChroniaHelper/CameraGrid.attributes.description.Introduction=A small useless entity that indicates a usual camera grid of 320 * 180
+
+# ================= Camera Grid 2
+
+entities.ChroniaHelper/CameraGrid2.placements.name.grid=Camera Grid 2
+entities.ChroniaHelper/CameraGrid2.attributes.description.Introduction=A small useless entity that indicates a usual camera grid of 320 * 180, with its frame centered on the node
 
 # ================= General Grid
 
@@ -1414,7 +1418,7 @@ entities.ChroniaHelper/Balloon.placements.name.balloon=Balloon (Customizable)
 
 entities.ChroniaHelper/SetFlagSequenceController.placements.name.controller=Set Flag Sequence Controller
 entities.ChroniaHelper/SetFlagSequenceController.attributes.description.flagSequence=A sequence representing how this entity should operate flags. The sequence may contain flags or a delay. \nThe sequence should be divided by ";", like "flagA;0.5;flagB". \nFor delay, a single number will do. \nFor flags, it can be multiple flags separated by a comma like "flag1,!flag2,?flag3,*flag4". \n"flag" is to activate a flag. \n"!flag" is to disable a flag. \n"?flag" is to enable a temporary flag. \n"*flag" is to set up a global flag. \nThe example is given in the field.
-entities.ChroniaHelper/SetFlagSequenceController.attributes.description.parameters=When the "mode" is set to "On Flags", enter the required flags here. \nWhen the mode is "On Chronia Expression" or "On Frost Expression", enter the expression here.
+entities.ChroniaHelper/SetFlagSequenceController.attributes.description.parameters=The input source depends on "Mode":\n"On Interval" - the interval in seconds\n"On Flags Enable/Disable/State" - a list of flags separated by comma; a flag starting with "!" is inverted, and all of them must be true\n"On Chronia Expression Enable/Disable/State" - a Chronia math expression; the state is true when its result is not 0\n"On Frost Session Expression Enable/Disable/State" - a Frost Helper session expression\n"On Chronia Flag Logic Expression Enable/Disable/State" - a flag logic expression using "&&", "||" and "()"
 entities.ChroniaHelper/SetFlagSequenceController.attributes.description.chroniaMathExpession=For ChroniaHelper Chronia Expressions, the rules are as follows:\nThere are built-in words that represents a constant, like "pi", "e", etc.\nAny unrecognizable string will be treated as a Session.Slider value\nEg. "hahaha", "Undefined123", etc.\nYou can use normal algorithm symbols to connect different values.\nEg. "1+2", "someSlider-anotherSlider+25"\nYou can ONLY do the layering by using a bracket.\nEg. "(3+4)*mySlider-(27+3)*15"\nBy using a "{}", you can read flag values in game, true flags equal as 1, false flags equal as 0\nEg. "{myFlag}+({anotherFlag}-3)*17"\nYou can use "[]" to define a function, currently only a small amount of expressions are supported,\nlike "sin", "cos", "tan", "log", "pow", "sqrt" etc.\nEg. "8*sin[2*pow[t,2]]+4"
 entities.ChroniaHelper/SetFlagSequenceController.attributes.description.chroniaFlagLogicExpression=An expression using "&&" as "and", "||" as "or", and "()" for layering,\nany other symbols will be seen as flag names, for eg.:\n(flagA || flagB) && (flagC || (flagD && flagE))
 
@@ -1537,7 +1541,7 @@ entities.ChroniaHelper/ForceMovementController.placements.name.controller=Force 
 
 entities.ChroniaHelper/SetCounterController.placements.name.controller=Set Counter Controller
 entities.ChroniaHelper/SetCounterController.attributes.description.flags=Separate flags with a comma \nFlags contain "!" will disable \nFlags contain "*" will be global flag \nFlags contain "?" will be temporary by death \nFlags contain "#" will be temporary by room
-entities.ChroniaHelper/SetCounterController.attributes.description.parameters=When mode is "On Interval", this field will be the interval \nWhen mode is "On Flags", enter a series of flags separated by comma \nFlag begins with "!" is inverted
+entities.ChroniaHelper/SetCounterController.attributes.description.parameters=The input source depends on "Mode":\n"On Interval" - the interval in seconds\n"On Flags Enable/Disable/State" - a list of flags separated by comma; a flag starting with "!" is inverted, and all of them must be true\n"On Chronia Expression Enable/Disable/State" - a Chronia math expression; the state is true when its result is not 0\n"On Frost Session Expression Enable/Disable/State" - a Frost Helper session expression\n"On Chronia Flag Logic Expression Enable/Disable/State" - a flag logic expression using "&&", "||" and "()"
 entities.ChroniaHelper/SetCounterController.attributes.description.chroniaMathExpession=For ChroniaHelper Chronia Expressions, the rules are as follows:\nThere are built-in words that represents a constant, like "pi", "e", etc.\nAny unrecognizable string will be treated as a Session.Slider value\nEg. "hahaha", "Undefined123", etc.\nYou can use normal algorithm symbols to connect different values.\nEg. "1+2", "someSlider-anotherSlider+25"\nYou can ONLY do the layering by using a bracket.\nEg. "(3+4)*mySlider-(27+3)*15"\nBy using a "{}", you can read flag values in game, true flags equal as 1, false flags equal as 0\nEg. "{myFlag}+({anotherFlag}-3)*17"\nYou can use "[]" to define a function, currently only a small amount of expressions are supported,\nlike "sin", "cos", "tan", "log", "pow", "sqrt" etc.\nEg. "8*sin[2*pow[t,2]]+4"
 entities.ChroniaHelper/SetCounterController.attributes.description.chroniaFlagLogicExpression=An expression using "&&" as "and", "||" as "or", and "()" for layering,\nany other symbols will be seen as flag names, for eg.:\n(flagA || flagB) && (flagC || (flagD && flagE))
 entities.ChroniaHelper/SetCounterController.attributes.description.value2=A value that defines a value range with "value" only when "randomize" is enabled
@@ -1547,7 +1551,7 @@ entities.ChroniaHelper/SetCounterController.attributes.description.randomizeValu
 
 entities.ChroniaHelper/SetSliderController.placements.name.controller=Set Slider Controller
 entities.ChroniaHelper/SetSliderController.attributes.description.flags=Separate flags with a comma \nFlags contain "!" will disable \nFlags contain "*" will be global flag \nFlags contain "?" will be temporary by death \nFlags contain "#" will be temporary by room
-entities.ChroniaHelper/SetSliderController.attributes.description.parameters=When mode is "On Interval", this field will be the interval \nWhen mode is "On Flags", enter a series of flags separated by comma \nFlag begins with "!" is inverted
+entities.ChroniaHelper/SetSliderController.attributes.description.parameters=The input source depends on "Mode":\n"On Interval" - the interval in seconds\n"On Flags Enable/Disable/State" - a list of flags separated by comma; a flag starting with "!" is inverted, and all of them must be true\n"On Chronia Expression Enable/Disable/State" - a Chronia math expression; the state is true when its result is not 0\n"On Frost Session Expression Enable/Disable/State" - a Frost Helper session expression\n"On Chronia Flag Logic Expression Enable/Disable/State" - a flag logic expression using "&&", "||" and "()"
 entities.ChroniaHelper/SetSliderController.attributes.description.chroniaMathExpession=For ChroniaHelper Chronia Expressions, the rules are as follows:\nThere are built-in words that represents a constant, like "pi", "e", etc.\nAny unrecognizable string will be treated as a Session.Slider value\nEg. "hahaha", "Undefined123", etc.\nYou can use normal algorithm symbols to connect different values.\nEg. "1+2", "someSlider-anotherSlider+25"\nYou can ONLY do the layering by using a bracket.\nEg. "(3+4)*mySlider-(27+3)*15"\nBy using a "{}", you can read flag values in game, true flags equal as 1, false flags equal as 0\nEg. "{myFlag}+({anotherFlag}-3)*17"\nYou can use "[]" to define a function, currently only a small amount of expressions are supported,\nlike "sin", "cos", "tan", "log", "pow", "sqrt" etc.\nEg. "8*sin[2*pow[t,2]]+4"
 entities.ChroniaHelper/SetSliderController.attributes.description.chroniaFlagLogicExpression=An expression using "&&" as "and", "||" as "or", and "()" for layering,\nany other symbols will be seen as flag names, for eg.:\n(flagA || flagB) && (flagC || (flagD && flagE))
 entities.ChroniaHelper/SetSliderController.attributes.description.value2=A value that defines a value range with "value" only when "randomize" is enabled
@@ -1556,7 +1560,7 @@ entities.ChroniaHelper/SetSliderController.attributes.description.randomizeValue
 # ================= Set Chronia Helper Random Seed Controller
 
 entities.ChroniaHelper/SetChroniaHelperRandomSeedController.placements.name.controller=Set ChroniaHelper Random Seed Controller
-entities.ChroniaHelper/SetChroniaHelperRandomSeedController.attributes.description.parameters=When mode is "On Interval", this field will be the interval \nWhen mode is "On Flags", enter a series of flags separated by comma \nFlag begins with "!" is inverted
+entities.ChroniaHelper/SetChroniaHelperRandomSeedController.attributes.description.parameters=The input source depends on "Mode":\n"On Interval" - the interval in seconds\n"On Flags Enable/Disable/State" - a list of flags separated by comma; a flag starting with "!" is inverted, and all of them must be true\n"On Chronia Expression Enable/Disable/State" - a Chronia math expression; the state is true when its result is not 0\n"On Frost Session Expression Enable/Disable/State" - a Frost Helper session expression\n"On Chronia Flag Logic Expression Enable/Disable/State" - a flag logic expression using "&&", "||" and "()"
 entities.ChroniaHelper/SetChroniaHelperRandomSeedController.attributes.description.chroniaMathExpession=For ChroniaHelper Chronia Expressions, the rules are as follows:\nThere are built-in words that represents a constant, like "pi", "e", etc.\nAny unrecognizable string will be treated as a Session.Slider value\nEg. "hahaha", "Undefined123", etc.\nYou can use normal algorithm symbols to connect different values.\nEg. "1+2", "someSlider-anotherSlider+25"\nYou can ONLY do the layering by using a bracket.\nEg. "(3+4)*mySlider-(27+3)*15"\nBy using a "{}", you can read flag values in game, true flags equal as 1, false flags equal as 0\nEg. "{myFlag}+({anotherFlag}-3)*17"\nYou can use "[]" to define a function, currently only a small amount of expressions are supported,\nlike "sin", "cos", "tan", "log", "pow", "sqrt" etc.\nEg. "8*sin[2*pow[t,2]]+4"
 entities.ChroniaHelper/SetChroniaHelperRandomSeedController.attributes.description.chroniaFlagLogicExpression=An expression using "&&" as "and", "||" as "or", and "()" for layering,\nany other symbols will be seen as flag names, for eg.:\n(flagA || flagB) && (flagC || (flagD && flagE))
 
@@ -1629,7 +1633,7 @@ entities.ChroniaHelper/AnotherTileEntity.placements.name.tile=Another Tile Entit
 
 entities.ChroniaHelper/SetSessionValueSequenceController.placements.name.controller=Set Session Value Sequence Controller
 entities.ChroniaHelper/SetSessionValueSequenceController.attributes.description.sequence=A series of commands sepearated by ';', each command can also\nbe separated by ',' into sub-commands\n\nCommands and Subcommands:\nA direct number (eg. "...; 0.5; ...") represents a delay\nAn equation, starts by several names connected by '=' (eg. "flagA = flagB = ...")\nmeaning that these values will be assigned one by one from the last value\nThe last value is, obviously, the most important value\nIf the last value is a bool (eg. "flagA = true"), the names on the left will try to be seen as flags\nTherefore "flagA" will be activated\nIf the last value is an integer (eg. "counterA = 1"), the names on the left will try to be seen as a counter\nTherefore the "counterA" will be set to 1\nIf the last value is a float (eg. "sliderA = 1.0"), the names on the left will try to be seen as a slider\nTherefore the "sliderA" will be set to 1.0\n\nDeclarations:\nIf some of the names is known to be a flag or counter or slider, \nthen you can make a declaration of the name type by adding a prefix to the name\n(eg. "flag:flagA", "counter"counterA", "slider:sliderA")\nthis way the name "flagA" will only be treated as a flag, set to true when the final value is true (bool) or not being zero (number)\n"counterA" will only be seen as a counter, and "sliderA" will only be seen as a slider,\nthey will be set if the final value is a number, or set to 1 when the final is a bool and true, \nset to 0 when the final value is a bool and false.
-entities.ChroniaHelper/SetSessionValueSequenceController.attributes.description.parameters=When the "mode" is set to "On Flags", enter the required flags here. \nWhen the mode is "On Chronia Expression" or "On Frost Expression", enter the expression here.
+entities.ChroniaHelper/SetSessionValueSequenceController.attributes.description.parameters=The input source depends on "Mode":\n"On Interval" - the interval in seconds\n"On Flags Enable/Disable/State" - a list of flags separated by comma; a flag starting with "!" is inverted, and all of them must be true\n"On Chronia Expression Enable/Disable/State" - a Chronia math expression; the state is true when its result is not 0\n"On Frost Session Expression Enable/Disable/State" - a Frost Helper session expression\n"On Chronia Flag Logic Expression Enable/Disable/State" - a flag logic expression using "&&", "||" and "()"
 entities.ChroniaHelper/SetSessionValueSequenceController.attributes.description.chroniaMathExpession=For ChroniaHelper Chronia Expressions, the rules are as follows:\nThere are built-in words that represents a constant, like "pi", "e", etc.\nAny unrecognizable string will be treated as a Session.Slider value\nEg. "hahaha", "Undefined123", etc.\nYou can use normal algorithm symbols to connect different values.\nEg. "1+2", "someSlider-anotherSlider+25"\nYou can ONLY do the layering by using a bracket.\nEg. "(3+4)*mySlider-(27+3)*15"\nBy using a "{}", you can read flag values in game, true flags equal as 1, false flags equal as 0\nEg. "{myFlag}+({anotherFlag}-3)*17"\nYou can use "[]" to define a function, currently only a small amount of expressions are supported,\nlike "sin", "cos", "tan", "log", "pow", "sqrt" etc.\nEg. "8*sin[2*pow[t,2]]+4"
 entities.ChroniaHelper/SetSessionValueSequenceController.attributes.description.chroniaFlagLogicExpression=An expression using "&&" as "and", "||" as "or", and "()" for layering,\nany other symbols will be seen as flag names, for eg.:\n(flagA || flagB) && (flagC || (flagD && flagE))
 
@@ -1645,7 +1649,7 @@ entities.ChroniaHelper/ReversedGravityJelly.placements.name.glider=Reversed Grav
 
 entities.ChroniaHelper/GeneralEnviromentController.placements.name.controller=General Environment Controller (Timed Fade)
 entities.ChroniaHelper/GeneralEnviromentController.attributes.description.fadeTime=If equals or below zero, the values will be changed immediately. Otherwise it works as fading duration
-entities.ChroniaHelper/GeneralEnviromentController.attributes.description.parameters=When the "mode" is set to "On Flags", enter the required flags here. \nWhen the mode is "On Chronia Expression" or "On Frost Expression", enter the expression here.
+entities.ChroniaHelper/GeneralEnviromentController.attributes.description.parameters=The input source depends on "Mode":\n"On Interval" - the interval in seconds\n"On Flags Enable/Disable/State" - a list of flags separated by comma; a flag starting with "!" is inverted, and all of them must be true\n"On Chronia Expression Enable/Disable/State" - a Chronia math expression; the state is true when its result is not 0\n"On Frost Session Expression Enable/Disable/State" - a Frost Helper session expression\n"On Chronia Flag Logic Expression Enable/Disable/State" - a flag logic expression using "&&", "||" and "()"
 entities.ChroniaHelper/GeneralEnviromentController.attributes.description.chroniaMathExpession=For ChroniaHelper Chronia Expressions, the rules are as follows:\nThere are built-in words that represents a constant, like "pi", "e", etc.\nAny unrecognizable string will be treated as a Session.Slider value\nEg. "hahaha", "Undefined123", etc.\nYou can use normal algorithm symbols to connect different values.\nEg. "1+2", "someSlider-anotherSlider+25"\nYou can ONLY do the layering by using a bracket.\nEg. "(3+4)*mySlider-(27+3)*15"\nBy using a "{}", you can read flag values in game, true flags equal as 1, false flags equal as 0\nEg. "{myFlag}+({anotherFlag}-3)*17"\nYou can use "[]" to define a function, currently only a small amount of expressions are supported,\nlike "sin", "cos", "tan", "log", "pow", "sqrt" etc.\nEg. "8*sin[2*pow[t,2]]+4"
 entities.ChroniaHelper/GeneralEnviromentController.attributes.description.chroniaFlagLogicExpression=An expression using "&&" as "and", "||" as "or", and "()" for layering,\nany other symbols will be seen as flag names, for eg.:\n(flagA || flagB) && (flagC || (flagD && flagE))
 
@@ -1661,21 +1665,21 @@ entities.ChroniaHelper/FormulaConverter.attributes.description.targetName=The sl
 entities.ChroniaHelper/FormulaConverter.attributes.description.isCounter=If true, the final value will be set as counter, otherwise as slider
 entities.ChroniaHelper/FormulaConverter.attributes.description.formulaTimeFields=A sequence of time values which defines when the time variable is less than a certain value\nThe matched formula will be used for calculation\nFor example, "1,3,5" means, the 1st formula will be used for calculation when the time value is below 1,\nthe 2nd formula will be used when the time value is below 3,\nand the 3rd formula will be used when the time value is below 5\nNotice that if the formula expression count is more than 3,\nthe 4th expression will be used when the time value is equal or above 5
 entities.ChroniaHelper/FormulaConverter.attributes.description.formulaExpressions=A set of expressions matching the time fields
-entities.ChroniaHelper/FormulaConverter.attributes.description.parameters=When the "mode" is set to "On Flags", enter the required flags here. \nWhen the mode is "On Chronia Expression" or "On Frost Expression", enter the expression here.
+entities.ChroniaHelper/FormulaConverter.attributes.description.parameters=The input source depends on "Mode":\n"On Interval" - the interval in seconds\n"On Flags Enable/Disable/State" - a list of flags separated by comma; a flag starting with "!" is inverted, and all of them must be true\n"On Chronia Expression Enable/Disable/State" - a Chronia math expression; the state is true when its result is not 0\n"On Frost Session Expression Enable/Disable/State" - a Frost Helper session expression\n"On Chronia Flag Logic Expression Enable/Disable/State" - a flag logic expression using "&&", "||" and "()"
 
 # ========================= Set Flag Logic Controller
 
 entities.ChroniaHelper/SetFlagLogicController.placements.name.controller=Set Flag Logic Controller
 entities.ChroniaHelper/SetFlagLogicController.attributes.description.emptyExpressionValue=This value will be used when the "value" field is empty
 entities.ChroniaHelper/SetFlagLogicController.attributes.description.emptyRevertExpressionValue=This value will be used when "revertValue" field is empty
-entities.ChroniaHelper/SetFlagLogicController.attributes.description.parameters=When the "mode" is set to "On Flags", enter the required flags here. \nWhen the mode is "On Chronia Expression" or "On Frost Expression", enter the expression here.
+entities.ChroniaHelper/SetFlagLogicController.attributes.description.parameters=The input source depends on "Mode":\n"On Interval" - the interval in seconds\n"On Flags Enable/Disable/State" - a list of flags separated by comma; a flag starting with "!" is inverted, and all of them must be true\n"On Chronia Expression Enable/Disable/State" - a Chronia math expression; the state is true when its result is not 0\n"On Frost Session Expression Enable/Disable/State" - a Frost Helper session expression\n"On Chronia Flag Logic Expression Enable/Disable/State" - a flag logic expression using "&&", "||" and "()"
 entities.ChroniaHelper/SetFlagLogicController.attributes.description.chroniaMathExpession=For ChroniaHelper Chronia Expressions, the rules are as follows:\nThere are built-in words that represents a constant, like "pi", "e", etc.\nAny unrecognizable string will be treated as a Session.Slider value\nEg. "hahaha", "Undefined123", etc.\nYou can use normal algorithm symbols to connect different values.\nEg. "1+2", "someSlider-anotherSlider+25"\nYou can ONLY do the layering by using a bracket.\nEg. "(3+4)*mySlider-(27+3)*15"\nBy using a "{}", you can read flag values in game, true flags equal as 1, false flags equal as 0\nEg. "{myFlag}+({anotherFlag}-3)*17"\nYou can use "[]" to define a function, currently only a small amount of expressions are supported,\nlike "sin", "cos", "tan", "log", "pow", "sqrt" etc.\nEg. "8*sin[2*pow[t,2]]+4"
 entities.ChroniaHelper/SetFlagLogicController.attributes.description.chroniaFlagLogicExpression=An expression using "&&" as "and", "||" as "or", and "()" for layering,\nany other symbols will be seen as flag names, for eg.:\n(flagA || flagB) && (flagC || (flagD && flagE))
 
 # ========================== Set General Environment Controller
 
 entities.ChroniaHelper/SetGeneralEnvironmentController.placements.name.controller=General Environment Controller (Session Value)
-entities.ChroniaHelper/SetGeneralEnvironmentController.attributes.description.parameters=When the "mode" is set to "On Flags", enter the required flags here. \nWhen the mode is "On Chronia Expression" or "On Frost Expression", enter the expression here.
+entities.ChroniaHelper/SetGeneralEnvironmentController.attributes.description.parameters=The input source depends on "Mode":\n"On Interval" - the interval in seconds\n"On Flags Enable/Disable/State" - a list of flags separated by comma; a flag starting with "!" is inverted, and all of them must be true\n"On Chronia Expression Enable/Disable/State" - a Chronia math expression; the state is true when its result is not 0\n"On Frost Session Expression Enable/Disable/State" - a Frost Helper session expression\n"On Chronia Flag Logic Expression Enable/Disable/State" - a flag logic expression using "&&", "||" and "()"
 entities.ChroniaHelper/SetGeneralEnvironmentController.attributes.description.chroniaMathExpession=For ChroniaHelper Chronia Expressions, the rules are as follows:\nThere are built-in words that represents a constant, like "pi", "e", etc.\nAny unrecognizable string will be treated as a Session.Slider value\nEg. "hahaha", "Undefined123", etc.\nYou can use normal algorithm symbols to connect different values.\nEg. "1+2", "someSlider-anotherSlider+25"\nYou can ONLY do the layering by using a bracket.\nEg. "(3+4)*mySlider-(27+3)*15"\nBy using a "{}", you can read flag values in game, true flags equal as 1, false flags equal as 0\nEg. "{myFlag}+({anotherFlag}-3)*17"\nYou can use "[]" to define a function, currently only a small amount of expressions are supported,\nlike "sin", "cos", "tan", "log", "pow", "sqrt" etc.\nEg. "8*sin[2*pow[t,2]]+4"
 entities.ChroniaHelper/SetGeneralEnvironmentController.attributes.description.chroniaFlagLogicExpression=An expression using "&&" as "and", "||" as "or", and "()" for layering,\nany other symbols will be seen as flag names, for eg.:\n(flagA || flagB) && (flagC || (flagD && flagE))
 
@@ -1845,7 +1849,7 @@ entities.ChroniaHelper/HoldableFlagController.placements.name.controller=Holdabl
 entities.ChroniaHelper/SliderWindController.placements.name.controller=Slider Wind Controller
 entities.ChroniaHelper/SliderWindController.attributes.description.chroniaFlagLogicExpression=An expression using "&&" as "and", "||" as "or", and "()" for layering,\nany other symbols will be seen as flag names, for eg.:\n(flagA || flagB) && (flagC || (flagD && flagE))
 entities.ChroniaHelper/SliderWindController.attributes.description.chroniaMathExpession=For ChroniaHelper Chronia Expressions, the rules are as follows:\nThere are built-in words that represents a constant, like "pi", "e", etc.\nAny unrecognizable string will be treated as a Session.Slider value\nEg. "hahaha", "Undefined123", etc.\nYou can use normal algorithm symbols to connect different values.\nEg. "1+2", "someSlider-anotherSlider+25"\nYou can ONLY do the layering by using a bracket.\nEg. "(3+4)*mySlider-(27+3)*15"\nBy using a "{}", you can read flag values in game, true flags equal as 1, false flags equal as 0\nEg. "{myFlag}+({anotherFlag}-3)*17"\nYou can use "[]" to define a function, currently only a small amount of expressions are supported,\nlike "sin", "cos", "tan", "log", "pow", "sqrt" etc.\nEg. "8*sin[2*pow[t,2]]+4"
-entities.ChroniaHelper/SliderWindController.attributes.description.parameters=When mode is "On Interval", this field will be the interval \nWhen mode is "On Flags", enter a series of flags separated by comma \nFlag begins with "!" is inverted
+entities.ChroniaHelper/SliderWindController.attributes.description.parameters=The input source depends on "Mode":\n"On Interval" - the interval in seconds\n"On Flags Enable/Disable/State" - a list of flags separated by comma; a flag starting with "!" is inverted, and all of them must be true\n"On Chronia Expression Enable/Disable/State" - a Chronia math expression; the state is true when its result is not 0\n"On Frost Session Expression Enable/Disable/State" - a Frost Helper session expression\n"On Chronia Flag Logic Expression Enable/Disable/State" - a flag logic expression using "&&", "||" and "()"
 
 # ========================== Event Volume Fade
 
@@ -1980,6 +1984,24 @@ entities.ChroniaHelper/LightningMuter.placements.name.lightning=Lightning Muter
 entities.ChroniaHelper/LightningMuter.attributes.description.flag=Mute the lightning ambience while this flag is set\nLeave it empty to always mute
 entities.ChroniaHelper/LightningMuter.attributes.description.AudioPlayingClass=Mute the audio of this entity class instead of the lightning ambience\nLeave it empty to mute the lightning ambience
 
+entities.ChroniaHelper/FlagCounterApproachingController.placements.name.controller=Flag Counter Approaching Controller
+entities.ChroniaHelper/FlagCounterApproachingController.attributes.description.targetName=The counter name to approach its target value.
+entities.ChroniaHelper/FlagCounterApproachingController.attributes.description.valueWhenOff=Target value when the controller state is off. Either a number or another counter name.
+entities.ChroniaHelper/FlagCounterApproachingController.attributes.description.valueWhenOn=Target value when the controller state is on. Either a number or another counter name.
+entities.ChroniaHelper/FlagCounterApproachingController.attributes.description.timeOrSpeed=When "Curve Mode" is "Time Curve", the time (in seconds) used to fit the approaching curve.\nWhen "Curve Mode" is "Static Speed", the constant approaching speed per second.
+entities.ChroniaHelper/FlagCounterApproachingController.attributes.description.curveMode=How the value approaches its target:\n"Time Curve" - use "Time Or Speed" as a time parameter and fit the curve\n"Static Speed" - use "Time Or Speed" as a constant speed (per second)
+entities.ChroniaHelper/FlagCounterApproachingController.attributes.description.cShape=Shape power of the approaching curve. 1 is linear, larger makes the start slower and the end faster.
+entities.ChroniaHelper/FlagCounterApproachingController.attributes.description.cTime=Duration power of the approaching curve. Larger makes the whole approach slower and flatter.
+entities.ChroniaHelper/FlagCounterApproachingController.attributes.description.parameters=The input source depends on "Mode":\n"On Flags Enable/Disable/State" - a list of flags separated by comma; a flag starting with "!" is inverted, and all of them must be true\n"On Chronia Expression Enable/Disable/State" - a Chronia math expression; the state is true when its result is not 0\n"On Frost Session Expression Enable/Disable/State" - a Frost Helper session expression\n"On Chronia Flag Logic Expression Enable/Disable/State" - a flag logic expression using "&&", "||" and "()"
+entities.ChroniaHelper/FlagSliderApproachingController.placements.name.controller=Flag Slider Approaching Controller
+entities.ChroniaHelper/FlagSliderApproachingController.attributes.description.targetName=The slider name to approach its target value.
+entities.ChroniaHelper/FlagSliderApproachingController.attributes.description.valueWhenOff=Target value when the controller state is off. Either a number or another slider name.
+entities.ChroniaHelper/FlagSliderApproachingController.attributes.description.valueWhenOn=Target value when the controller state is on. Either a number or another slider name.
+entities.ChroniaHelper/FlagSliderApproachingController.attributes.description.timeOrSpeed=When "Curve Mode" is "Time Curve", the time (in seconds) used to fit the approaching curve.\nWhen "Curve Mode" is "Static Speed", the constant approaching speed per second.
+entities.ChroniaHelper/FlagSliderApproachingController.attributes.description.curveMode=How the value approaches its target:\n"Time Curve" - use "Time Or Speed" as a time parameter and fit the curve\n"Static Speed" - use "Time Or Speed" as a constant speed (per second)
+entities.ChroniaHelper/FlagSliderApproachingController.attributes.description.cShape=Shape power of the approaching curve. 1 is linear, larger makes the start slower and the end faster.
+entities.ChroniaHelper/FlagSliderApproachingController.attributes.description.cTime=Duration power of the approaching curve. Larger makes the whole approach slower and flatter.
+entities.ChroniaHelper/FlagSliderApproachingController.attributes.description.parameters=The input source depends on "Mode":\n"On Flags Enable/Disable/State" - a list of flags separated by comma; a flag starting with "!" is inverted, and all of them must be true\n"On Chronia Expression Enable/Disable/State" - a Chronia math expression; the state is true when its result is not 0\n"On Frost Session Expression Enable/Disable/State" - a Frost Helper session expression\n"On Chronia Flag Logic Expression Enable/Disable/State" - a flag logic expression using "&&", "||" and "()"
 # ================= Loenn Menu
 
 ui.menubar.ChroniaHelper_convertPastedPaths=Convert Pasted Paths [ChroniaHelper]
@@ -1999,3 +2021,300 @@ ui.menubar.ChroniaHelper_completeDeps_none=Scanned %d maps, no missing dependenc
 ui.menubar.ChroniaHelper_completeDeps_failed=Failed to write everest.yaml.
 ui.menubar.ChroniaHelper_completeDeps_noMaps=No maps found in the mod's Maps folder.
 ui.menubar.ChroniaHelper_completeDeps_added=Scanned %d maps, added %d dependencies: %s
+
+# ================= Parallax (Modified Animated)
+
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.name=Parallax (Modified Animated)
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.alpha=Alpha
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.color=Colour
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.exclude=Exclude
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.only=Only
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.scrollx=Scroll X
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.scrolly=Scroll Y
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.speedx=Speed X
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.speedy=Speed Y
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.x=X
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.y=Y
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.blendmode=Blend Mode
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.texture=Texture
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.fadeIn=Fade In
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.flipx=Flip X
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.flipy=Flip Y
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.fadex=Fade X
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.fadey=Fade Y
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.instantOut=Instant Out
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.instantIn=Instant In
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.loopx=Loop X
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.loopy=Loop Y
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.fg=Foreground
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.flag=Flag
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.notflag=Not Flag
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.tag=Tag
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.alpha=Determines opacity between 0 (translucent) and 1 (opaque).
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.color=Using hex colour code, the code tints a styleground that colour.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.exclude=Exludes specific rooms from using a styleground, taking priority over Only. Use * as a wildcard character.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.only=Adds rooms to a styleground. Use * as a wildcard character.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.scrollx=Determines the parallax scrolling of a styleground along the X axis.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.scrolly=Determines the parallax scrolling of a styleground along the Y axis.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.speedx=Automatically moves the styleground along the X axis in-game.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.speedy=Automatically moves the styleground along the Y axis in-game.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.x=Determines the position of the styleground's appearance on screen in-game on the X axis.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.y=Determines the position of the styleground's appearance on screen in-game on the Y axis.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.blendmode=Determines whether the colours from overlapping stylegrounds should be added on top of each other or multiplied.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.texture=The texture that the styleground should use.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.fadeIn=Determines whether the styleground should fade in when transitioning to it.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.flipx=Flips the styleground on the X axis.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.flipy=Flips the styleground on the Y axis.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.fadex=Advanced horizontal fading zones.\nFormat is "FromPosition-ToPosition,FromAlpha-ToAlpha". Example "n500-500,1-0".\nNegative numbers in position are denoted with "n" rather than minus. Position numbers are in pixels and use map coordinates.\nMultiple zones can be set up by using ":" as separator.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.fadey=Advanced vertical fading zones.\nFormat is "FromPosition-ToPosition,FromAlpha-ToAlpha". Example "n500-500,1-0".\nNegative numbers in position are denoted with "n" rather than minus. Position numbers are in pixels and use map coordinates.\nMultiple zones can be set up by using ":" as separator.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.instantOut=Determines whether the styleground should instantly fade out when transitioning away from it.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.instantIn=Determines whether the styleground should instantly fade in when transitioning to it.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.loopx=Loops the styleground on the X axis.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.loopy=Loops the styleground on the Y axis.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.fg=Whether the styleground is in the foreground or background.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.flag=Flag to make the styleground visible. Leave empty to disable.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.notflag=Flag to make the styleground not visible. Leave empty to disable. Overrides the Flag field if set.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.tag=A tag to make it easier to access given stylegrounds from code.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.fps=FPS
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.frames=Frames
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.triggerFlag=Trigger Flag
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.playOnce=Play Once
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.resetFlag=Reset Flag
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.resetFrame=Reset Frame
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.speedSlider=Speed Slider
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.alphaExpression=Alpha Expression
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.frameIndexFlag=Frame Index Flag
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.textureIndexFlag=Texture Index Flag
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.overrideFrameCounter=Override Frame Counter
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.overrideTextureCounter=Override Texture Counter
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.overridePositionX=Override Position X
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.overridePositionY=Override Position Y
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.overrideSpeedX=Override Speed X
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.overrideSpeedY=Override Speed Y
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.deltaPositionX=Delta Position X
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.deltaPositionY=Delta Position Y
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.overrideScrollX=Override Scroll X
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.overrideScrollY=Override Scroll Y
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.overrideScale=Override Scale
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.overrideRotation=Override Rotation
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.overrideRotationSpeed=Override Rotation Speed
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.overrideRotationOriginX=Override Rotation Origin X
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.overrideRotationOriginY=Override Rotation Origin Y
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.expressionType=Expression Type
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.fps=Playback speed of the animation in frames per second.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.frames=Frame order syntax, the same as Sprites.xml animations. Leave empty to play every frame in order.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.triggerFlag=The animation only plays while this flag is set. Leave empty to play without a flag.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.playOnce=Stop the animation on its last frame instead of looping.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.resetFlag=When this flag is set, the animation jumps to resetFrame and the flag is cleared.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.resetFrame=Frame index to jump to when resetFlag is set. Negative values count from the end.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.speedSlider=Slider used as a speed multiplier. The animation speed is multiplied by (slider value + 1).
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.alphaExpression=Chronia Math or Frost Session expression that sets the parallax alpha every frame.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.frameIndexFlag=Entries separated by '|'. Each entry is 'indexes;flags', for example '0,1,2;FirstFlag'. Flags are set when that processed frame index is reached.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.textureIndexFlag=Entries separated by '|'. Each entry is 'indexes;flags', for example '0,1,2;FirstFlag'. Flags are set when that texture index is reached.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.overrideFrameCounter=Counter whose value forces the processed frame index. CAUTION: this bypasses the normal animation timing while active.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.overrideTextureCounter=Counter whose value forces the texture index. CAUTION: this bypasses the normal animation timing while active.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.overridePositionX=Expression or value that overrides the X position every frame.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.overridePositionY=Expression or value that overrides the Y position every frame.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.overrideSpeedX=Expression or value that overrides the X speed every frame.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.overrideSpeedY=Expression or value that overrides the Y speed every frame.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.deltaPositionX=Expression or value added to the X position every frame.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.deltaPositionY=Expression or value added to the Y position every frame.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.overrideScrollX=Expression or value that overrides the X scroll factor every frame.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.overrideScrollY=Expression or value that overrides the Y scroll factor every frame.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.overrideScale=Expression or value that overrides the texture scale.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.overrideRotation=Expression or value that sets the rotation in degrees.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.overrideRotationSpeed=Expression or value for the rotation speed in degrees per second. It accumulates onto overrideRotation.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.overrideRotationOriginX=Expression or value for the rotation origin X, in texture pixels from the texture's top-left corner. Defaults to the texture centre.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.overrideRotationOriginY=Expression or value for the rotation origin Y, in texture pixels from the texture's top-left corner. Defaults to the texture centre.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.expressionType=Expression language used by the dynamic fields.
+
+# ================= Parallax (Modified Static)
+
+style.effects.ChroniaHelper/ModifiedStaticParallax.name=Parallax (Modified Static)
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.alpha=Alpha
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.color=Colour
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.exclude=Exclude
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.only=Only
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.scrollx=Scroll X
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.scrolly=Scroll Y
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.speedx=Speed X
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.speedy=Speed Y
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.x=X
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.y=Y
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.blendmode=Blend Mode
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.texture=Texture
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.fadeIn=Fade In
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.flipx=Flip X
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.flipy=Flip Y
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.fadex=Fade X
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.fadey=Fade Y
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.instantOut=Instant Out
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.instantIn=Instant In
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.loopx=Loop X
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.loopy=Loop Y
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.fg=Foreground
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.flag=Flag
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.notflag=Not Flag
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.tag=Tag
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.alpha=Determines opacity between 0 (translucent) and 1 (opaque).
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.color=Using hex colour code, the code tints a styleground that colour.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.exclude=Exludes specific rooms from using a styleground, taking priority over Only. Use * as a wildcard character.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.only=Adds rooms to a styleground. Use * as a wildcard character.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.scrollx=Determines the parallax scrolling of a styleground along the X axis.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.scrolly=Determines the parallax scrolling of a styleground along the Y axis.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.speedx=Automatically moves the styleground along the X axis in-game.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.speedy=Automatically moves the styleground along the Y axis in-game.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.x=Determines the position of the styleground's appearance on screen in-game on the X axis.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.y=Determines the position of the styleground's appearance on screen in-game on the Y axis.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.blendmode=Determines whether the colours from overlapping stylegrounds should be added on top of each other or multiplied.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.texture=The texture that the styleground should use.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.fadeIn=Determines whether the styleground should fade in when transitioning to it.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.flipx=Flips the styleground on the X axis.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.flipy=Flips the styleground on the Y axis.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.fadex=Advanced horizontal fading zones.\nFormat is "FromPosition-ToPosition,FromAlpha-ToAlpha". Example "n500-500,1-0".\nNegative numbers in position are denoted with "n" rather than minus. Position numbers are in pixels and use map coordinates.\nMultiple zones can be set up by using ":" as separator.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.fadey=Advanced vertical fading zones.\nFormat is "FromPosition-ToPosition,FromAlpha-ToAlpha". Example "n500-500,1-0".\nNegative numbers in position are denoted with "n" rather than minus. Position numbers are in pixels and use map coordinates.\nMultiple zones can be set up by using ":" as separator.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.instantOut=Determines whether the styleground should instantly fade out when transitioning away from it.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.instantIn=Determines whether the styleground should instantly fade in when transitioning to it.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.loopx=Loops the styleground on the X axis.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.loopy=Loops the styleground on the Y axis.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.fg=Whether the styleground is in the foreground or background.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.flag=Flag to make the styleground visible. Leave empty to disable.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.notflag=Flag to make the styleground not visible. Leave empty to disable. Overrides the Flag field if set.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.tag=A tag to make it easier to access given stylegrounds from code.
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.alphaExpression=Alpha Expression
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.overridePositionX=Override Position X
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.overridePositionY=Override Position Y
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.overrideSpeedX=Override Speed X
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.overrideSpeedY=Override Speed Y
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.deltaPositionX=Delta Position X
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.deltaPositionY=Delta Position Y
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.overrideScrollX=Override Scroll X
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.overrideScrollY=Override Scroll Y
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.overrideScale=Override Scale
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.overrideRotation=Override Rotation
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.overrideRotationSpeed=Override Rotation Speed
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.overrideRotationOriginX=Override Rotation Origin X
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.overrideRotationOriginY=Override Rotation Origin Y
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.expressionType=Expression Type
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.alphaExpression=Chronia Math or Frost Session expression that sets the parallax alpha every frame.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.overridePositionX=Expression or value that overrides the X position every frame.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.overridePositionY=Expression or value that overrides the Y position every frame.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.overrideSpeedX=Expression or value that overrides the X speed every frame.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.overrideSpeedY=Expression or value that overrides the Y speed every frame.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.deltaPositionX=Expression or value added to the X position every frame.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.deltaPositionY=Expression or value added to the Y position every frame.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.overrideScrollX=Expression or value that overrides the X scroll factor every frame.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.overrideScrollY=Expression or value that overrides the Y scroll factor every frame.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.overrideScale=Expression or value that overrides the texture scale.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.overrideRotation=Expression or value that sets the rotation in degrees.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.overrideRotationSpeed=Expression or value for the rotation speed in degrees per second. It accumulates onto overrideRotation.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.overrideRotationOriginX=Expression or value for the rotation origin X, in texture pixels from the texture's top-left corner. Defaults to the texture centre.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.overrideRotationOriginY=Expression or value for the rotation origin Y, in texture pixels from the texture's top-left corner. Defaults to the texture centre.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.expressionType=Expression language used by the dynamic fields.
+
+# ================= Active Font Renderer
+
+style.effects.ChroniaHelper/ActiveFontRenderer.name=Active Font Renderer
+style.effects.ChroniaHelper/ActiveFontRenderer.description.dialogID=Dialog ID, "quoted" literal text, or #keystring to render.
+style.effects.ChroniaHelper/ActiveFontRenderer.description.fontColor=Color of the text. 8-digit hex colors can set opacity.
+style.effects.ChroniaHelper/ActiveFontRenderer.description.outlineColor=Color of the outline.
+style.effects.ChroniaHelper/ActiveFontRenderer.description.outlineThickness=Outline thickness in pixels. 0 disables the outline.
+style.effects.ChroniaHelper/ActiveFontRenderer.description.Scale=Text scale, written as "X" or "X,Y". Supports session expressions like Custom Core Message.
+style.effects.ChroniaHelper/ActiveFontRenderer.description.LanguageScaleSpecify=Per-language scale overrides separated by ";". Each item is "language,X" or "language,X,Y".
+style.effects.ChroniaHelper/ActiveFontRenderer.description.originX=Horizontal anchor of the text relative to its bounds (0 = left, 0.5 = center, 1 = right).
+style.effects.ChroniaHelper/ActiveFontRenderer.description.originY=Vertical anchor of the text relative to its bounds (0 = top, 0.5 = center, 1 = bottom).
+style.effects.ChroniaHelper/ActiveFontRenderer.description.alpha=Overall opacity multiplier.
+style.effects.ChroniaHelper/ActiveFontRenderer.attribute.dialogID=Dialog ID
+style.effects.ChroniaHelper/ActiveFontRenderer.attribute.fontColor=Font Color
+style.effects.ChroniaHelper/ActiveFontRenderer.attribute.outlineColor=Outline Color
+style.effects.ChroniaHelper/ActiveFontRenderer.attribute.outlineThickness=Outline Thickness
+style.effects.ChroniaHelper/ActiveFontRenderer.attribute.Scale=Scale
+style.effects.ChroniaHelper/ActiveFontRenderer.attribute.LanguageScaleSpecify=Language Scale
+style.effects.ChroniaHelper/ActiveFontRenderer.attribute.originX=Origin X
+style.effects.ChroniaHelper/ActiveFontRenderer.attribute.originY=Origin Y
+style.effects.ChroniaHelper/ActiveFontRenderer.attribute.alpha=Alpha
+
+# ================= Display Font Renderer
+
+style.effects.ChroniaHelper/DisplayFontRenderer.name=Display Font Renderer
+style.effects.ChroniaHelper/DisplayFontRenderer.description.dialogID=Dialog ID, "quoted" literal text, or #keystring to render with the display font.
+style.effects.ChroniaHelper/DisplayFontRenderer.description.textures=Comma-separated atlas paths of the display font (after Gameplay, without frame numbers).
+style.effects.ChroniaHelper/DisplayFontRenderer.description.characterReference=The character reference that matches the font files exactly. Each character maps to the texture at the same index. The index of the space is used as the fallback texture.
+style.effects.ChroniaHelper/DisplayFontRenderer.description.fontColor=Color of the text. 8-digit hex colors can set opacity.
+style.effects.ChroniaHelper/DisplayFontRenderer.description.scale=Scale of each line, separated by commas.
+style.effects.ChroniaHelper/DisplayFontRenderer.description.renderMode=Compact: each sprite follows the previous one. Equal Distance: sprites are placed at equal intervals.
+style.effects.ChroniaHelper/DisplayFontRenderer.description.lineDistance=Compact: distance between the bottom of one line and the top of the next line. Equal Distance: distance between line centers.
+style.effects.ChroniaHelper/DisplayFontRenderer.description.letterDistance=Compact: gap between adjacent character sprites. Equal Distance: distance between character centers.
+style.effects.ChroniaHelper/DisplayFontRenderer.description.letterOriginX=Horizontal origin inside each character sprite (0 = left, 0.5 = center, 1 = right).
+style.effects.ChroniaHelper/DisplayFontRenderer.description.letterOriginY=Vertical origin inside each character sprite (0 = top, 0.5 = center, 1 = bottom).
+style.effects.ChroniaHelper/DisplayFontRenderer.description.lineOriginX=Horizontal origin of each line.
+style.effects.ChroniaHelper/DisplayFontRenderer.description.lineOriginY=Vertical origin of each line.
+style.effects.ChroniaHelper/DisplayFontRenderer.description.overallOriginX=Horizontal origin of the whole text block.
+style.effects.ChroniaHelper/DisplayFontRenderer.description.overallOriginY=Vertical origin of the whole text block.
+style.effects.ChroniaHelper/DisplayFontRenderer.description.alpha=Overall opacity multiplier.
+style.effects.ChroniaHelper/DisplayFontRenderer.attribute.dialogID=Dialog ID
+style.effects.ChroniaHelper/DisplayFontRenderer.attribute.textures=Textures
+style.effects.ChroniaHelper/DisplayFontRenderer.attribute.characterReference=Character Reference
+style.effects.ChroniaHelper/DisplayFontRenderer.attribute.fontColor=Font Color
+style.effects.ChroniaHelper/DisplayFontRenderer.attribute.scale=Scale
+style.effects.ChroniaHelper/DisplayFontRenderer.attribute.renderMode=Render Mode
+style.effects.ChroniaHelper/DisplayFontRenderer.attribute.lineDistance=Line Distance
+style.effects.ChroniaHelper/DisplayFontRenderer.attribute.letterDistance=Letter Distance
+style.effects.ChroniaHelper/DisplayFontRenderer.attribute.letterOriginX=Letter Origin X
+style.effects.ChroniaHelper/DisplayFontRenderer.attribute.letterOriginY=Letter Origin Y
+style.effects.ChroniaHelper/DisplayFontRenderer.attribute.lineOriginX=Line Origin X
+style.effects.ChroniaHelper/DisplayFontRenderer.attribute.lineOriginY=Line Origin Y
+style.effects.ChroniaHelper/DisplayFontRenderer.attribute.overallOriginX=Overall Origin X
+style.effects.ChroniaHelper/DisplayFontRenderer.attribute.overallOriginY=Overall Origin Y
+style.effects.ChroniaHelper/DisplayFontRenderer.attribute.alpha=Alpha
+
+# ================= Camera Target Pin
+
+entities.ChroniaHelper/CameraTargetPin.placements.name.pin=Camera Target Pin
+entities.ChroniaHelper/CameraTargetPin.attributes.description.pinTag=Tag used to identify this Camera Target Pin. Triggers select the active pin by this tag.
+entities.ChroniaHelper/CameraTargetPin.attributes.description.cameraOffsetX=Horizontal camera offset in pixels when this pin is active. Positive moves the view right.
+entities.ChroniaHelper/CameraTargetPin.attributes.description.cameraOffsetY=Vertical camera offset in pixels when this pin is active. Positive moves the view down.
+entities.ChroniaHelper/CameraTargetPin.attributes.description.cameraZoom=Zoom factor when this pin is active. Minimum 0.0001; 1 is the normal view.
+
+# ================= Camera Target Pin Lerp Fade (In Trigger)
+
+triggers.ChroniaHelper/CameraTargetPinLerpFadeInTrigger.placements.name.trigger=Camera Target Pin Lerp Fade (In Trigger)
+triggers.ChroniaHelper/CameraTargetPinLerpFadeInTrigger.attributes.description.pinTag=Tag of the Camera Target Pin to target.
+triggers.ChroniaHelper/CameraTargetPinLerpFadeInTrigger.attributes.description.lerpStart=Lerp value at the start of the trigger (0 = normal camera, 1 = fully pinned).
+triggers.ChroniaHelper/CameraTargetPinLerpFadeInTrigger.attributes.description.lerpEnd=Lerp value at the end of the trigger.
+triggers.ChroniaHelper/CameraTargetPinLerpFadeInTrigger.attributes.description.positionMode=How the player position inside the trigger determines the current lerp value.
+triggers.ChroniaHelper/CameraTargetPinLerpFadeInTrigger.attributes.description.stopPinningWhenLeave=If true, leaving the trigger clears the pinned camera. If false, the pin tag and lerp value stay fixed after leaving.
+triggers.ChroniaHelper/CameraTargetPinLerpFadeInTrigger.attributes.description.adaptive=If true, the camera transitions from its current state directly to the destination state, without returning to the normal camera first.
+
+# ================= Camera Target Pin Lerp Fade (Time Fade)
+
+triggers.ChroniaHelper/CameraTargetPinLerpFadeTimeTrigger.placements.name.trigger=Camera Target Pin Lerp Fade (Time Fade)
+triggers.ChroniaHelper/CameraTargetPinLerpFadeTimeTrigger.attributes.description.pinTag=Tag of the Camera Target Pin to target.
+triggers.ChroniaHelper/CameraTargetPinLerpFadeTimeTrigger.attributes.description.lerpStart=Lerp value at the start of the fade (0 = normal camera, 1 = fully pinned).
+triggers.ChroniaHelper/CameraTargetPinLerpFadeTimeTrigger.attributes.description.lerpEnd=Lerp value after the fade finishes.
+triggers.ChroniaHelper/CameraTargetPinLerpFadeTimeTrigger.attributes.description.duration=Time in seconds from activation until the lerp reaches Lerp End.
+triggers.ChroniaHelper/CameraTargetPinLerpFadeTimeTrigger.attributes.description.easing=Easing curve of the timed lerp fade.
+triggers.ChroniaHelper/CameraTargetPinLerpFadeTimeTrigger.attributes.description.adaptive=If true, the camera transitions from its current state directly to the destination state, without returning to the normal camera first.
+
+# ================= Camera Target (Camera Target Pin)
+
+triggers.ChroniaHelper/CameraTargetPinTrigger.placements.name.trigger=Camera Target (Camera Target Pin)
+triggers.ChroniaHelper/CameraTargetPinTrigger.attributes.description.pinTag=Tag of the Camera Target Pin to target.
+triggers.ChroniaHelper/CameraTargetPinTrigger.attributes.description.lerp=Lerp value applied immediately (0 = normal camera, 1 = fully pinned).
+triggers.ChroniaHelper/CameraTargetPinTrigger.attributes.description.adaptive=If true, the camera blends smoothly from its current state to the target state instead of applying the target state immediately.
+
+# ================= Camera Target Pin Timed Fade
+
+triggers.ChroniaHelper/CameraTargetPinTimedFadeTrigger.placements.name.trigger=Camera Target Pin Timed Fade
+triggers.ChroniaHelper/CameraTargetPinTimedFadeTrigger.attributes.description.pinTag=Tag of the Camera Target Pin to target.
+triggers.ChroniaHelper/CameraTargetPinTimedFadeTrigger.attributes.description.lerpStart=Lerp value at the start of the fade (0 = normal camera, 1 = fully pinned).
+triggers.ChroniaHelper/CameraTargetPinTimedFadeTrigger.attributes.description.lerpEnd=Lerp value after the fade finishes.
+triggers.ChroniaHelper/CameraTargetPinTimedFadeTrigger.attributes.description.duration=Time in seconds from activation until the lerp reaches Lerp End.
+triggers.ChroniaHelper/CameraTargetPinTimedFadeTrigger.attributes.description.easing=Easing curve of the timed camera target fade.
+triggers.ChroniaHelper/CameraTargetPinTimedFadeTrigger.attributes.description.adaptive=If true, the camera transitions from its current state directly to the destination state, without returning to the normal camera first.
+
+# ================= Clear Camera Target Pin
+
+triggers.ChroniaHelper/ClearCameraTargetPinTrigger.placements.name.trigger=Clear Camera Target Pin
+triggers.ChroniaHelper/ClearCameraTargetPinTrigger.attributes.description.adaptive=If true, the camera blends smoothly from its current state back to the normal camera instead of clearing the pin immediately.
+

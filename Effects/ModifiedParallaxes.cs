@@ -1,5 +1,6 @@
 ﻿using System.Diagnostics.CodeAnalysis;
 using System.Text.RegularExpressions;
+using Celeste.Mod.Backdrops;
 using ChroniaHelper.Cores;
 using ChroniaHelper.Imports;
 using ChroniaHelper.Utils;
@@ -59,6 +60,49 @@ public static class ModifiedParallaxUtils
         }
 
         return expression.ParseMathExpression();
+    }
+
+    public static MTexture ResolveTexture(BinaryPacker.Element child)
+    {
+        string id = child.Attr("texture");
+        string atlas = child.Attr("atlas", "game");
+
+        if (atlas == "game" && GFX.Game.Has(id))
+        {
+            return GFX.Game[id];
+        }
+        if (atlas == "gui" && GFX.Gui.Has(id))
+        {
+            return GFX.Gui[id];
+        }
+
+        return GFX.Misc[id];
+    }
+
+    public static string ReadString(BinaryPacker.Element child, string key)
+    {
+        string value = child.Attr(key);
+        return string.IsNullOrEmpty(value) ? null : value;
+    }
+
+    public static List<string> ReadList(BinaryPacker.Element child, string key)
+    {
+        string value = child.Attr(key);
+        if (string.IsNullOrEmpty(value))
+        {
+            return new List<string>();
+        }
+
+        return value.Split('|', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).ToList();
+    }
+
+    public static void ApplyParallaxData(Parallax parallax, BinaryPacker.Element child)
+    {
+        if (child.Attr("blendmode", "alphablend").ToLower() == "additive")
+        {
+            parallax.BlendState = BlendState.Additive;
+        }
+        parallax.DoFadeIn = child.AttrBool("fadeIn", false);
     }
 
     public static void RotatedRender(Parallax parallax, Scene scene, float rotation, float? originX, float? originY)
@@ -209,6 +253,7 @@ public class ParallaxMeta
 }
 
 [Credits("Maddie for Maddie's Helping Hand codes")]
+[CustomBackdrop("ChroniaHelper/ModifiedAnimatedParallax")]
 public class ModifiedAnimatedParallax : Parallax
 {
     private string alphaExpression = null;
@@ -245,7 +290,11 @@ public class ModifiedAnimatedParallax : Parallax
     private float rotationRadians = 0f, rotationOffset = 0f;
     private bool rotationEnabled = false;
 
-    public ModifiedAnimatedParallax(MTexture texture) : base(texture)
+    public ModifiedAnimatedParallax(MTexture texture) : this(texture, true)
+    {
+    }
+
+    private ModifiedAnimatedParallax(MTexture texture, bool readMeta) : base(texture)
     {
         // remove the frame number, much like decals do.
         string texturePath = Regex.Replace(texture.AtlasPath, "\\d+$", string.Empty);
@@ -272,7 +321,7 @@ public class ModifiedAnimatedParallax : Parallax
             orig_fps = fps = 12f;
         }
 
-        if (Everest.Content.Map.TryGetValue("Graphics/Atlases/Gameplay/" + texturePath + ".meta", out ModAsset metaYaml) && metaYaml.Type == typeof(AssetTypeYaml))
+        if (readMeta && Everest.Content.Map.TryGetValue("Graphics/Atlases/Gameplay/" + texturePath + ".meta", out ModAsset metaYaml) && metaYaml.Type == typeof(AssetTypeYaml))
         {
             // the styleground has a metadata file! we should read it.
             ParallaxMeta meta;
@@ -412,6 +461,60 @@ public class ModifiedAnimatedParallax : Parallax
         Texture = frames[frameOrder[0]];
         currentFrame = 0;
         orig_currentFrameTimer = currentFrameTimer = 1f / fps;
+    }
+
+    public static Backdrop Load(BinaryPacker.Element child)
+    {
+        ModifiedAnimatedParallax parallax = new ModifiedAnimatedParallax(ModifiedParallaxUtils.ResolveTexture(child), false);
+        parallax.ApplyData(child);
+        ModifiedParallaxUtils.ApplyParallaxData(parallax, child);
+        return parallax;
+    }
+
+    private void ApplyData(BinaryPacker.Element child)
+    {
+        orig_fps = fps = child.AttrFloat("fps", 12f);
+        orig_currentFrameTimer = currentFrameTimer = 1f / fps;
+
+        string frameData = child.Attr("frames");
+        if (!string.IsNullOrEmpty(frameData))
+        {
+            frameOrder = Calc.ReadCSVIntWithTricks(frameData);
+            Texture = frames[frameOrder[0]];
+            currentFrame = 0;
+        }
+
+        triggerFlag = ModifiedParallaxUtils.ReadString(child, "triggerFlag");
+        playOnce = child.AttrBool("playOnce", false);
+        resetFlag = ModifiedParallaxUtils.ReadString(child, "resetFlag");
+        resetFrame = child.AttrInt("resetFrame", 0);
+        speedSlider = ModifiedParallaxUtils.ReadString(child, "speedSlider");
+        alphaExpression = ModifiedParallaxUtils.ReadString(child, "alphaExpression");
+        frameIndexFlag = ModifiedParallaxUtils.ReadList(child, "frameIndexFlag");
+        textureIndexFlag = ModifiedParallaxUtils.ReadList(child, "textureIndexFlag");
+
+        frameIndexFlags.Clear();
+        textureIndexFlags.Clear();
+        AnalyzeIndexFlags();
+
+        overrideFrameCounter = ModifiedParallaxUtils.ReadString(child, "overrideFrameCounter");
+        overrideTextureCounter = ModifiedParallaxUtils.ReadString(child, "overrideTextureCounter");
+        overridePositionX = ModifiedParallaxUtils.ReadString(child, "overridePositionX");
+        overridePositionY = ModifiedParallaxUtils.ReadString(child, "overridePositionY");
+        overrideSpeedX = ModifiedParallaxUtils.ReadString(child, "overrideSpeedX");
+        overrideSpeedY = ModifiedParallaxUtils.ReadString(child, "overrideSpeedY");
+        deltaPosX = ModifiedParallaxUtils.ReadString(child, "deltaPositionX");
+        deltaPosY = ModifiedParallaxUtils.ReadString(child, "deltaPositionY");
+        overrideScrollX = ModifiedParallaxUtils.ReadString(child, "overrideScrollX");
+        overrideScrollY = ModifiedParallaxUtils.ReadString(child, "overrideScrollY");
+        overrideScale = ModifiedParallaxUtils.ReadString(child, "overrideScale");
+        overrideRotationOriginX = ModifiedParallaxUtils.ReadString(child, "overrideRotationOriginX");
+        overrideRotationOriginY = ModifiedParallaxUtils.ReadString(child, "overrideRotationOriginY");
+        overrideRotation = ModifiedParallaxUtils.ReadString(child, "overrideRotation");
+        overrideRotationSpeed = ModifiedParallaxUtils.ReadString(child, "overrideRotationSpeed");
+        expressionType = child.AttrInt("expressionType", 0);
+
+        rotationEnabled = overrideRotation != null || overrideRotationSpeed != null;
     }
 
     private Dictionary<int, List<string>> frameIndexFlags = new(),
@@ -726,6 +829,7 @@ public class ModifiedAnimatedParallax : Parallax
 }
 
 [Credits("Maddie for Maddie's Helping Hand codes")]
+[CustomBackdrop("ChroniaHelper/ModifiedStaticParallax")]
 public class ModifiedStaticParallax : Parallax
 {
     private string alphaExpression = null;
@@ -746,12 +850,16 @@ public class ModifiedStaticParallax : Parallax
     private float rotationRadians = 0f, rotationOffset = 0f;
     private bool rotationEnabled = false;
 
-    public ModifiedStaticParallax(MTexture texture) : base(texture)
+    public ModifiedStaticParallax(MTexture texture) : this(texture, true)
+    {
+    }
+
+    private ModifiedStaticParallax(MTexture texture, bool readMeta) : base(texture)
     {
         // remove the frame number, much like decals do.
         string texturePath = Regex.Replace(texture.AtlasPath, "\\d+$", string.Empty);
 
-        if (Everest.Content.Map.TryGetValue("Graphics/Atlases/Gameplay/" + texturePath + ".meta", out ModAsset metaYaml) && metaYaml.Type == typeof(AssetTypeYaml))
+        if (readMeta && Everest.Content.Map.TryGetValue("Graphics/Atlases/Gameplay/" + texturePath + ".meta", out ModAsset metaYaml) && metaYaml.Type == typeof(AssetTypeYaml))
         {
             // the styleground has a metadata file! we should read it.
             ParallaxMeta meta;
@@ -835,6 +943,35 @@ public class ModifiedStaticParallax : Parallax
                 expressionType = meta.ExpressionType.Value;
             }
         }
+
+        rotationEnabled = overrideRotation != null || overrideRotationSpeed != null;
+    }
+
+    public static Backdrop Load(BinaryPacker.Element child)
+    {
+        ModifiedStaticParallax parallax = new ModifiedStaticParallax(ModifiedParallaxUtils.ResolveTexture(child), false);
+        parallax.ApplyData(child);
+        ModifiedParallaxUtils.ApplyParallaxData(parallax, child);
+        return parallax;
+    }
+
+    private void ApplyData(BinaryPacker.Element child)
+    {
+        alphaExpression = ModifiedParallaxUtils.ReadString(child, "alphaExpression");
+        overridePositionX = ModifiedParallaxUtils.ReadString(child, "overridePositionX");
+        overridePositionY = ModifiedParallaxUtils.ReadString(child, "overridePositionY");
+        overrideSpeedX = ModifiedParallaxUtils.ReadString(child, "overrideSpeedX");
+        overrideSpeedY = ModifiedParallaxUtils.ReadString(child, "overrideSpeedY");
+        deltaPosX = ModifiedParallaxUtils.ReadString(child, "deltaPositionX");
+        deltaPosY = ModifiedParallaxUtils.ReadString(child, "deltaPositionY");
+        overrideScrollX = ModifiedParallaxUtils.ReadString(child, "overrideScrollX");
+        overrideScrollY = ModifiedParallaxUtils.ReadString(child, "overrideScrollY");
+        overrideScale = ModifiedParallaxUtils.ReadString(child, "overrideScale");
+        overrideRotationOriginX = ModifiedParallaxUtils.ReadString(child, "overrideRotationOriginX");
+        overrideRotationOriginY = ModifiedParallaxUtils.ReadString(child, "overrideRotationOriginY");
+        overrideRotation = ModifiedParallaxUtils.ReadString(child, "overrideRotation");
+        overrideRotationSpeed = ModifiedParallaxUtils.ReadString(child, "overrideRotationSpeed");
+        expressionType = child.AttrInt("expressionType", 0);
 
         rotationEnabled = overrideRotation != null || overrideRotationSpeed != null;
     }

@@ -7,7 +7,6 @@ style.effects.ChroniaHelper/WindRainFG.name=Wind Rain (Combined to Custom Rain)
 style.effects.ChroniaHelper/WindRainFG.description.fadingX=多个渐隐器之间用 ";" 分隔\n每个渐隐器包含 4 个用逗号分隔的数字，依次表示 "positionFrom"、"positionTo"、"alphaFrom"、"alphaTo"\n例如："100,200,0,1"
 style.effects.ChroniaHelper/WindRainFG.description.fadingY=多个渐隐器之间用 ";" 分隔\n每个渐隐器包含 4 个用逗号分隔的数字，依次表示 "positionFrom"、"positionTo"、"alphaFrom"、"alphaTo"\n例如："100,200,0,1"
 style.effects.ChroniaHelper/WaterSurface.name=Water Surface
-style.effects.ChroniaHelper/ModifiedAnimatedParallax.name=Modified Animated Parallax
 
 # ================= WIPs
 
@@ -1373,7 +1372,7 @@ entities.ChroniaHelper/CodeButton.placements.name.codeButton=Code Button
 
 entities.ChroniaHelper/SetFlagController.placements.name.controller=Set Flag Controller
 entities.ChroniaHelper/SetFlagController.attributes.description.flags=flag 之间用逗号分隔\n带 "!" 的 flag 会关闭\n带 "*" 的 flag 为全局 flag\n带 "?" 的 flag 为死亡后清除的临时 flag\n带 "#" 的 flag 为换房间后清除的临时 flag
-entities.ChroniaHelper/SetFlagController.attributes.description.parameters=模式为 "On Interval" 时，此字段为间隔\n模式为 "On Flags" 时，请输入一串用逗号分隔的 flag\n以 "!" 开头的 flag 表示取反
+entities.ChroniaHelper/SetFlagController.attributes.description.parameters=输入内容取决于 "Mode"：\n"On Interval" - 间隔秒数\n"On Flags Enable/Disable/State" - 一串用逗号分隔的 flag，以 "!" 开头的 flag 表示取反，须全部为真\n"On Chronia Expression Enable/Disable/State" - Chronia 数学表达式，结果不为 0 时状态为真\n"On Frost Session Expression Enable/Disable/State" - Frost Helper 的 Session 表达式\n"On Chronia Flag Logic Expression Enable/Disable/State" - flag 逻辑表达式，用 "&&"、"||" 和 "()"，其他符号视为 flag 名
 entities.ChroniaHelper/SetFlagController.attributes.description.chroniaMathExpession=对于 ChroniaHelper Chronia Expressions，规则如下：\n有一些内置词代表常量，例如 "pi"、"e" 等\n任何无法识别的字符串都会被当作 Session.Slider 的值\n例如 "hahaha"、"Undefined123" 等\n可使用常规运算符号连接不同的值。\n例如 "1+2"、"someSlider-anotherSlider+25"\n只能用括号进行分层。\n例如 "(3+4)*mySlider-(27+3)*15"\n使用 "{}" 可读取游戏内的 flag 值，为真的 flag 等于 1，为假的等于 0\n例如 "{myFlag}+({anotherFlag}-3)*17"\n可使用 "[]" 定义函数，目前仅支持少量表达式，\n例如 "sin"、"cos"、"tan"、"log"、"pow"、"sqrt" 等。\n例如 "8*sin[2*pow[t,2]]+4"
 entities.ChroniaHelper/SetFlagController.attributes.description.chroniaFlagLogicExpression=使用 "&&" 表示与、"||" 表示或、"()" 分层的表达式，\n其它符号都会被视为 flag 名，例如：\n(flagA || flagB) && (flagC || (flagD && flagE))
 entities.ChroniaHelper/SetFlagController.attributes.description.valueType=若设为 "General Toggle" 模式，与 "flags" 说明中描述的不同，\nflag 中的 "!" 会被当作普通字符而不是语法
@@ -1382,6 +1381,11 @@ entities.ChroniaHelper/SetFlagController.attributes.description.valueType=若设
 
 entities.ChroniaHelper/CameraGrid.placements.name.grid=Camera Grid
 entities.ChroniaHelper/CameraGrid.attributes.description.Introduction=一个没用的小实体，用于标示常见的 320 * 180 相机网格
+
+# ================= Camera Grid 2
+
+entities.ChroniaHelper/CameraGrid2.placements.name.grid=Camera Grid 2
+entities.ChroniaHelper/CameraGrid2.attributes.description.Introduction=一个没用的小实体，用于标示常见的 320 * 180 相机网格，边框以节点为中心
 
 # ================= Screenshake Setting Trigger
 
@@ -1408,7 +1412,7 @@ entities.ChroniaHelper/Balloon.placements.name.balloon=Balloon (Customizable)
 
 entities.ChroniaHelper/SetFlagSequenceController.placements.name.controller=Set Flag Sequence Controller
 entities.ChroniaHelper/SetFlagSequenceController.attributes.description.flagSequence=表示该实体应如何操作 flag 的序列。序列中可以包含 flag 或延迟。\n序列用 ";" 分隔，例如 "flagA;0.5;flagB"。\n延迟直接写一个数字即可。\nflag 可以是多个用逗号分隔的 flag，例如 "flag1,!flag2,?flag3,*flag4"。\n"flag" 表示激活该 flag。\n"!flag" 表示关闭该 flag。\n"?flag" 表示启用一个临时 flag。\n"*flag" 表示设置一个全局 flag。\n示例已填入字段中。
-entities.ChroniaHelper/SetFlagSequenceController.attributes.description.parameters=当 "mode" 设为 "On Flags" 时，在此输入所需的 flag。\n当模式为 "On Chronia Expression" 或 "On Frost Expression" 时，在此输入表达式。
+entities.ChroniaHelper/SetFlagSequenceController.attributes.description.parameters=输入内容取决于 "Mode"：\n"On Interval" - 间隔秒数\n"On Flags Enable/Disable/State" - 一串用逗号分隔的 flag，以 "!" 开头的 flag 表示取反，须全部为真\n"On Chronia Expression Enable/Disable/State" - Chronia 数学表达式，结果不为 0 时状态为真\n"On Frost Session Expression Enable/Disable/State" - Frost Helper 的 Session 表达式\n"On Chronia Flag Logic Expression Enable/Disable/State" - flag 逻辑表达式，用 "&&"、"||" 和 "()"，其他符号视为 flag 名
 entities.ChroniaHelper/SetFlagSequenceController.attributes.description.chroniaMathExpession=对于 ChroniaHelper Chronia Expressions，规则如下：\n有一些内置词代表常量，例如 "pi"、"e" 等\n任何无法识别的字符串都会被当作 Session.Slider 的值\n例如 "hahaha"、"Undefined123" 等\n可使用常规运算符号连接不同的值。\n例如 "1+2"、"someSlider-anotherSlider+25"\n只能用括号进行分层。\n例如 "(3+4)*mySlider-(27+3)*15"\n使用 "{}" 可读取游戏内的 flag 值，为真的 flag 等于 1，为假的等于 0\n例如 "{myFlag}+({anotherFlag}-3)*17"\n可使用 "[]" 定义函数，目前仅支持少量表达式，\n例如 "sin"、"cos"、"tan"、"log"、"pow"、"sqrt" 等。\n例如 "8*sin[2*pow[t,2]]+4"
 entities.ChroniaHelper/SetFlagSequenceController.attributes.description.chroniaFlagLogicExpression=使用 "&&" 表示与、"||" 表示或、"()" 分层的表达式，\n其它符号都会被视为 flag 名，例如：\n(flagA || flagB) && (flagC || (flagD && flagE))
 
@@ -1531,7 +1535,7 @@ entities.ChroniaHelper/ForceMovementController.placements.name.controller=Force 
 
 entities.ChroniaHelper/SetCounterController.placements.name.controller=Set Counter Controller
 entities.ChroniaHelper/SetCounterController.attributes.description.flags=flag 之间用逗号分隔\n带 "!" 的 flag 会关闭\n带 "*" 的 flag 为全局 flag\n带 "?" 的 flag 为死亡后清除的临时 flag\n带 "#" 的 flag 为换房间后清除的临时 flag
-entities.ChroniaHelper/SetCounterController.attributes.description.parameters=模式为 "On Interval" 时，此字段为间隔\n模式为 "On Flags" 时，请输入一串用逗号分隔的 flag\n以 "!" 开头的 flag 表示取反
+entities.ChroniaHelper/SetCounterController.attributes.description.parameters=输入内容取决于 "Mode"：\n"On Interval" - 间隔秒数\n"On Flags Enable/Disable/State" - 一串用逗号分隔的 flag，以 "!" 开头的 flag 表示取反，须全部为真\n"On Chronia Expression Enable/Disable/State" - Chronia 数学表达式，结果不为 0 时状态为真\n"On Frost Session Expression Enable/Disable/State" - Frost Helper 的 Session 表达式\n"On Chronia Flag Logic Expression Enable/Disable/State" - flag 逻辑表达式，用 "&&"、"||" 和 "()"，其他符号视为 flag 名
 entities.ChroniaHelper/SetCounterController.attributes.description.chroniaMathExpession=对于 ChroniaHelper Chronia Expressions，规则如下：\n有一些内置词代表常量，例如 "pi"、"e" 等\n任何无法识别的字符串都会被当作 Session.Slider 的值\n例如 "hahaha"、"Undefined123" 等\n可使用常规运算符号连接不同的值。\n例如 "1+2"、"someSlider-anotherSlider+25"\n只能用括号进行分层。\n例如 "(3+4)*mySlider-(27+3)*15"\n使用 "{}" 可读取游戏内的 flag 值，为真的 flag 等于 1，为假的等于 0\n例如 "{myFlag}+({anotherFlag}-3)*17"\n可使用 "[]" 定义函数，目前仅支持少量表达式，\n例如 "sin"、"cos"、"tan"、"log"、"pow"、"sqrt" 等。\n例如 "8*sin[2*pow[t,2]]+4"
 entities.ChroniaHelper/SetCounterController.attributes.description.chroniaFlagLogicExpression=使用 "&&" 表示与、"||" 表示或、"()" 分层的表达式，\n其它符号都会被视为 flag 名，例如：\n(flagA || flagB) && (flagC || (flagD && flagE))
 entities.ChroniaHelper/SetCounterController.attributes.description.value2=仅在开启 "randomize" 时，与 "value" 一起定义取值范围
@@ -1541,7 +1545,7 @@ entities.ChroniaHelper/SetCounterController.attributes.description.randomizeValu
 
 entities.ChroniaHelper/SetSliderController.placements.name.controller=Set Slider Controller
 entities.ChroniaHelper/SetSliderController.attributes.description.flags=flag 之间用逗号分隔\n带 "!" 的 flag 会关闭\n带 "*" 的 flag 为全局 flag\n带 "?" 的 flag 为死亡后清除的临时 flag\n带 "#" 的 flag 为换房间后清除的临时 flag
-entities.ChroniaHelper/SetSliderController.attributes.description.parameters=模式为 "On Interval" 时，此字段为间隔\n模式为 "On Flags" 时，请输入一串用逗号分隔的 flag\n以 "!" 开头的 flag 表示取反
+entities.ChroniaHelper/SetSliderController.attributes.description.parameters=输入内容取决于 "Mode"：\n"On Interval" - 间隔秒数\n"On Flags Enable/Disable/State" - 一串用逗号分隔的 flag，以 "!" 开头的 flag 表示取反，须全部为真\n"On Chronia Expression Enable/Disable/State" - Chronia 数学表达式，结果不为 0 时状态为真\n"On Frost Session Expression Enable/Disable/State" - Frost Helper 的 Session 表达式\n"On Chronia Flag Logic Expression Enable/Disable/State" - flag 逻辑表达式，用 "&&"、"||" 和 "()"，其他符号视为 flag 名
 entities.ChroniaHelper/SetSliderController.attributes.description.chroniaMathExpession=对于 ChroniaHelper Chronia Expressions，规则如下：\n有一些内置词代表常量，例如 "pi"、"e" 等\n任何无法识别的字符串都会被当作 Session.Slider 的值\n例如 "hahaha"、"Undefined123" 等\n可使用常规运算符号连接不同的值。\n例如 "1+2"、"someSlider-anotherSlider+25"\n只能用括号进行分层。\n例如 "(3+4)*mySlider-(27+3)*15"\n使用 "{}" 可读取游戏内的 flag 值，为真的 flag 等于 1，为假的等于 0\n例如 "{myFlag}+({anotherFlag}-3)*17"\n可使用 "[]" 定义函数，目前仅支持少量表达式，\n例如 "sin"、"cos"、"tan"、"log"、"pow"、"sqrt" 等。\n例如 "8*sin[2*pow[t,2]]+4"
 entities.ChroniaHelper/SetSliderController.attributes.description.chroniaFlagLogicExpression=使用 "&&" 表示与、"||" 表示或、"()" 分层的表达式，\n其它符号都会被视为 flag 名，例如：\n(flagA || flagB) && (flagC || (flagD && flagE))
 entities.ChroniaHelper/SetSliderController.attributes.description.value2=仅在开启 "randomize" 时，与 "value" 一起定义取值范围
@@ -1550,7 +1554,7 @@ entities.ChroniaHelper/SetSliderController.attributes.description.randomizeValue
 # ================= Set Chronia Helper Random Seed Controller
 
 entities.ChroniaHelper/SetChroniaHelperRandomSeedController.placements.name.controller=Set ChroniaHelper Random Seed Controller
-entities.ChroniaHelper/SetChroniaHelperRandomSeedController.attributes.description.parameters=模式为 "On Interval" 时，此字段为间隔\n模式为 "On Flags" 时，请输入一串用逗号分隔的 flag\n以 "!" 开头的 flag 表示取反
+entities.ChroniaHelper/SetChroniaHelperRandomSeedController.attributes.description.parameters=输入内容取决于 "Mode"：\n"On Interval" - 间隔秒数\n"On Flags Enable/Disable/State" - 一串用逗号分隔的 flag，以 "!" 开头的 flag 表示取反，须全部为真\n"On Chronia Expression Enable/Disable/State" - Chronia 数学表达式，结果不为 0 时状态为真\n"On Frost Session Expression Enable/Disable/State" - Frost Helper 的 Session 表达式\n"On Chronia Flag Logic Expression Enable/Disable/State" - flag 逻辑表达式，用 "&&"、"||" 和 "()"，其他符号视为 flag 名
 entities.ChroniaHelper/SetChroniaHelperRandomSeedController.attributes.description.chroniaMathExpession=对于 ChroniaHelper Chronia Expressions，规则如下：\n有一些内置词代表常量，例如 "pi"、"e" 等\n任何无法识别的字符串都会被当作 Session.Slider 的值\n例如 "hahaha"、"Undefined123" 等\n可使用常规运算符号连接不同的值。\n例如 "1+2"、"someSlider-anotherSlider+25"\n只能用括号进行分层。\n例如 "(3+4)*mySlider-(27+3)*15"\n使用 "{}" 可读取游戏内的 flag 值，为真的 flag 等于 1，为假的等于 0\n例如 "{myFlag}+({anotherFlag}-3)*17"\n可使用 "[]" 定义函数，目前仅支持少量表达式，\n例如 "sin"、"cos"、"tan"、"log"、"pow"、"sqrt" 等。\n例如 "8*sin[2*pow[t,2]]+4"
 entities.ChroniaHelper/SetChroniaHelperRandomSeedController.attributes.description.chroniaFlagLogicExpression=使用 "&&" 表示与、"||" 表示或、"()" 分层的表达式，\n其它符号都会被视为 flag 名，例如：\n(flagA || flagB) && (flagC || (flagD && flagE))
 
@@ -1623,7 +1627,7 @@ entities.ChroniaHelper/AnotherTileEntity.placements.name.tile=Another Tile Entit
 
 entities.ChroniaHelper/SetSessionValueSequenceController.placements.name.controller=Set Session Value Sequence Controller
 entities.ChroniaHelper/SetSessionValueSequenceController.attributes.description.sequence=一串以 ';' 分隔的命令，每条命令也可以\n用 ',' 拆成子命令\n\n命令与子命令：\n直接写一个数字（例如 "...; 0.5; ..."）表示延迟\n一个等式，由若干个用 '=' 连接的名字开头（例如 "flagA = flagB = ..."）\n表示这些值会从最后一个值起逐个赋值\n最后一个值显然是最重要的\n若最后一个值为布尔值（例如 "flagA = true"），左侧的名字会被当作 flag\n于是 "flagA" 会被激活\n若最后一个值为整数（例如 "counterA = 1"），左侧的名字会被当作 counter\n于是 "counterA" 会被设为 1\n若最后一个值为浮点数（例如 "sliderA = 1.0"），左侧的名字会被当作 slider\n于是 "sliderA" 会被设为 1.0\n\n声明：\n若已知某些名字是 flag、counter 或 slider，\n可以通过在名字前加前缀来声明类型\n（例如 "flag:flagA"、"counter:counterA"、"slider:sliderA"）\n这样 "flagA" 只会被当作 flag：最终值为真（bool）或非零（数字）时被设为 true\n"counterA" 只会被当作 counter，"sliderA" 只会被当作 slider，\n最终值为数字时会被设置；最终值为布尔真时设为 1，\n布尔假时设为 0。
-entities.ChroniaHelper/SetSessionValueSequenceController.attributes.description.parameters=当 "mode" 设为 "On Flags" 时，在此输入所需的 flag。\n当模式为 "On Chronia Expression" 或 "On Frost Expression" 时，在此输入表达式。
+entities.ChroniaHelper/SetSessionValueSequenceController.attributes.description.parameters=输入内容取决于 "Mode"：\n"On Interval" - 间隔秒数\n"On Flags Enable/Disable/State" - 一串用逗号分隔的 flag，以 "!" 开头的 flag 表示取反，须全部为真\n"On Chronia Expression Enable/Disable/State" - Chronia 数学表达式，结果不为 0 时状态为真\n"On Frost Session Expression Enable/Disable/State" - Frost Helper 的 Session 表达式\n"On Chronia Flag Logic Expression Enable/Disable/State" - flag 逻辑表达式，用 "&&"、"||" 和 "()"，其他符号视为 flag 名
 entities.ChroniaHelper/SetSessionValueSequenceController.attributes.description.chroniaMathExpession=对于 ChroniaHelper Chronia Expressions，规则如下：\n有一些内置词代表常量，例如 "pi"、"e" 等\n任何无法识别的字符串都会被当作 Session.Slider 的值\n例如 "hahaha"、"Undefined123" 等\n可使用常规运算符号连接不同的值。\n例如 "1+2"、"someSlider-anotherSlider+25"\n只能用括号进行分层。\n例如 "(3+4)*mySlider-(27+3)*15"\n使用 "{}" 可读取游戏内的 flag 值，为真的 flag 等于 1，为假的等于 0\n例如 "{myFlag}+({anotherFlag}-3)*17"\n可使用 "[]" 定义函数，目前仅支持少量表达式，\n例如 "sin"、"cos"、"tan"、"log"、"pow"、"sqrt" 等。\n例如 "8*sin[2*pow[t,2]]+4"
 entities.ChroniaHelper/SetSessionValueSequenceController.attributes.description.chroniaFlagLogicExpression=使用 "&&" 表示与、"||" 表示或、"()" 分层的表达式，\n其它符号都会被视为 flag 名，例如：\n(flagA || flagB) && (flagC || (flagD && flagE))
 
@@ -1639,7 +1643,7 @@ entities.ChroniaHelper/ReversedGravityJelly.placements.name.glider=Reversed Grav
 
 entities.ChroniaHelper/GeneralEnviromentController.placements.name.controller=General Environment Controller (Timed Fade)
 entities.ChroniaHelper/GeneralEnviromentController.attributes.description.fadeTime=若等于或小于 0，数值会立即改变。否则作为渐变时长使用
-entities.ChroniaHelper/GeneralEnviromentController.attributes.description.parameters=当 "mode" 设为 "On Flags" 时，在此输入所需的 flag。\n当模式为 "On Chronia Expression" 或 "On Frost Expression" 时，在此输入表达式。
+entities.ChroniaHelper/GeneralEnviromentController.attributes.description.parameters=输入内容取决于 "Mode"：\n"On Interval" - 间隔秒数\n"On Flags Enable/Disable/State" - 一串用逗号分隔的 flag，以 "!" 开头的 flag 表示取反，须全部为真\n"On Chronia Expression Enable/Disable/State" - Chronia 数学表达式，结果不为 0 时状态为真\n"On Frost Session Expression Enable/Disable/State" - Frost Helper 的 Session 表达式\n"On Chronia Flag Logic Expression Enable/Disable/State" - flag 逻辑表达式，用 "&&"、"||" 和 "()"，其他符号视为 flag 名
 entities.ChroniaHelper/GeneralEnviromentController.attributes.description.chroniaMathExpession=对于 ChroniaHelper Chronia Expressions，规则如下：\n有一些内置词代表常量，例如 "pi"、"e" 等\n任何无法识别的字符串都会被当作 Session.Slider 的值\n例如 "hahaha"、"Undefined123" 等\n可使用常规运算符号连接不同的值。\n例如 "1+2"、"someSlider-anotherSlider+25"\n只能用括号进行分层。\n例如 "(3+4)*mySlider-(27+3)*15"\n使用 "{}" 可读取游戏内的 flag 值，为真的 flag 等于 1，为假的等于 0\n例如 "{myFlag}+({anotherFlag}-3)*17"\n可使用 "[]" 定义函数，目前仅支持少量表达式，\n例如 "sin"、"cos"、"tan"、"log"、"pow"、"sqrt" 等。\n例如 "8*sin[2*pow[t,2]]+4"
 entities.ChroniaHelper/GeneralEnviromentController.attributes.description.chroniaFlagLogicExpression=使用 "&&" 表示与、"||" 表示或、"()" 分层的表达式，\n其它符号都会被视为 flag 名，例如：\n(flagA || flagB) && (flagC || (flagD && flagE))
 
@@ -1655,21 +1659,21 @@ entities.ChroniaHelper/FormulaConverter.attributes.description.targetName=公式
 entities.ChroniaHelper/FormulaConverter.attributes.description.isCounter=为真时最终值会设为 counter，否则设为 slider
 entities.ChroniaHelper/FormulaConverter.attributes.description.formulaTimeFields=一串时间值，用于定义时间变量小于某个值时的情况\n会使用匹配的公式进行计算\n例如 "1,3,5" 表示：时间值小于 1 时用第 1 个公式计算，\n时间值小于 3 时用第 2 个公式，\n时间值小于 5 时用第 3 个公式\n注意：若公式数量多于 3 个，\n时间值等于或大于 5 时会使用第 4 个表达式
 entities.ChroniaHelper/FormulaConverter.attributes.description.formulaExpressions=与时间字段相匹配的一组表达式
-entities.ChroniaHelper/FormulaConverter.attributes.description.parameters=当 "mode" 设为 "On Flags" 时，在此输入所需的 flag。\n当模式为 "On Chronia Expression" 或 "On Frost Expression" 时，在此输入表达式。
+entities.ChroniaHelper/FormulaConverter.attributes.description.parameters=输入内容取决于 "Mode"：\n"On Interval" - 间隔秒数\n"On Flags Enable/Disable/State" - 一串用逗号分隔的 flag，以 "!" 开头的 flag 表示取反，须全部为真\n"On Chronia Expression Enable/Disable/State" - Chronia 数学表达式，结果不为 0 时状态为真\n"On Frost Session Expression Enable/Disable/State" - Frost Helper 的 Session 表达式\n"On Chronia Flag Logic Expression Enable/Disable/State" - flag 逻辑表达式，用 "&&"、"||" 和 "()"，其他符号视为 flag 名
 
 # ========================= Set Flag Logic Controller
 
 entities.ChroniaHelper/SetFlagLogicController.placements.name.controller=Set Flag Logic Controller
 entities.ChroniaHelper/SetFlagLogicController.attributes.description.emptyExpressionValue=当 "value" 字段为空时会使用该值
 entities.ChroniaHelper/SetFlagLogicController.attributes.description.emptyRevertExpressionValue=当 "revertValue" 字段为空时会使用该值
-entities.ChroniaHelper/SetFlagLogicController.attributes.description.parameters=当 "mode" 设为 "On Flags" 时，在此输入所需的 flag。\n当模式为 "On Chronia Expression" 或 "On Frost Expression" 时，在此输入表达式。
+entities.ChroniaHelper/SetFlagLogicController.attributes.description.parameters=输入内容取决于 "Mode"：\n"On Interval" - 间隔秒数\n"On Flags Enable/Disable/State" - 一串用逗号分隔的 flag，以 "!" 开头的 flag 表示取反，须全部为真\n"On Chronia Expression Enable/Disable/State" - Chronia 数学表达式，结果不为 0 时状态为真\n"On Frost Session Expression Enable/Disable/State" - Frost Helper 的 Session 表达式\n"On Chronia Flag Logic Expression Enable/Disable/State" - flag 逻辑表达式，用 "&&"、"||" 和 "()"，其他符号视为 flag 名
 entities.ChroniaHelper/SetFlagLogicController.attributes.description.chroniaMathExpession=对于 ChroniaHelper Chronia Expressions，规则如下：\n有一些内置词代表常量，例如 "pi"、"e" 等\n任何无法识别的字符串都会被当作 Session.Slider 的值\n例如 "hahaha"、"Undefined123" 等\n可使用常规运算符号连接不同的值。\n例如 "1+2"、"someSlider-anotherSlider+25"\n只能用括号进行分层。\n例如 "(3+4)*mySlider-(27+3)*15"\n使用 "{}" 可读取游戏内的 flag 值，为真的 flag 等于 1，为假的等于 0\n例如 "{myFlag}+({anotherFlag}-3)*17"\n可使用 "[]" 定义函数，目前仅支持少量表达式，\n例如 "sin"、"cos"、"tan"、"log"、"pow"、"sqrt" 等。\n例如 "8*sin[2*pow[t,2]]+4"
 entities.ChroniaHelper/SetFlagLogicController.attributes.description.chroniaFlagLogicExpression=使用 "&&" 表示与、"||" 表示或、"()" 分层的表达式，\n其它符号都会被视为 flag 名，例如：\n(flagA || flagB) && (flagC || (flagD && flagE))
 
 # ========================== Set General Environment Controller
 
 entities.ChroniaHelper/SetGeneralEnvironmentController.placements.name.controller=General Environment Controller (Session Value)
-entities.ChroniaHelper/SetGeneralEnvironmentController.attributes.description.parameters=当 "mode" 设为 "On Flags" 时，在此输入所需的 flag。\n当模式为 "On Chronia Expression" 或 "On Frost Expression" 时，在此输入表达式。
+entities.ChroniaHelper/SetGeneralEnvironmentController.attributes.description.parameters=输入内容取决于 "Mode"：\n"On Interval" - 间隔秒数\n"On Flags Enable/Disable/State" - 一串用逗号分隔的 flag，以 "!" 开头的 flag 表示取反，须全部为真\n"On Chronia Expression Enable/Disable/State" - Chronia 数学表达式，结果不为 0 时状态为真\n"On Frost Session Expression Enable/Disable/State" - Frost Helper 的 Session 表达式\n"On Chronia Flag Logic Expression Enable/Disable/State" - flag 逻辑表达式，用 "&&"、"||" 和 "()"，其他符号视为 flag 名
 entities.ChroniaHelper/SetGeneralEnvironmentController.attributes.description.chroniaMathExpession=对于 ChroniaHelper Chronia Expressions，规则如下：\n有一些内置词代表常量，例如 "pi"、"e" 等\n任何无法识别的字符串都会被当作 Session.Slider 的值\n例如 "hahaha"、"Undefined123" 等\n可使用常规运算符号连接不同的值。\n例如 "1+2"、"someSlider-anotherSlider+25"\n只能用括号进行分层。\n例如 "(3+4)*mySlider-(27+3)*15"\n使用 "{}" 可读取游戏内的 flag 值，为真的 flag 等于 1，为假的等于 0\n例如 "{myFlag}+({anotherFlag}-3)*17"\n可使用 "[]" 定义函数，目前仅支持少量表达式，\n例如 "sin"、"cos"、"tan"、"log"、"pow"、"sqrt" 等。\n例如 "8*sin[2*pow[t,2]]+4"
 entities.ChroniaHelper/SetGeneralEnvironmentController.attributes.description.chroniaFlagLogicExpression=使用 "&&" 表示与、"||" 表示或、"()" 分层的表达式，\n其它符号都会被视为 flag 名，例如：\n(flagA || flagB) && (flagC || (flagD && flagE))
 
@@ -1839,7 +1843,7 @@ entities.ChroniaHelper/HoldableFlagController.placements.name.controller=Holdabl
 entities.ChroniaHelper/SliderWindController.placements.name.controller=Slider Wind Controller
 entities.ChroniaHelper/SliderWindController.attributes.description.chroniaFlagLogicExpression=使用 "&&" 表示与、"||" 表示或、"()" 分层的表达式，\n其它符号都会被视为 flag 名，例如：\n(flagA || flagB) && (flagC || (flagD && flagE))
 entities.ChroniaHelper/SliderWindController.attributes.description.chroniaMathExpession=对于 ChroniaHelper Chronia Expressions，规则如下：\n有一些内置词代表常量，例如 "pi"、"e" 等\n任何无法识别的字符串都会被当作 Session.Slider 的值\n例如 "hahaha"、"Undefined123" 等\n可使用常规运算符号连接不同的值。\n例如 "1+2"、"someSlider-anotherSlider+25"\n只能用括号进行分层。\n例如 "(3+4)*mySlider-(27+3)*15"\n使用 "{}" 可读取游戏内的 flag 值，为真的 flag 等于 1，为假的等于 0\n例如 "{myFlag}+({anotherFlag}-3)*17"\n可使用 "[]" 定义函数，目前仅支持少量表达式，\n例如 "sin"、"cos"、"tan"、"log"、"pow"、"sqrt" 等。\n例如 "8*sin[2*pow[t,2]]+4"
-entities.ChroniaHelper/SliderWindController.attributes.description.parameters=模式为 "On Interval" 时，此字段为间隔\n模式为 "On Flags" 时，请输入一串用逗号分隔的 flag\n以 "!" 开头的 flag 表示取反
+entities.ChroniaHelper/SliderWindController.attributes.description.parameters=输入内容取决于 "Mode"：\n"On Interval" - 间隔秒数\n"On Flags Enable/Disable/State" - 一串用逗号分隔的 flag，以 "!" 开头的 flag 表示取反，须全部为真\n"On Chronia Expression Enable/Disable/State" - Chronia 数学表达式，结果不为 0 时状态为真\n"On Frost Session Expression Enable/Disable/State" - Frost Helper 的 Session 表达式\n"On Chronia Flag Logic Expression Enable/Disable/State" - flag 逻辑表达式，用 "&&"、"||" 和 "()"，其他符号视为 flag 名
 
 # ========================== Event Volume Fade
 
@@ -1974,6 +1978,24 @@ entities.ChroniaHelper/LightningMuter.placements.name.lightning=Lightning Muter
 entities.ChroniaHelper/LightningMuter.attributes.description.flag=该 flag 成立时静音雷电环境音\n留空表示始终静音
 entities.ChroniaHelper/LightningMuter.attributes.description.AudioPlayingClass=改为静音该类实体的音频，而不是雷电环境音\n留空表示静音雷电环境音
 
+entities.ChroniaHelper/FlagCounterApproachingController.placements.name.controller=标记提速计数器控制器
+entities.ChroniaHelper/FlagCounterApproachingController.attributes.description.targetName=要逐渐靠近目标值的计数器名称。
+entities.ChroniaHelper/FlagCounterApproachingController.attributes.description.valueWhenOff=状态为关时的目标值，填数字或其他计数器名称。
+entities.ChroniaHelper/FlagCounterApproachingController.attributes.description.valueWhenOn=状态为开时的目标值，填数字或其他计数器名称。
+entities.ChroniaHelper/FlagCounterApproachingController.attributes.description.timeOrSpeed="Curve Mode" 为 "Time Curve" 时，为用于拟合逐渐曲线的时间（秒）。\n"Curve Mode" 为 "Static Speed" 时，为每秒的恒定逐渐速度。
+entities.ChroniaHelper/FlagCounterApproachingController.attributes.description.curveMode=数值靠近目标值的方式：\n"Time Curve" - 把 "Time Or Speed" 当作时间参数来拟合曲线\n"Static Speed" - 把 "Time Or Speed" 当作每秒的恒定速度
+entities.ChroniaHelper/FlagCounterApproachingController.attributes.description.cShape=逐渐曲线的形状幂，1 为线性，更大则开头更慢结尾更快。
+entities.ChroniaHelper/FlagCounterApproachingController.attributes.description.cTime=逐渐曲线的时长幂，更大则整体更缓更平。
+entities.ChroniaHelper/FlagCounterApproachingController.attributes.description.parameters=输入内容取决于 "Mode"：\n"On Flags Enable/Disable/State" - 一串用逗号分隔的 flag，以 "!" 开头的 flag 表示取反，须全部为真\n"On Chronia Expression Enable/Disable/State" - Chronia 数学表达式，结果不为 0 时状态为真\n"On Frost Session Expression Enable/Disable/State" - Frost Helper 的 Session 表达式\n"On Chronia Flag Logic Expression Enable/Disable/State" - flag 逻辑表达式，用 "&&"、"||" 和 "()"，其他符号视为 flag 名
+entities.ChroniaHelper/FlagSliderApproachingController.placements.name.controller=标记提速滑动控制器
+entities.ChroniaHelper/FlagSliderApproachingController.attributes.description.targetName=要逐渐靠近目标值的滑动名称。
+entities.ChroniaHelper/FlagSliderApproachingController.attributes.description.valueWhenOff=状态为关时的目标值，填数字或其他滑动名称。
+entities.ChroniaHelper/FlagSliderApproachingController.attributes.description.valueWhenOn=状态为开时的目标值，填数字或其他滑动名称。
+entities.ChroniaHelper/FlagSliderApproachingController.attributes.description.timeOrSpeed="Curve Mode" 为 "Time Curve" 时，为用于拟合逐渐曲线的时间（秒）。\n"Curve Mode" 为 "Static Speed" 时，为每秒的恒定逐渐速度。
+entities.ChroniaHelper/FlagSliderApproachingController.attributes.description.curveMode=数值靠近目标值的方式：\n"Time Curve" - 把 "Time Or Speed" 当作时间参数来拟合曲线\n"Static Speed" - 把 "Time Or Speed" 当作每秒的恒定速度
+entities.ChroniaHelper/FlagSliderApproachingController.attributes.description.cShape=逐渐曲线的形状幂，1 为线性，更大则开头更慢结尾更快。
+entities.ChroniaHelper/FlagSliderApproachingController.attributes.description.cTime=逐渐曲线的时长幂，更大则整体更缓更平。
+entities.ChroniaHelper/FlagSliderApproachingController.attributes.description.parameters=输入内容取决于 "Mode"：\n"On Flags Enable/Disable/State" - 一串用逗号分隔的 flag，以 "!" 开头的 flag 表示取反，须全部为真\n"On Chronia Expression Enable/Disable/State" - Chronia 数学表达式，结果不为 0 时状态为真\n"On Frost Session Expression Enable/Disable/State" - Frost Helper 的 Session 表达式\n"On Chronia Flag Logic Expression Enable/Disable/State" - flag 逻辑表达式，用 "&&"、"||" 和 "()"，其他符号视为 flag 名
 # ================= Loenn Menu
 
 ui.menubar.ChroniaHelper_convertPastedPaths=转换粘贴的路径 [ChroniaHelper]
@@ -1993,3 +2015,300 @@ ui.menubar.ChroniaHelper_completeDeps_none=已扫描 %d 张地图，没有缺失
 ui.menubar.ChroniaHelper_completeDeps_failed=写入 everest.yaml 失败
 ui.menubar.ChroniaHelper_completeDeps_noMaps=Maps 文件夹里没有找到地图
 ui.menubar.ChroniaHelper_completeDeps_added=已扫描 %d 张地图，补全 %d 个依赖：%s
+
+# ================= Parallax (Modified Animated)
+
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.name=Parallax (Modified Animated)
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.alpha=Alpha
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.color=Colour
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.exclude=Exclude
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.only=Only
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.scrollx=Scroll X
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.scrolly=Scroll Y
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.speedx=Speed X
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.speedy=Speed Y
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.x=X
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.y=Y
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.blendmode=Blend Mode
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.texture=Texture
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.fadeIn=Fade In
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.flipx=Flip X
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.flipy=Flip Y
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.fadex=Fade X
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.fadey=Fade Y
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.instantOut=Instant Out
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.instantIn=Instant In
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.loopx=Loop X
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.loopy=Loop Y
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.fg=Foreground
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.flag=Flag
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.notflag=Not Flag
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.tag=Tag
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.alpha=Determines opacity between 0 (translucent) and 1 (opaque).
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.color=Using hex colour code, the code tints a styleground that colour.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.exclude=Exludes specific rooms from using a styleground, taking priority over Only. Use * as a wildcard character.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.only=Adds rooms to a styleground. Use * as a wildcard character.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.scrollx=Determines the parallax scrolling of a styleground along the X axis.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.scrolly=Determines the parallax scrolling of a styleground along the Y axis.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.speedx=Automatically moves the styleground along the X axis in-game.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.speedy=Automatically moves the styleground along the Y axis in-game.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.x=Determines the position of the styleground's appearance on screen in-game on the X axis.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.y=Determines the position of the styleground's appearance on screen in-game on the Y axis.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.blendmode=Determines whether the colours from overlapping stylegrounds should be added on top of each other or multiplied.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.texture=The texture that the styleground should use.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.fadeIn=Determines whether the styleground should fade in when transitioning to it.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.flipx=Flips the styleground on the X axis.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.flipy=Flips the styleground on the Y axis.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.fadex=Advanced horizontal fading zones.\nFormat is "FromPosition-ToPosition,FromAlpha-ToAlpha". Example "n500-500,1-0".\nNegative numbers in position are denoted with "n" rather than minus. Position numbers are in pixels and use map coordinates.\nMultiple zones can be set up by using ":" as separator.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.fadey=Advanced vertical fading zones.\nFormat is "FromPosition-ToPosition,FromAlpha-ToAlpha". Example "n500-500,1-0".\nNegative numbers in position are denoted with "n" rather than minus. Position numbers are in pixels and use map coordinates.\nMultiple zones can be set up by using ":" as separator.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.instantOut=Determines whether the styleground should instantly fade out when transitioning away from it.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.instantIn=Determines whether the styleground should instantly fade in when transitioning to it.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.loopx=Loops the styleground on the X axis.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.loopy=Loops the styleground on the Y axis.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.fg=Whether the styleground is in the foreground or background.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.flag=Flag to make the styleground visible. Leave empty to disable.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.notflag=Flag to make the styleground not visible. Leave empty to disable. Overrides the Flag field if set.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.tag=A tag to make it easier to access given stylegrounds from code.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.fps=FPS
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.frames=Frames
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.triggerFlag=Trigger Flag
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.playOnce=Play Once
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.resetFlag=Reset Flag
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.resetFrame=Reset Frame
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.speedSlider=Speed Slider
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.alphaExpression=Alpha Expression
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.frameIndexFlag=Frame Index Flag
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.textureIndexFlag=Texture Index Flag
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.overrideFrameCounter=Override Frame Counter
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.overrideTextureCounter=Override Texture Counter
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.overridePositionX=Override Position X
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.overridePositionY=Override Position Y
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.overrideSpeedX=Override Speed X
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.overrideSpeedY=Override Speed Y
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.deltaPositionX=Delta Position X
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.deltaPositionY=Delta Position Y
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.overrideScrollX=Override Scroll X
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.overrideScrollY=Override Scroll Y
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.overrideScale=Override Scale
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.overrideRotation=Override Rotation
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.overrideRotationSpeed=Override Rotation Speed
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.overrideRotationOriginX=Override Rotation Origin X
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.overrideRotationOriginY=Override Rotation Origin Y
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.attribute.expressionType=Expression Type
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.fps=Playback speed of the animation in frames per second.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.frames=Frame order syntax, the same as Sprites.xml animations. Leave empty to play every frame in order.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.triggerFlag=The animation only plays while this flag is set. Leave empty to play without a flag.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.playOnce=Stop the animation on its last frame instead of looping.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.resetFlag=When this flag is set, the animation jumps to resetFrame and the flag is cleared.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.resetFrame=Frame index to jump to when resetFlag is set. Negative values count from the end.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.speedSlider=Slider used as a speed multiplier. The animation speed is multiplied by (slider value + 1).
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.alphaExpression=Chronia Math or Frost Session expression that sets the parallax alpha every frame.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.frameIndexFlag=Entries separated by '|'. Each entry is 'indexes;flags', for example '0,1,2;FirstFlag'. Flags are set when that processed frame index is reached.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.textureIndexFlag=Entries separated by '|'. Each entry is 'indexes;flags', for example '0,1,2;FirstFlag'. Flags are set when that texture index is reached.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.overrideFrameCounter=Counter whose value forces the processed frame index. CAUTION: this bypasses the normal animation timing while active.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.overrideTextureCounter=Counter whose value forces the texture index. CAUTION: this bypasses the normal animation timing while active.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.overridePositionX=Expression or value that overrides the X position every frame.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.overridePositionY=Expression or value that overrides the Y position every frame.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.overrideSpeedX=Expression or value that overrides the X speed every frame.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.overrideSpeedY=Expression or value that overrides the Y speed every frame.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.deltaPositionX=Expression or value added to the X position every frame.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.deltaPositionY=Expression or value added to the Y position every frame.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.overrideScrollX=Expression or value that overrides the X scroll factor every frame.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.overrideScrollY=Expression or value that overrides the Y scroll factor every frame.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.overrideScale=Expression or value that overrides the texture scale.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.overrideRotation=Expression or value that sets the rotation in degrees.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.overrideRotationSpeed=Expression or value for the rotation speed in degrees per second. It accumulates onto overrideRotation.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.overrideRotationOriginX=Expression or value for the rotation origin X, in texture pixels from the texture's top-left corner. Defaults to the texture centre.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.overrideRotationOriginY=Expression or value for the rotation origin Y, in texture pixels from the texture's top-left corner. Defaults to the texture centre.
+style.effects.ChroniaHelper/ModifiedAnimatedParallax.description.expressionType=Expression language used by the dynamic fields.
+
+# ================= Parallax (Modified Static)
+
+style.effects.ChroniaHelper/ModifiedStaticParallax.name=Parallax (Modified Static)
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.alpha=Alpha
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.color=Colour
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.exclude=Exclude
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.only=Only
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.scrollx=Scroll X
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.scrolly=Scroll Y
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.speedx=Speed X
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.speedy=Speed Y
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.x=X
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.y=Y
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.blendmode=Blend Mode
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.texture=Texture
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.fadeIn=Fade In
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.flipx=Flip X
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.flipy=Flip Y
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.fadex=Fade X
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.fadey=Fade Y
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.instantOut=Instant Out
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.instantIn=Instant In
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.loopx=Loop X
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.loopy=Loop Y
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.fg=Foreground
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.flag=Flag
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.notflag=Not Flag
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.tag=Tag
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.alpha=Determines opacity between 0 (translucent) and 1 (opaque).
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.color=Using hex colour code, the code tints a styleground that colour.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.exclude=Exludes specific rooms from using a styleground, taking priority over Only. Use * as a wildcard character.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.only=Adds rooms to a styleground. Use * as a wildcard character.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.scrollx=Determines the parallax scrolling of a styleground along the X axis.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.scrolly=Determines the parallax scrolling of a styleground along the Y axis.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.speedx=Automatically moves the styleground along the X axis in-game.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.speedy=Automatically moves the styleground along the Y axis in-game.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.x=Determines the position of the styleground's appearance on screen in-game on the X axis.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.y=Determines the position of the styleground's appearance on screen in-game on the Y axis.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.blendmode=Determines whether the colours from overlapping stylegrounds should be added on top of each other or multiplied.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.texture=The texture that the styleground should use.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.fadeIn=Determines whether the styleground should fade in when transitioning to it.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.flipx=Flips the styleground on the X axis.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.flipy=Flips the styleground on the Y axis.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.fadex=Advanced horizontal fading zones.\nFormat is "FromPosition-ToPosition,FromAlpha-ToAlpha". Example "n500-500,1-0".\nNegative numbers in position are denoted with "n" rather than minus. Position numbers are in pixels and use map coordinates.\nMultiple zones can be set up by using ":" as separator.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.fadey=Advanced vertical fading zones.\nFormat is "FromPosition-ToPosition,FromAlpha-ToAlpha". Example "n500-500,1-0".\nNegative numbers in position are denoted with "n" rather than minus. Position numbers are in pixels and use map coordinates.\nMultiple zones can be set up by using ":" as separator.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.instantOut=Determines whether the styleground should instantly fade out when transitioning away from it.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.instantIn=Determines whether the styleground should instantly fade in when transitioning to it.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.loopx=Loops the styleground on the X axis.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.loopy=Loops the styleground on the Y axis.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.fg=Whether the styleground is in the foreground or background.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.flag=Flag to make the styleground visible. Leave empty to disable.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.notflag=Flag to make the styleground not visible. Leave empty to disable. Overrides the Flag field if set.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.tag=A tag to make it easier to access given stylegrounds from code.
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.alphaExpression=Alpha Expression
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.overridePositionX=Override Position X
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.overridePositionY=Override Position Y
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.overrideSpeedX=Override Speed X
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.overrideSpeedY=Override Speed Y
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.deltaPositionX=Delta Position X
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.deltaPositionY=Delta Position Y
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.overrideScrollX=Override Scroll X
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.overrideScrollY=Override Scroll Y
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.overrideScale=Override Scale
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.overrideRotation=Override Rotation
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.overrideRotationSpeed=Override Rotation Speed
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.overrideRotationOriginX=Override Rotation Origin X
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.overrideRotationOriginY=Override Rotation Origin Y
+style.effects.ChroniaHelper/ModifiedStaticParallax.attribute.expressionType=Expression Type
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.alphaExpression=Chronia Math or Frost Session expression that sets the parallax alpha every frame.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.overridePositionX=Expression or value that overrides the X position every frame.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.overridePositionY=Expression or value that overrides the Y position every frame.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.overrideSpeedX=Expression or value that overrides the X speed every frame.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.overrideSpeedY=Expression or value that overrides the Y speed every frame.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.deltaPositionX=Expression or value added to the X position every frame.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.deltaPositionY=Expression or value added to the Y position every frame.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.overrideScrollX=Expression or value that overrides the X scroll factor every frame.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.overrideScrollY=Expression or value that overrides the Y scroll factor every frame.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.overrideScale=Expression or value that overrides the texture scale.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.overrideRotation=Expression or value that sets the rotation in degrees.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.overrideRotationSpeed=Expression or value for the rotation speed in degrees per second. It accumulates onto overrideRotation.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.overrideRotationOriginX=Expression or value for the rotation origin X, in texture pixels from the texture's top-left corner. Defaults to the texture centre.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.overrideRotationOriginY=Expression or value for the rotation origin Y, in texture pixels from the texture's top-left corner. Defaults to the texture centre.
+style.effects.ChroniaHelper/ModifiedStaticParallax.description.expressionType=Expression language used by the dynamic fields.
+
+# ================= Active Font Renderer
+
+style.effects.ChroniaHelper/ActiveFontRenderer.name=Active Font Renderer
+style.effects.ChroniaHelper/ActiveFontRenderer.description.dialogID=要渲染的 Dialog ID、用双引号包裹的文本，或以 # 开头的 keystring。
+style.effects.ChroniaHelper/ActiveFontRenderer.description.fontColor=文本颜色。8 位十六进制颜色可设置透明度。
+style.effects.ChroniaHelper/ActiveFontRenderer.description.outlineColor=描边颜色。
+style.effects.ChroniaHelper/ActiveFontRenderer.description.outlineThickness=描边粗细（像素）。0 表示不描边。
+style.effects.ChroniaHelper/ActiveFontRenderer.description.Scale=文本比例，格式为 "X" 或 "X,Y"。支持与 Custom Core Message 相同的 session 表达式。
+style.effects.ChroniaHelper/ActiveFontRenderer.description.LanguageScaleSpecify=按语言覆盖文本比例，用 ";" 分隔多项；每项为 "语言,X" 或 "语言,X,Y"。
+style.effects.ChroniaHelper/ActiveFontRenderer.description.originX=文本水平锚点，相对于自身尺寸（0 = 左，0.5 = 居中，1 = 右）。
+style.effects.ChroniaHelper/ActiveFontRenderer.description.originY=文本垂直锚点，相对于自身尺寸（0 = 上，0.5 = 居中，1 = 下）。
+style.effects.ChroniaHelper/ActiveFontRenderer.description.alpha=整体不透明度倍率。
+style.effects.ChroniaHelper/ActiveFontRenderer.attribute.dialogID=Dialog ID
+style.effects.ChroniaHelper/ActiveFontRenderer.attribute.fontColor=文字颜色
+style.effects.ChroniaHelper/ActiveFontRenderer.attribute.outlineColor=描边颜色
+style.effects.ChroniaHelper/ActiveFontRenderer.attribute.outlineThickness=描边粗细
+style.effects.ChroniaHelper/ActiveFontRenderer.attribute.Scale=文本比例
+style.effects.ChroniaHelper/ActiveFontRenderer.attribute.LanguageScaleSpecify=语言比例
+style.effects.ChroniaHelper/ActiveFontRenderer.attribute.originX=锚点 X
+style.effects.ChroniaHelper/ActiveFontRenderer.attribute.originY=锚点 Y
+style.effects.ChroniaHelper/ActiveFontRenderer.attribute.alpha=不透明度
+
+# ================= Display Font Renderer
+
+style.effects.ChroniaHelper/DisplayFontRenderer.name=Display Font Renderer
+style.effects.ChroniaHelper/DisplayFontRenderer.description.dialogID=要渲染的 Dialog ID、用双引号包裹的文本，或以 # 开头的 keystring。
+style.effects.ChroniaHelper/DisplayFontRenderer.description.textures=显示字体的图集路径，多项用逗号分隔（从 Gameplay 之后开始，不含编号后缀）。
+style.effects.ChroniaHelper/DisplayFontRenderer.description.characterReference=与字体文件严格对应的字符表，每个字符映射到相同索引的贴图；空格所在索引的贴图用作兜底贴图。
+style.effects.ChroniaHelper/DisplayFontRenderer.description.fontColor=文本颜色。8 位十六进制颜色可设置透明度。
+style.effects.ChroniaHelper/DisplayFontRenderer.description.scale=每一行的缩放比例，用逗号分隔。
+style.effects.ChroniaHelper/DisplayFontRenderer.description.renderMode=Compact：每个贴图紧接上一个贴图排列。Equal Distance：每个贴图按固定间距排列。
+style.effects.ChroniaHelper/DisplayFontRenderer.description.lineDistance=Compact：一行贴图底部到下一行贴图顶部的距离。Equal Distance：各行中心之间的距离。
+style.effects.ChroniaHelper/DisplayFontRenderer.description.letterDistance=Compact：相邻字符贴图之间的间隙。Equal Distance：字符中心之间的距离。
+style.effects.ChroniaHelper/DisplayFontRenderer.description.letterOriginX=每个字符贴图的水平原点（0 = 左，0.5 = 居中，1 = 右）。
+style.effects.ChroniaHelper/DisplayFontRenderer.description.letterOriginY=每个字符贴图的垂直原点（0 = 上，0.5 = 居中，1 = 下）。
+style.effects.ChroniaHelper/DisplayFontRenderer.description.lineOriginX=每一行的水平原点。
+style.effects.ChroniaHelper/DisplayFontRenderer.description.lineOriginY=每一行的垂直原点。
+style.effects.ChroniaHelper/DisplayFontRenderer.description.overallOriginX=整个文本块的水平原点。
+style.effects.ChroniaHelper/DisplayFontRenderer.description.overallOriginY=整个文本块的垂直原点。
+style.effects.ChroniaHelper/DisplayFontRenderer.description.alpha=整体不透明度倍率。
+style.effects.ChroniaHelper/DisplayFontRenderer.attribute.dialogID=Dialog ID
+style.effects.ChroniaHelper/DisplayFontRenderer.attribute.textures=字体贴图
+style.effects.ChroniaHelper/DisplayFontRenderer.attribute.characterReference=字符表
+style.effects.ChroniaHelper/DisplayFontRenderer.attribute.fontColor=文字颜色
+style.effects.ChroniaHelper/DisplayFontRenderer.attribute.scale=行缩放
+style.effects.ChroniaHelper/DisplayFontRenderer.attribute.renderMode=排列模式
+style.effects.ChroniaHelper/DisplayFontRenderer.attribute.lineDistance=行间距
+style.effects.ChroniaHelper/DisplayFontRenderer.attribute.letterDistance=字符间距
+style.effects.ChroniaHelper/DisplayFontRenderer.attribute.letterOriginX=字符原点 X
+style.effects.ChroniaHelper/DisplayFontRenderer.attribute.letterOriginY=字符原点 Y
+style.effects.ChroniaHelper/DisplayFontRenderer.attribute.lineOriginX=行原点 X
+style.effects.ChroniaHelper/DisplayFontRenderer.attribute.lineOriginY=行原点 Y
+style.effects.ChroniaHelper/DisplayFontRenderer.attribute.overallOriginX=整体原点 X
+style.effects.ChroniaHelper/DisplayFontRenderer.attribute.overallOriginY=整体原点 Y
+style.effects.ChroniaHelper/DisplayFontRenderer.attribute.alpha=不透明度
+
+# ================= Camera Target Pin
+
+entities.ChroniaHelper/CameraTargetPin.placements.name.pin=Camera Target Pin
+entities.ChroniaHelper/CameraTargetPin.attributes.description.pinTag=用于标识这个 Camera Target Pin 的标签。触发器通过该标签选择当前生效的 Pin。
+entities.ChroniaHelper/CameraTargetPin.attributes.description.cameraOffsetX=该 Pin 生效时的水平镜头偏移（像素）。正值让视野向右移动。
+entities.ChroniaHelper/CameraTargetPin.attributes.description.cameraOffsetY=该 Pin 生效时的垂直镜头偏移（像素）。正值让视野向下移动。
+entities.ChroniaHelper/CameraTargetPin.attributes.description.cameraZoom=该 Pin 生效时的镜头缩放。最小值为 0.0001，1 为正常视野。
+
+# ================= Camera Target Pin Lerp Fade (In Trigger)
+
+triggers.ChroniaHelper/CameraTargetPinLerpFadeInTrigger.placements.name.trigger=Camera Target Pin Lerp Fade (In Trigger)
+triggers.ChroniaHelper/CameraTargetPinLerpFadeInTrigger.attributes.description.pinTag=要针对的 Camera Target Pin 的标签。
+triggers.ChroniaHelper/CameraTargetPinLerpFadeInTrigger.attributes.description.lerpStart=触发器起始端的 Lerp 数值（0 = 正常镜头，1 = 完全固定到 Pin）。
+triggers.ChroniaHelper/CameraTargetPinLerpFadeInTrigger.attributes.description.lerpEnd=触发器结束端的 Lerp 数值。
+triggers.ChroniaHelper/CameraTargetPinLerpFadeInTrigger.attributes.description.positionMode=玩家在触发器内的位置如何换算为当前的 Lerp 数值。
+triggers.ChroniaHelper/CameraTargetPinLerpFadeInTrigger.attributes.description.stopPinningWhenLeave=为 true 时，离开触发器会清除镜头固定效果；为 false 时，离开后 Pin 标签与 Lerp 数值保持不变。
+triggers.ChroniaHelper/CameraTargetPinLerpFadeInTrigger.attributes.description.adaptive=勾选后，镜头会直接从当前状态渐变到目标状态，而不是先回到正常镜头再开始变化。
+
+# ================= Camera Target Pin Lerp Fade (Time Fade)
+
+triggers.ChroniaHelper/CameraTargetPinLerpFadeTimeTrigger.placements.name.trigger=Camera Target Pin Lerp Fade (Time Fade)
+triggers.ChroniaHelper/CameraTargetPinLerpFadeTimeTrigger.attributes.description.pinTag=要针对的 Camera Target Pin 的标签。
+triggers.ChroniaHelper/CameraTargetPinLerpFadeTimeTrigger.attributes.description.lerpStart=渐变开始端的 Lerp 数值（0 = 正常镜头，1 = 完全固定到 Pin）。
+triggers.ChroniaHelper/CameraTargetPinLerpFadeTimeTrigger.attributes.description.lerpEnd=渐变结束后的 Lerp 数值。
+triggers.ChroniaHelper/CameraTargetPinLerpFadeTimeTrigger.attributes.description.duration=从激活开始到 Lerp 数值到达 Lerp End 所需的时间（秒）。
+triggers.ChroniaHelper/CameraTargetPinLerpFadeTimeTrigger.attributes.description.easing=按时间渐变的缓动曲线。
+triggers.ChroniaHelper/CameraTargetPinLerpFadeTimeTrigger.attributes.description.adaptive=勾选后，镜头会直接从当前状态渐变到目标状态，而不是先回到正常镜头再开始变化。
+
+# ================= Camera Target (Camera Target Pin)
+
+triggers.ChroniaHelper/CameraTargetPinTrigger.placements.name.trigger=Camera Target (Camera Target Pin)
+triggers.ChroniaHelper/CameraTargetPinTrigger.attributes.description.pinTag=要针对的 Camera Target Pin 的标签。
+triggers.ChroniaHelper/CameraTargetPinTrigger.attributes.description.lerp=立即应用的 Lerp 数值（0 = 正常镜头，1 = 完全固定到 Pin）。
+triggers.ChroniaHelper/CameraTargetPinTrigger.attributes.description.adaptive=勾选后，镜头会从当前状态平滑过渡到目标状态，而不是立即设为目标状态。
+
+# ================= Camera Target Pin Timed Fade
+
+triggers.ChroniaHelper/CameraTargetPinTimedFadeTrigger.placements.name.trigger=Camera Target Pin Timed Fade
+triggers.ChroniaHelper/CameraTargetPinTimedFadeTrigger.attributes.description.pinTag=要针对的 Camera Target Pin 的标签。
+triggers.ChroniaHelper/CameraTargetPinTimedFadeTrigger.attributes.description.lerpStart=渐变开始端的 Lerp 数值（0 = 正常镜头，1 = 完全固定到 Pin）。
+triggers.ChroniaHelper/CameraTargetPinTimedFadeTrigger.attributes.description.lerpEnd=渐变结束后的 Lerp 数值。
+triggers.ChroniaHelper/CameraTargetPinTimedFadeTrigger.attributes.description.duration=从激活开始到 Lerp 数值到达 Lerp End 所需的时间（秒）。
+triggers.ChroniaHelper/CameraTargetPinTimedFadeTrigger.attributes.description.easing=镜头目标渐变的缓动曲线。
+triggers.ChroniaHelper/CameraTargetPinTimedFadeTrigger.attributes.description.adaptive=勾选后，镜头会直接从当前状态渐变到目标状态，而不是先回到正常镜头再开始变化。
+
+# ================= Clear Camera Target Pin
+
+triggers.ChroniaHelper/ClearCameraTargetPinTrigger.placements.name.trigger=Clear Camera Target Pin
+triggers.ChroniaHelper/ClearCameraTargetPinTrigger.attributes.description.adaptive=勾选后，镜头会从当前状态平滑过渡回正常镜头，而不是立即取消固定。
+
