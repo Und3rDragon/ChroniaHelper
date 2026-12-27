@@ -51,7 +51,7 @@ public static class CelesteWikiSet
         {
             OnPressed = delegate ()
             {
-                ProcessStartInfo info = new("https://saplonily.top/celeste_wiki/general/wiki/") { UseShellExecute = true };
+                ProcessStartInfo info = new("https://github.com/EverestAPI/Resources/wiki") { UseShellExecute = true };
                 Process.Start(info);
             }
         },
@@ -92,15 +92,6 @@ public static class CelesteWikiSet
             }
         },
 
-        wiki_miao = new TextMenu.Button(Extensions.DialogClean("wiki_miao"))
-        {
-            OnPressed = delegate ()
-            {
-                ProcessStartInfo info = new("https://celestenyaserver.github.io/CelesteMiaoServer.Wiki/#/zh-cn/Celeste/README") { UseShellExecute = true };
-                Process.Start(info);
-            }
-        },
-
         wiki_maddie = new TextMenu.Button(Extensions.DialogClean("wiki_maddie"))
         {
             OnPressed = delegate ()
@@ -135,7 +126,6 @@ public static class CelesteWikiSet
             wiki_fandom,
             wiki_ink,
             wiki_bilibili,
-            wiki_miao,
             wiki_iamdadbod,
             wiki_mapalong,
             wiki_psyZ,
