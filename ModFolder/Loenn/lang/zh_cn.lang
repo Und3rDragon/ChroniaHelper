@@ -1382,6 +1382,11 @@ entities.ChroniaHelper/SetFlagController.attributes.description.valueType=若设
 entities.ChroniaHelper/CameraGrid.placements.name.grid=Camera Grid
 entities.ChroniaHelper/CameraGrid.attributes.description.Introduction=一个没用的小实体，用于标示常见的 320 * 180 相机网格
 
+# ================= Camera Grid 2
+
+entities.ChroniaHelper/CameraGrid2.placements.name.grid=Camera Grid 2
+entities.ChroniaHelper/CameraGrid2.attributes.description.Introduction=一个没用的小实体，用于标示常见的 320 * 180 相机网格，边框以节点为中心
+
 # ================= Screenshake Setting Trigger
 
 triggers.ChroniaHelper/ScreenshakeSettingTrigger.placements.name.normal=Screenshake Setting Trigger
