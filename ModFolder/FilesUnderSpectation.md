@@ -4,10 +4,6 @@
 
 ## WIP（`*.lua.wip`，3 个）
 
-- `Loenn/effects/ModifiedAnimatedParallax.lua.wip`
-- `Loenn/effects/ModifiedStaticParallax.lua.wip`
-- `Loenn/libraries/parallax_preview.lua.wip`
-
 ## Obsoleted（`*.lua.obsoleted`，7 个）
 
 - `Loenn/effects/WindRainFG.lua.obsoleted`
