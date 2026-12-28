@@ -697,7 +697,7 @@ public class SampleDashSwitch : Solid
                 ActivateFlag();
             }
         }
-        if (allRequired && canSwapFlag && direction == DirectionUp)
+        if (direction == DirectionUp)
         {
             return DashCollisionResults.Ignore;
         }
