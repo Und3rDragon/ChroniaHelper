@@ -7,6 +7,9 @@ SampleDashSwitch.depth = 0
 SampleDashSwitch.fieldOrder = {
     "x", "y", "direction", "spriteName", "particleColor1", "particleColor2", "flag", "forceInactiveFlag", "mode", "registerInSaveData", "saveDataOnlyAfterCheckpoint", "canSwapFlag", "inWall", "attached", "persistent"
 }
+SampleDashSwitch.ignoredFieldsMultiple = {
+    "x", "y", "width", "height", "nodes", "direction"
+}
 SampleDashSwitch.fieldInformation = {
     direction = {
         fieldType = "integer",

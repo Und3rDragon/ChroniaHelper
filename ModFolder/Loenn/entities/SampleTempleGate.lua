@@ -8,6 +8,9 @@ SampleTempleGate.depth = -9000
 SampleTempleGate.fieldOrder = {
     "x", "y", "flag", "spriteName", "direction", "attached", "startOpen", "openOnHeartCollection", "silent"
 }
+SampleTempleGate.ignoredFieldsMultiple = {
+    "x", "y", "width", "height", "nodes", "direction"
+}
 SampleTempleGate.ignoredFields = {
     "_name", "_id", "width", "height"
 }
