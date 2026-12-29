@@ -2318,3 +2318,40 @@ triggers.ChroniaHelper/CameraTargetPinTimedFadeTrigger.attributes.description.ad
 triggers.ChroniaHelper/ClearCameraTargetPinTrigger.placements.name.trigger=Clear Camera Target Pin
 triggers.ChroniaHelper/ClearCameraTargetPinTrigger.attributes.description.adaptive=If true, the camera blends smoothly from its current state back to the normal camera instead of clearing the pin immediately.
 
+# ================= Flag Slider/Counter Increment Controller
+
+entities.ChroniaHelper/FlagSliderIncrementController.placements.name.controller=Flag Slider Increment Controller
+entities.ChroniaHelper/FlagCounterIncrementController.placements.name.controller=Flag Counter Increment Controller
+entities.ChroniaHelper/FlagSliderIncrementController.attributes.description.increment=Increasing speed per second
+entities.ChroniaHelper/FlagCounterIncrementController.attributes.description.increment=Increasing speed per second
+
+
+# ================= Sample Temple Gate / Sample Dash Switch
+
+# SampleDashSwitch
+entities.ChroniaHelper/SampleDashSwitch.placements.name.single=Sample Dash Switch (Single)
+entities.ChroniaHelper/SampleDashSwitch.placements.name.allRequired=Sample Dash Switch (All Required)
+entities.ChroniaHelper/SampleDashSwitch.attributes.description.direction=The direction the switch will face.\n0 = Up, 1 = Right, 2 = Down, 3 = Left
+entities.ChroniaHelper/SampleDashSwitch.attributes.description.attached=If true, the switch attaches to the supporting Solid behind it and moves with its\nplatform. Defaults to true.
+entities.ChroniaHelper/SampleDashSwitch.attributes.description.allRequired=Placement mode. false (Single): this switch can change the shared flag alone. true\n(All Required): every All Required switch in the room with the same flag must be\npressed before the shared flag changes.\nSingle switches with the same flag are not required, and can still change the flag\nalone. Group members should use the same Mode and Can Swap Flag; the switch that\ncompletes the group executes its own settings.\nPriority: Can Swap Flag keeps members pressed until the whole group is done, then\ninverts the flag once and resets the whole group. Persistent is per switch; the\nshared flag reverts on death if any pressed member is non-persistent and not\nregistered in save data.\nReset waits until both the pressed and restored colliders are clear of the player;\nfor Direction Up it also waits while the player is in its column above the restored\ncollider.
+entities.ChroniaHelper/SampleDashSwitch.attributes.description.persistent=Keeps this switch itself pressed after death or when re-entering its room. Priority:\nCan Swap Flag forces this off.\nIf the shared flag is already registered in save data, that keeps it active even\nwith Persistent false. In an All Required group, Persistent restores only the\nswitches that have it; the shared flag still reverts on death if any pressed member\nis non-persistent and not registered.
+entities.ChroniaHelper/SampleDashSwitch.attributes.description.spriteName=The SpriteBank entry name in Sprites.xml, without removing any prefix. Defaults to\ndashSwitch_default.
+entities.ChroniaHelper/SampleDashSwitch.attributes.description.flag=The shared Session flag changed by this switch and read by switches or gates with\nthe same flag. Single and All Required with the same flag interact: Single can\nchange it alone; switches with Mode SetTrue/SetFalse and Can Swap Flag disabled also\nauto-press to match the flag.
+entities.ChroniaHelper/SampleDashSwitch.attributes.description.registerInSaveData=Applies only to Mode SetTrue with Can Swap Flag disabled: activation adds the flag\nto ChroniaHelper's saved flags so it stays set across sessions. For All Required,\nthe flag is added only when the whole group completes. Can Swap Flag, SetFalse and\nSetInverted never register.\nUses the composite key {LevelSet}_Ch{chapter}_{flag}; a load hook restores the real\nflag for that chapter. With Save Data Only After Checkpoint true, adding is delayed\nuntil a checkpoint or room exit.
+entities.ChroniaHelper/SampleDashSwitch.attributes.description.saveDataOnlyAfterCheckpoint=Only affects Register In Save Data, which requires Mode SetTrue and Can Swap Flag\ndisabled. If true, registration waits until a checkpoint in the room is reached or\nthe room is left; if false, it registers on activation. No effect for SetFalse,\nSetInverted or Can Swap Flag.
+entities.ChroniaHelper/SampleDashSwitch.attributes.description.canSwapFlag=Highest priority: forces Persistent off, overrides Mode (each activation inverts the\nshared flag), skips SetTrue save registration, and disables auto-press from the flag\nor saved state.\nSingle: springs back once both the pressed and restored colliders are clear of the\nplayer, then can be pressed again. All Required: members stay pressed while the\ngroup is incomplete; when all are pressed, the shared flag inverts once, then the\ngroup resets when both positions are clear. For Direction Up, reset also waits while\nthe player is in its column above the restored collider.
+entities.ChroniaHelper/SampleDashSwitch.attributes.description.particleColor1=Hexadecimal code of the first color of particles emitted when the player dashes into\nthe switch.
+entities.ChroniaHelper/SampleDashSwitch.attributes.description.particleColor2=Hexadecimal code of the second color of particles emitted when the player dashes\ninto the switch.
+entities.ChroniaHelper/SampleDashSwitch.attributes.description.mode=Action on activation: SetTrue sets the flag true; SetFalse sets it false, but is\nskipped if the flag is already registered; SetInverted inverts it. Only SetTrue can\nregister in save data.\nPriority: Can Swap Flag overrides Mode and always inverts; SetInverted skips the\nSetTrue-only save registration; with All Required, the Mode of the switch that\ncompletes the group is used.
+entities.ChroniaHelper/SampleDashSwitch.attributes.description.inWall=If true, moves the switch 4 pixels toward the wall. If Direction is Left or Right,\nprevents the player from standing on it. If Direction is Up or Down, prevents the\nplayer from grabbing it.
+entities.ChroniaHelper/SampleDashSwitch.attributes.description.forceInactiveFlag=While this flag is true, dash or direct-pressure activation of this switch is\nblocked and its sprite animation pauses. Lower priority than the shared flag:\nanother switch, saved state, or SetTrue/SetFalse auto-press can still make this\nswitch press.
+
+# SampleTempleGate
+entities.ChroniaHelper/SampleTempleGate.placements.name.SampleTempleGate=Sample Temple Gate
+entities.ChroniaHelper/SampleTempleGate.attributes.description.direction=The side the gate is attached to.\n0 = Up, 1 = Right, 2 = Down, 3 = Left
+entities.ChroniaHelper/SampleTempleGate.attributes.description.attached=If true, the gate attaches to a Solid on the side selected by Direction and moves\nwith its platform. Defaults to false.
+entities.ChroniaHelper/SampleTempleGate.attributes.description.flag=The flag that needs to be set for the gate to open.
+entities.ChroniaHelper/SampleTempleGate.attributes.description.spriteName=The SpriteBank entry name in Sprites.xml, without removing any prefix. Defaults to\ntemplegate_default.
+entities.ChroniaHelper/SampleTempleGate.attributes.description.openOnHeartCollection=If true, the gate will open when the heart is collected by the player in the current\nsession (regardless of the flag state).
+entities.ChroniaHelper/SampleTempleGate.attributes.description.startOpen=If true, the gate will be open when the player enters the room, and will close when\nthe flag is true.
+entities.ChroniaHelper/SampleTempleGate.attributes.description.silent=If true, the gate will not emit any sound when it opens or closes.

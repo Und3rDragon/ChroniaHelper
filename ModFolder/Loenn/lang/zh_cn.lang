@@ -2312,3 +2312,40 @@ triggers.ChroniaHelper/CameraTargetPinTimedFadeTrigger.attributes.description.ad
 triggers.ChroniaHelper/ClearCameraTargetPinTrigger.placements.name.trigger=Clear Camera Target Pin
 triggers.ChroniaHelper/ClearCameraTargetPinTrigger.attributes.description.adaptive=勾选后，镜头会从当前状态平滑过渡回正常镜头，而不是立即取消固定。
 
+# ================= Flag Slider/Counter Increment Controller
+
+entities.ChroniaHelper/FlagSliderIncrementController.placements.name.controller=Flag Slider Increment Controller
+entities.ChroniaHelper/FlagCounterIncrementController.placements.name.controller=Flag Counter Increment Controller
+entities.ChroniaHelper/FlagSliderIncrementController.attributes.description.increment=每秒增长数值
+entities.ChroniaHelper/FlagCounterIncrementController.attributes.description.increment=每秒增长数值
+
+
+# ================= Sample Temple Gate / Sample Dash Switch
+
+# SampleDashSwitch
+entities.ChroniaHelper/SampleDashSwitch.placements.name.single=Sample Dash Switch (Single)
+entities.ChroniaHelper/SampleDashSwitch.placements.name.allRequired=Sample Dash Switch (All Required)
+entities.ChroniaHelper/SampleDashSwitch.attributes.description.direction=开关面向的方向。\n0 = 上，1 = 右，2 = 下，3 = 左
+entities.ChroniaHelper/SampleDashSwitch.attributes.description.attached=若为 true，吸附到开关背后的支撑 Solid 并随平台移动；默认 true。
+entities.ChroniaHelper/SampleDashSwitch.attributes.description.allRequired=放置模式。false（Single）：该开关可单独改变共享 flag。\ntrue（All Required）：\n当前房间内同 flag 的所有 All Required 开关都按下后，\n才改变共享 flag。\n同 flag 的 Single 不计入该组，仍可单独改变 flag。\n组内成员应使用相同的 Mode 和 Can Swap Flag；\n执行的是完成该组的开关的设置。\n优先级：开启 Can Swap Flag 时，成员保持按下直到整组完成，\n随后共享 flag 反转一次并整组复原。Persistent 按开关记录；\n只要已按下的成员中有非持久且未注册存档的，共享 flag 就会在死亡时回退。\n复原要等按下位置和复原位置都避开玩家；Direction 为 Up 时，\n玩家在按钮所在列上方也会继续等待。
+entities.ChroniaHelper/SampleDashSwitch.attributes.description.persistent=使该开关自身在死亡或重新进入房间后仍保持按下。优先级：\nCan Swap Flag 会强制关闭此项。\n若共享 flag 已注册存档，即使此项为 false，flag 仍保持激活。\nAll Required 组中，此项只恢复开启它的开关；\n只要已按下的成员中有非持久且未注册存档的，共享 flag 仍会在死亡时回退。
+entities.ChroniaHelper/SampleDashSwitch.attributes.description.spriteName=Sprites.xml 中 SpriteBank 的条目名，不去掉前缀；\n默认 dashSwitch_default。
+entities.ChroniaHelper/SampleDashSwitch.attributes.description.flag=该开关修改、同 flag 的开关和门会读取的共享 Session flag。\n同 flag 的 Single 与 All Required 会相互影响：\nSingle 可单独改变 flag；未开启 Can Swap Flag 时，\nMode 为 SetTrue/SetFalse 的同 flag 开关会随它自动按下。
+entities.ChroniaHelper/SampleDashSwitch.attributes.description.registerInSaveData=仅对 Mode 为 SetTrue 且未开启 Can Swap Flag 时生效：\n激活后把 flag 写入 ChroniaHelper 存档 flags，永久保持；\nAll Required 在整组完成时才写入。Can Swap Flag、\nSetFalse、SetInverted 不写入。\n使用合成 key {LevelSet}_Ch{章节}_{flag}，\n加载该章节关卡时由 Hook 还原真实 flag。\n若 Save Data Only After Checkpoint 为 true，\n则延后到检查点或离开房间时写入。
+entities.ChroniaHelper/SampleDashSwitch.attributes.description.saveDataOnlyAfterCheckpoint=只影响 Register In Save Data（需 Mode 为 SetTrue\n且未开启 Can Swap Flag）。为 true 时，\n到当前房间检查点或离开房间后才登记；为 false 时激活就登记。\n对 SetFalse、SetInverted、Can Swap Flag 无效。
+entities.ChroniaHelper/SampleDashSwitch.attributes.description.canSwapFlag=最高优先级：强制关闭 Persistent，\n覆盖 Mode（每次激活都反转共享 flag），跳过 SetTrue 存档登记，\n并禁用根据 flag 或存档自动按下。\nSingle：按下位置和复原位置都避开玩家后弹回，可再次按下。\nAll Required：组未完成时成员保持按下；\n全组按下后共享 flag 反转一次，之后两个位置都避开玩家时整组复原。\nDirection 为 Up 时，玩家在按钮所在列上方也会继续等待。
+entities.ChroniaHelper/SampleDashSwitch.attributes.description.particleColor1=玩家冲刺撞击开关时产生的第一种粒子的十六进制颜色代码。
+entities.ChroniaHelper/SampleDashSwitch.attributes.description.particleColor2=玩家冲刺撞击开关时产生的第二种粒子的十六进制颜色代码。
+entities.ChroniaHelper/SampleDashSwitch.attributes.description.mode=激活时执行的操作：SetTrue 设为 true；\nSetFalse 设为 false（已注册存档时跳过）；\nSetInverted 反转。只有 SetTrue 能登记存档。\n优先级：Can Swap Flag 会覆盖 Mode 并始终反转；\nSetInverted 不触发仅限 SetTrue 的存档登记；\nAll Required 使用完成该组的开关的 Mode。
+entities.ChroniaHelper/SampleDashSwitch.attributes.description.inWall=若为 true，把开关向墙内移动 4 像素。\nDirection 为 Left 或 Right 时，阻止玩家站在开关上；\nDirection 为 Up 或 Down 时，阻止玩家抓住开关。
+entities.ChroniaHelper/SampleDashSwitch.attributes.description.forceInactiveFlag=该 flag 为 true 时，禁止冲刺或直接按下本开关，并暂停其贴图动画。\n优先级低于共享 flag：其他开关、\n存档状态或 SetTrue/SetFalse 的自动按下仍会让它呈现按下。
+
+# SampleTempleGate
+entities.ChroniaHelper/SampleTempleGate.placements.name.SampleTempleGate=Sample Temple Gate
+entities.ChroniaHelper/SampleTempleGate.attributes.description.direction=门所依附的方向。\n0 = 上，1 = 右，2 = 下，3 = 左
+entities.ChroniaHelper/SampleTempleGate.attributes.description.attached=若为 true，吸附到 Direction 所选一侧的 Solid 并随平台移动；\n默认 false。
+entities.ChroniaHelper/SampleTempleGate.attributes.description.flag=需要设置后才能让这扇门打开的 flag。
+entities.ChroniaHelper/SampleTempleGate.attributes.description.spriteName=Sprites.xml 中 SpriteBank 的条目名，不去掉前缀；\n默认 templegate_default。
+entities.ChroniaHelper/SampleTempleGate.attributes.description.openOnHeartCollection=若为 true，玩家在当前 session 收集心后，\n这扇门会打开（无视 flag 状态）。
+entities.ChroniaHelper/SampleTempleGate.attributes.description.startOpen=若为 true，玩家进入房间时这扇门处于打开状态，\n并在 flag 为 true 时关闭。
+entities.ChroniaHelper/SampleTempleGate.attributes.description.silent=若为 true，这扇门打开或关闭时不播放任何音效。
