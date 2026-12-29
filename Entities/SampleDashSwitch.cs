@@ -60,6 +60,8 @@ public class SampleDashSwitch : Solid
 
     private bool canSwapFlag;
 
+    private bool attached;
+
     private string forceInactiveFlag;
 
     public string mode;
@@ -119,7 +121,7 @@ public class SampleDashSwitch : Solid
         allRequired = data.Bool("allRequired");
         entityDataId = data.ID;
         persistent = data.Bool("persistent");
-        spriteName = data.Attr("spriteName");
+        spriteName = data.Attr("spriteName", "dashSwitch_default");
         flag = data.Attr("flag");
         canSwapFlag = data.Bool("canSwapFlag");
         forceInactiveFlag = data.Attr("forceInactiveFlag");
@@ -129,6 +131,7 @@ public class SampleDashSwitch : Solid
         particleColor1 = data.Attr("particleColor1");
         particleColor2 = data.Attr("particleColor2");
         inWall = data.Bool("inWall");
+        attached = data.Bool("attached", true);
         if (string.IsNullOrEmpty(particleColor1))
         {
             particleColor1 = "99e550";
@@ -161,7 +164,7 @@ public class SampleDashSwitch : Solid
         {
             persistent = false;
         }
-        Add(sprite = GFX.SpriteBank.Create("dashSwitch_" + spriteName));
+        Add(sprite = GFX.SpriteBank.Create(spriteName));
         sprite.Play("idle");
         if (direction == DirectionUp || direction == DirectionDown)
         {
@@ -181,7 +184,10 @@ public class SampleDashSwitch : Solid
         switch (direction)
         {
             case DirectionUp:
-                staticMover.SolidChecker = ((Solid s) => CollideCheckOutside(s, Position + Vector2.UnitY * 4f));
+                if (attached)
+                {
+                    staticMover.SolidChecker = ((Solid s) => CollideCheckOutside(s, Position + Vector2.UnitY * 4f));
+                }
                 sprite.Position = new Vector2(8f, 8f);
                 sprite.Rotation = (float)Math.PI / 2f;
                 if (inWall)
@@ -194,7 +200,10 @@ public class SampleDashSwitch : Solid
                 startY = Y;
                 break;
             case DirectionDown:
-                staticMover.SolidChecker = ((Solid s) => CollideCheckOutside(s, Position - Vector2.UnitY * 4f));
+                if (attached)
+                {
+                    staticMover.SolidChecker = ((Solid s) => CollideCheckOutside(s, Position - Vector2.UnitY * 4f));
+                }
                 sprite.Position = new Vector2(8f, inWall ? -4f : 0f);
                 sprite.Rotation = -(float)Math.PI / 2f;
                 if (inWall)
@@ -206,7 +215,10 @@ public class SampleDashSwitch : Solid
                 startY = Y;
                 break;
             case DirectionRight:
-                staticMover.SolidChecker = ((Solid s) => CollideCheckOutside(s, Position + Vector2.UnitX * 2f));
+                if (attached)
+                {
+                    staticMover.SolidChecker = ((Solid s) => CollideCheckOutside(s, Position + Vector2.UnitX * 2f));
+                }
                 sprite.Position = new Vector2(8f, 8f);
                 sprite.Rotation = 0f;
                 if (inWall)
@@ -219,7 +231,10 @@ public class SampleDashSwitch : Solid
                 startX = X;
                 break;
             case DirectionLeft:
-                staticMover.SolidChecker = ((Solid s) => CollideCheckOutside(s, Position - Vector2.UnitX * 2f));
+                if (attached)
+                {
+                    staticMover.SolidChecker = ((Solid s) => CollideCheckOutside(s, Position - Vector2.UnitX * 2f));
+                }
                 sprite.Position = new Vector2(inWall ? -4f : 0f, 8f);
                 sprite.Rotation = (float)Math.PI;
                 if (inWall)
@@ -232,15 +247,18 @@ public class SampleDashSwitch : Solid
                 break;
         }
         OnDashCollide = OnDashed;
-        staticMover.OnAttach = delegate (Platform p)
+        if (attached)
         {
-            Depth = p.Depth + 1;
-        };
-        staticMover.OnEnable = onEnable;
-        staticMover.OnDisable = onDisable;
-        staticMover.OnShake = onShake;
-        staticMover.OnMove = onMove;
-        Add(staticMover);
+            staticMover.OnAttach = delegate (Platform p)
+            {
+                Depth = p.Depth + 1;
+            };
+            staticMover.OnEnable = onEnable;
+            staticMover.OnDisable = onDisable;
+            staticMover.OnShake = onShake;
+            staticMover.OnMove = onMove;
+            Add(staticMover);
+        }
         initialPosition = Position;
     }
 

@@ -41,14 +41,23 @@ public class SampleTempleGate : Solid
 
     private bool silent;
 
+    private bool attached;
+
+    private StaticMover staticMover;
+
+    private Vector2 spriteOffset;
+
+    private global::Celeste.FallingBlock attachedFallingBlock;
+
     public SampleTempleGate(EntityData data, Vector2 offset) : base(data.Position + offset, data.Width, data.Height, true)
     {
         direction = data.Int("direction", DirectionUp);
         flag = data.Attr("flag", "");
         startOpen = data.Bool("startOpen", false);
         openOnHeartCollection = data.Bool("openOnHeartCollection");
-        spriteName = data.Attr("spriteName", "default");
+        spriteName = data.Attr("spriteName", "templegate_default");
         silent = data.Bool("silent", false);
+        attached = data.Bool("attached", false);
         closedHeight = Math.Max(48, Math.Max(data.Width, data.Height));
         int thickness = 8;
         if (horizontal)
@@ -61,7 +70,7 @@ public class SampleTempleGate : Solid
             Collider.Width = thickness;
             Collider.Height = closedHeight;
         }
-        Add(sprite = GFX.SpriteBank.Create("templegate_" + spriteName));
+        Add(sprite = GFX.SpriteBank.Create(spriteName));
         switch (direction)
         {
             case DirectionUp:
@@ -86,6 +95,19 @@ public class SampleTempleGate : Solid
         Add(shaker = new Shaker(on: false));
         Depth = -9000;
         holdingCheckFrom = Position + (horizontal ? new Vector2(closedHeight / 2f, thickness / 2f) : new Vector2(thickness / 2f, closedHeight / 2f));
+        if (attached)
+        {
+            staticMover = new StaticMover
+            {
+                SolidChecker = IsRiding,
+                OnAttach = onAttach,
+                OnEnable = onEnable,
+                OnDisable = onDisable,
+                OnShake = onShake,
+                OnMove = onMove
+            };
+            Add(staticMover);
+        }
     }
 
     public override void Awake(Scene scene)
@@ -211,18 +233,68 @@ public class SampleTempleGate : Solid
                 Close();
             }
         }
+        if (direction == DirectionUp && attachedFallingBlock != null && attachedFallingBlock.HasStartedFalling)
+        {
+            Collidable = false;
+        }
+    }
+
+    private void onAttach(Platform platform)
+    {
+        Depth = platform.Depth + 1;
+        attachedFallingBlock = platform as global::Celeste.FallingBlock;
+    }
+
+    private bool IsRiding(Solid solid)
+    {
+        if (solid == this)
+        {
+            return false;
+        }
+        int x = (int)X;
+        int y = (int)Y;
+        return direction switch
+        {
+            DirectionUp => solid.CollideRect(new Rectangle(x, y - 4, 8, closedHeight)),
+            DirectionRight => solid.CollideRect(new Rectangle(x + 4, y, closedHeight, 8)),
+            DirectionDown => solid.CollideRect(new Rectangle(x, y + 4, 8, closedHeight)),
+            DirectionLeft => solid.CollideRect(new Rectangle(x - 4, y, closedHeight, 8)),
+            _ => false
+        };
+    }
+
+    private void onEnable()
+    {
+        Visible = true;
+        Collidable = !open;
+    }
+
+    private void onDisable()
+    {
+        Collidable = false;
+        Visible = false;
+    }
+
+    private void onShake(Vector2 amount)
+    {
+        spriteOffset += amount;
+    }
+
+    private void onMove(Vector2 amount)
+    {
+        Position += amount;
     }
 
     public override void Render()
     {
         if (horizontal)
         {
-            Vector2 value = new(0f, Math.Sign(shaker.Value.Y));
+            Vector2 value = new Vector2(0f, Math.Sign(shaker.Value.Y)) + spriteOffset;
             sprite.DrawSubrect(Vector2.Zero + value, new Rectangle(0, (int)(sprite.Height - drawHeight), (int)sprite.Width, (int)drawHeight));
         }
         else
         {
-            Vector2 value = new(Math.Sign(shaker.Value.X), 0f);
+            Vector2 value = new Vector2(Math.Sign(shaker.Value.X), 0f) + spriteOffset;
             sprite.DrawSubrect(Vector2.Zero + value, new Rectangle(0, (int)(sprite.Height - drawHeight), (int)sprite.Width, (int)drawHeight));
         }
     }

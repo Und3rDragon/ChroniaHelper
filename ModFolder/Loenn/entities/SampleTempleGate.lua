@@ -6,14 +6,14 @@ local SampleTempleGate = {}
 SampleTempleGate.name = "ChroniaHelper/SampleTempleGate"
 SampleTempleGate.depth = -9000
 SampleTempleGate.fieldOrder = {
-    "x", "y", "flag", "spriteName", "direction", "startOpen", "openOnHeartCollection", "silent"
+    "x", "y", "flag", "spriteName", "direction", "attached", "startOpen", "openOnHeartCollection", "silent"
 }
 SampleTempleGate.ignoredFields = {
     "_name", "_id", "width", "height"
 }
 SampleTempleGate.fieldInformation = {
     spriteName = {
-        options = {"default", "mirror", "theo"}
+        options = {"templegate_default", "templegate_mirror", "templegate_theo"}
     },
     direction = {
         fieldType = "integer",
@@ -34,9 +34,10 @@ SampleTempleGate.placements = {
         height = 48,
         flag = "",
         startOpen = false,
-        spriteName = "default",
+        spriteName = "templegate_default",
         openOnHeartCollection = false,
         direction = 0,
+        attached = false,
         silent = false
     }
 }
@@ -44,10 +45,10 @@ SampleTempleGate.placements = {
 function SampleTempleGate.sprite(room, entity)
     local direction = entity.direction or 0
     local directory = {}
-    directory["default"] = "objects/door/TempleDoor00"
-    directory["mirror"] = "objects/door/TempleDoorB00"
-    directory["theo"] = "objects/door/TempleDoorC00"
-    local texture = directory[entity.spriteName] or directory["mirror"]
+    directory["templegate_default"] = "objects/door/TempleDoor00"
+    directory["templegate_mirror"] = "objects/door/TempleDoorB00"
+    directory["templegate_theo"] = "objects/door/TempleDoorC00"
+    local texture = directory[entity.spriteName] or directory["templegate_mirror"]
 
     local sprite = drawableSprite.fromTexture(texture, entity)
 

@@ -5,7 +5,7 @@ local SampleDashSwitch = {}
 SampleDashSwitch.name = "ChroniaHelper/SampleDashSwitch"
 SampleDashSwitch.depth = 0
 SampleDashSwitch.fieldOrder = {
-    "x", "y", "direction", "spriteName", "particleColor1", "particleColor2", "flag", "forceInactiveFlag", "mode", "registerInSaveData", "saveDataOnlyAfterCheckpoint", "canSwapFlag", "inWall", "persistent"
+    "x", "y", "direction", "spriteName", "particleColor1", "particleColor2", "flag", "forceInactiveFlag", "mode", "registerInSaveData", "saveDataOnlyAfterCheckpoint", "canSwapFlag", "inWall", "attached", "persistent"
 }
 SampleDashSwitch.fieldInformation = {
     direction = {
@@ -19,7 +19,7 @@ SampleDashSwitch.fieldInformation = {
         editable = false
     },
     spriteName = {
-        options = {"default", "mirror"}
+        options = {"dashSwitch_default", "dashSwitch_mirror"}
     },
     mode = {
         options = {"SetTrue", "SetFalse", "SetInverted"},
@@ -39,7 +39,7 @@ SampleDashSwitch.placements = {
             allRequired = false,
             direction = 0,
             persistent = false,
-            spriteName = "default",
+            spriteName = "dashSwitch_default",
             flag = "",
             registerInSaveData = false,
             saveDataOnlyAfterCheckpoint = false,
@@ -48,6 +48,7 @@ SampleDashSwitch.placements = {
             particleColor2 = "D9FFB5",
             mode = "SetTrue",
             inWall = false,
+            attached = true,
             forceInactiveFlag = ""
         }
     },
@@ -57,7 +58,7 @@ SampleDashSwitch.placements = {
             allRequired = true,
             direction = 0,
             persistent = false,
-            spriteName = "default",
+            spriteName = "dashSwitch_default",
             flag = "",
             registerInSaveData = false,
             saveDataOnlyAfterCheckpoint = false,
@@ -66,6 +67,7 @@ SampleDashSwitch.placements = {
             particleColor2 = "D9FFB5",
             mode = "SetTrue",
             inWall = false,
+            attached = true,
             forceInactiveFlag = ""
         }
     }
@@ -73,9 +75,9 @@ SampleDashSwitch.placements = {
 
 function SampleDashSwitch.sprite(room, entity)
     local sprites = {}
-    sprites["default"] = "objects/temple/dashButton00"
-    sprites["mirror"] = "objects/temple/dashButtonMirror00"
-    local texture = sprites[entity.spriteName] or sprites["mirror"]
+    sprites["dashSwitch_default"] = "objects/temple/dashButton00"
+    sprites["dashSwitch_mirror"] = "objects/temple/dashButtonMirror00"
+    local texture = sprites[entity.spriteName] or sprites["dashSwitch_mirror"]
     local sprite = drawableSprite.fromTexture(texture, entity)
     local direction = entity.direction or 0
     local inWall = entity.inWall or false
