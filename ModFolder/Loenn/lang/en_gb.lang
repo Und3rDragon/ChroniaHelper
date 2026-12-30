@@ -2309,3 +2309,31 @@ entities.ChroniaHelper/SampleTempleGate.attributes.description.spriteName=The Sp
 entities.ChroniaHelper/SampleTempleGate.attributes.description.openOnHeartCollection=If true, the gate will open when the heart is collected by the player in the current\nsession (regardless of the flag state).
 entities.ChroniaHelper/SampleTempleGate.attributes.description.startOpen=If true, the gate will be open when the player enters the room, and will close when\nthe flag is true.
 entities.ChroniaHelper/SampleTempleGate.attributes.description.silent=If true, the gate will not emit any sound when it opens or closes.
+
+# ================= Refill Instant
+
+entities.ChroniaHelper/RefillInstant.placements.name.default=Refill (Instant)
+entities.ChroniaHelper/RefillInstant.attributes.description.freeze=The number of freeze frames
+entities.ChroniaHelper/RefillInstant.attributes.description.fewerMode=When the player's certain value is less than the "fewer" parameter, the player can interact with this entity; otherwise, they cannot.
+entities.ChroniaHelper/RefillInstant.attributes.description.resetMode=The effect of this entity when the player interacts
+entities.ChroniaHelper/RefillInstant.attributes.description.fewerDashes=The dash threshold used by the "fewer" condition. Negative values use the target dash value: 2 when "reset dashes" is 2, otherwise the player's MaxDashes.
+entities.ChroniaHelper/RefillInstant.attributes.description.resetDashes=The dash value restored by this refill. Setting it to 2 enables two-dash mode, which also selects the two-dash appearance, sound and default particle colors. Negative values use the player's MaxDashes.
+entities.ChroniaHelper/RefillInstant.attributes.description.fewerStamina=The stamina threshold used by the "fewer" condition. Negative values use 20.
+entities.ChroniaHelper/RefillInstant.attributes.description.resetStamina=The stamina value restored by this refill. Negative values use 110.
+entities.ChroniaHelper/RefillInstant.attributes.description.changePlayerMax=Whether the reset values are also written to the player's maximum dashes and maximum stamina.
+entities.ChroniaHelper/RefillInstant.attributes.description.sprite=The XML sprite tag in Sprites.xml. Leave blank to use the built-in tag; when "reset dashes" is 2, the built-in two-dash tag is used. The XML entry must provide the "idle" and "flash" animations.
+entities.ChroniaHelper/RefillInstant.attributes.description.spriteColor=The color applied to the idle sprite.
+entities.ChroniaHelper/RefillInstant.attributes.description.touchSound=The sound played on collection. Leave blank for the vanilla diamond touch sound.
+entities.ChroniaHelper/RefillInstant.attributes.description.outlineColor=The color of the sprite outline.
+entities.ChroniaHelper/RefillInstant.attributes.description.outlineWidth=The width of the sprite outline.
+entities.ChroniaHelper/RefillInstant.attributes.description.bloomAlpha=The alpha multiplier used by the bloom point.
+entities.ChroniaHelper/RefillInstant.attributes.description.bloomRadius=The radius of the bloom point.
+entities.ChroniaHelper/RefillInstant.attributes.description.particleShatterColor1=The primary shatter particle color. Leave blank for the default color.
+entities.ChroniaHelper/RefillInstant.attributes.description.particleShatterColor2=The secondary shatter particle color. Leave blank for the default color.
+entities.ChroniaHelper/RefillInstant.attributes.description.particleGlowColor1=The primary glow and regeneration particle color. Leave blank for the default color.
+entities.ChroniaHelper/RefillInstant.attributes.description.particleGlowColor2=The secondary glow and regeneration particle color. Leave blank for the default color.
+entities.ChroniaHelper/RefillInstant.attributes.description.waveFrequency=The frequency of the hovering or circular wave.
+entities.ChroniaHelper/RefillInstant.attributes.description.waveRadius=The amplitude of the hovering or circular wave.
+entities.ChroniaHelper/RefillInstant.attributes.description.waveMode=The direction or shape of the hovering wave.
+entities.ChroniaHelper/RefillInstant.attributes.description.flagOnCollected=The session flag set after a successful refill.
+entities.ChroniaHelper/RefillInstant.attributes.description.moreCustomOptions=Whether to show this entity's customization fields in Loenn.
