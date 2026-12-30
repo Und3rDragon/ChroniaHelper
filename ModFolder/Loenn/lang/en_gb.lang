@@ -1746,16 +1746,25 @@ entities.ChroniaHelper/SampleJumpThroughLeft.attributes.description.createDebris
 entities.ChroniaHelper/SampleJumpThroughLeft.attributes.description.destroyAttached=Whether the entities attached to the board are destroyed\nwhen the board crumbles
 entities.ChroniaHelper/SampleJumpThroughLeft.attributes.description.crumbleSfx=The sound effect played when the board crumbles
 
+# ========================== Flag Modifier
+
+entities.ChroniaHelper/FlagModifier.placements.name.modifier=Modifier (Flag Modifier)
+entities.ChroniaHelper/FlagModifier.attributes.description.flag=The session flag this entity operates
+entities.ChroniaHelper/FlagModifier.attributes.description.mode=How the interaction changes the flag.\nEnable sets it on, Disable sets it off, Swap toggles it
+entities.ChroniaHelper/FlagModifier.attributes.description.range=The width of the interaction area in pixels.\nThe area spans from (-range / 2, -4) to (range / 2, 0). Default is 32
+entities.ChroniaHelper/FlagModifier.attributes.description.titleDialog=Optional dialog title shown above the flag state.\nWhen empty, the flag name is shown instead
+entities.ChroniaHelper/FlagModifier.attributes.description.offsetY=The distance above the entity where the flag state is displayed,\nnegative values go upwards. Default is -24
+
 # ========================== Counter Modifier
 
-entities.ChroniaHelper/CounterModifier.placements.name.modifier=Counter Modifier
+entities.ChroniaHelper/CounterModifier.placements.name.modifier=Modifier (Counter Modifier)
 entities.ChroniaHelper/CounterModifier.attributes.description.targetName=The name of the session counter this entity reads from and writes to\nDefault is "targetCounter"
 entities.ChroniaHelper/CounterModifier.attributes.description.offsetY=The distance above the entity where the counter value is displayed,\nnegative values go upwards. Default is -24
 entities.ChroniaHelper/CounterModifier.attributes.description.step=How much the counter changes for each press of left or right,\nleft subtracts and right adds. Default is 1
 
 # ========================== Slider Modifier
 
-entities.ChroniaHelper/SliderModifier.placements.name.modifier=Slider Modifier
+entities.ChroniaHelper/SliderModifier.placements.name.modifier=Modifier (Slider Modifier)
 entities.ChroniaHelper/SliderModifier.attributes.description.targetName=The name of the session counter this entity reads from and writes to\nDefault is "targetCounter"
 entities.ChroniaHelper/SliderModifier.attributes.description.offsetY=The distance above the entity where the counter value is displayed,\nnegative values go upwards. Default is -24
 entities.ChroniaHelper/SliderModifier.attributes.description.step=How much the counter changes for each press of left or right,\nleft subtracts and right adds. Default is 1
@@ -2271,7 +2280,8 @@ entities.ChroniaHelper/FlagCounterIncrementController.attributes.description.inc
 
 # ================= Sample Temple Gate / Sample Dash Switch
 
-# SampleDashSwitch
+# ================= Sample Dash Switch
+
 entities.ChroniaHelper/SampleDashSwitch.placements.name.single=Sample Dash Switch (Single)
 entities.ChroniaHelper/SampleDashSwitch.placements.name.allRequired=Sample Dash Switch (All Required)
 entities.ChroniaHelper/SampleDashSwitch.attributes.description.direction=The direction the switch will face.\n0 = Up, 1 = Right, 2 = Down, 3 = Left
@@ -2289,7 +2299,8 @@ entities.ChroniaHelper/SampleDashSwitch.attributes.description.mode=Action on ac
 entities.ChroniaHelper/SampleDashSwitch.attributes.description.inWall=If true, moves the switch 4 pixels toward the wall. If Direction is Left or Right,\nprevents the player from standing on it. If Direction is Up or Down, prevents the\nplayer from grabbing it.
 entities.ChroniaHelper/SampleDashSwitch.attributes.description.forceInactiveFlag=While this flag is true, dash or direct-pressure activation of this switch is\nblocked and its sprite animation pauses. Lower priority than the shared flag:\nanother switch, saved state, or SetTrue/SetFalse auto-press can still make this\nswitch press.
 
-# SampleTempleGate
+# ================= Sample Temple Gate
+
 entities.ChroniaHelper/SampleTempleGate.placements.name.SampleTempleGate=Sample Temple Gate
 entities.ChroniaHelper/SampleTempleGate.attributes.description.direction=The side the gate is attached to.\n0 = Up, 1 = Right, 2 = Down, 3 = Left
 entities.ChroniaHelper/SampleTempleGate.attributes.description.attached=If true, the gate attaches to a Solid on the side selected by Direction and moves\nwith its platform. Defaults to false.

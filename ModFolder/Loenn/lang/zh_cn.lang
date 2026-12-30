@@ -1740,16 +1740,25 @@ entities.ChroniaHelper/SampleJumpThroughLeft.attributes.description.createDebris
 entities.ChroniaHelper/SampleJumpThroughLeft.attributes.description.destroyAttached=板子碎裂时是否一并销毁吸附在其上的实体
 entities.ChroniaHelper/SampleJumpThroughLeft.attributes.description.crumbleSfx=板子碎裂时播放的音效
 
+# ========================== Flag Modifier
+
+entities.ChroniaHelper/FlagModifier.placements.name.modifier=Modifier (Flag Modifier)
+entities.ChroniaHelper/FlagModifier.attributes.description.flag=该实体读写所用的 flag 名称
+entities.ChroniaHelper/FlagModifier.attributes.description.mode=flag的切换模式，"Enable"是激活，"Disable"是关闭\n"Swap"是切换
+entities.ChroniaHelper/FlagModifier.attributes.description.range=可操作区判定宽度
+entities.ChroniaHelper/FlagModifier.attributes.description.titleDialog=如果留空，则显示flag名称，如果填写了对话ID，则显示对应文本
+entities.ChroniaHelper/FlagModifier.attributes.description.offsetY=文本Y轴偏移量
+
 # ========================== Counter Modifier
 
-entities.ChroniaHelper/CounterModifier.placements.name.modifier=Counter Modifier
+entities.ChroniaHelper/CounterModifier.placements.name.modifier=Modifier (Counter Modifier)
 entities.ChroniaHelper/CounterModifier.attributes.description.targetName=该实体读写所用的 session counter 名称\n默认为 "targetCounter"
 entities.ChroniaHelper/CounterModifier.attributes.description.offsetY=counter 数值显示在实体上方多远处，\n负值表示向上。默认为 -24
 entities.ChroniaHelper/CounterModifier.attributes.description.step=每次按左或右时 counter 的变化量，\n按左为减、按右为加。默认为 1
 
 # ========================== Slider Modifier
 
-entities.ChroniaHelper/SliderModifier.placements.name.modifier=Slider Modifier
+entities.ChroniaHelper/SliderModifier.placements.name.modifier=Modifier (Slider Modifier)
 entities.ChroniaHelper/SliderModifier.attributes.description.targetName=该实体读写所用的 session counter 名称\n默认为 "targetCounter"
 entities.ChroniaHelper/SliderModifier.attributes.description.offsetY=counter 数值显示在实体上方多远处，\n负值表示向上。默认为 -24
 entities.ChroniaHelper/SliderModifier.attributes.description.step=每次按左或右时 counter 的变化量，\n按左为减、按右为加。默认为 1
@@ -2265,7 +2274,8 @@ entities.ChroniaHelper/FlagCounterIncrementController.attributes.description.inc
 
 # ================= Sample Temple Gate / Sample Dash Switch
 
-# SampleDashSwitch
+# ================= Sample Dash Switch
+
 entities.ChroniaHelper/SampleDashSwitch.placements.name.single=Sample Dash Switch (Single)
 entities.ChroniaHelper/SampleDashSwitch.placements.name.allRequired=Sample Dash Switch (All Required)
 entities.ChroniaHelper/SampleDashSwitch.attributes.description.direction=开关面向的方向。\n0 = 上，1 = 右，2 = 下，3 = 左
@@ -2283,7 +2293,8 @@ entities.ChroniaHelper/SampleDashSwitch.attributes.description.mode=激活时执
 entities.ChroniaHelper/SampleDashSwitch.attributes.description.inWall=若为 true，把开关向墙内移动 4 像素。\nDirection 为 Left 或 Right 时，阻止玩家站在开关上；\nDirection 为 Up 或 Down 时，阻止玩家抓住开关。
 entities.ChroniaHelper/SampleDashSwitch.attributes.description.forceInactiveFlag=该 flag 为 true 时，禁止冲刺或直接按下本开关，并暂停其贴图动画。\n优先级低于共享 flag：其他开关、\n存档状态或 SetTrue/SetFalse 的自动按下仍会让它呈现按下。
 
-# SampleTempleGate
+# ================= Sample Temple Gate
+
 entities.ChroniaHelper/SampleTempleGate.placements.name.SampleTempleGate=Sample Temple Gate
 entities.ChroniaHelper/SampleTempleGate.attributes.description.direction=门所依附的方向。\n0 = 上，1 = 右，2 = 下，3 = 左
 entities.ChroniaHelper/SampleTempleGate.attributes.description.attached=若为 true，吸附到 Direction 所选一侧的 Solid 并随平台移动；\n默认 false。
