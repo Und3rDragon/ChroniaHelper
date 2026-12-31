@@ -282,6 +282,16 @@ public class OutlinerRectangle : BaseEntity
         return image;
     }
 
+    public override void Added(Scene scene)
+    {
+        base.Added(scene);
+
+        if (detectedFlag.HasValidContent())
+        {
+            detectedFlag.SetFlag(false);
+        }
+    }
+
     private bool detected = false, _detected = false;
     public override void Update()
     {

@@ -508,7 +508,7 @@ public class CustomBooster : Booster
 
             myBooster.PlayerReleased();
 
-            if (myBooster.rememberSpeed)
+            if (myBooster.rememberSpeed && player.CurrentBooster == null)
             {
                 player.Speed = dir * myBooster.recordedSpeed.Length() * myBooster.outSpeed.Value.GetAbs();
             }

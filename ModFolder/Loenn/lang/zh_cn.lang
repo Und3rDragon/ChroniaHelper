@@ -371,8 +371,6 @@ entities.ChroniaHelper/FlagTouchSwitch.attributes.description.playerCanActivate=
 entities.ChroniaHelper/FlagTouchSwitch.attributes.description.hitSound=玩家碰到开关时播放的音效。
 entities.ChroniaHelper/FlagTouchSwitch.attributes.description.completeSoundFromSwitch=组内全部完成时，由最后收集到的那个开关发出的音效。
 entities.ChroniaHelper/FlagTouchSwitch.attributes.description.completeSoundFromScene=组内全部完成时发出的全局音效。与 "Complete Sound (Switch)" 不同，该音效不是由某个具体开关发出的。
-entities.ChroniaHelper/FlagTouchSwitch.attributes.name.completeSoundFromSwitch=Complete Sound (Switch)
-entities.ChroniaHelper/FlagTouchSwitch.attributes.name.completeSoundFromScene=Complete Sound (Global)
 entities.ChroniaHelper/FlagTouchSwitch.attributes.description.hideIfFlag=若在此指定一个 session flag，开启它会让该触摸开关消失，并让房间内其它触摸开关在判定组内完成时忽略它。
 
 # ================= Moving Flag Touch Switch
@@ -854,11 +852,8 @@ entities.ChroniaHelper/DashGateBlock.attributes.description.moveSound=门开始�
 entities.ChroniaHelper/DashGateBlock.attributes.description.finishedSound=门移动完成时播放的音效。
 entities.ChroniaHelper/DashGateBlock.attributes.description.smoke=方块到达最终位置时是否冒烟。
 entities.ChroniaHelper/DashGateBlock.attributes.description.allowWavedash=是否可以站在方块顶部 wavedash。
-entities.ChroniaHelper/DashGateBlock.attributes.name.dashCornerCorrection=Easier Wallbounce
 entities.ChroniaHelper/DashGateBlock.attributes.description.dashCornerCorrection=让方块上的墙角反弹（wallbounce）更宽容（允许从底部冲刺时最多水平深入方块 4 像素）。
-entities.ChroniaHelper/DashGateBlock.attributes.name.axes=Dashable Axes
 entities.ChroniaHelper/DashGateBlock.attributes.description.axes=决定可从方块的哪些侧面冲刺进入。
-entities.ChroniaHelper/DashGateBlock.attributes.name.linkTag=Flag On Activate
 entities.ChroniaHelper/DashGateBlock.attributes.description.linkTag=方块激活时可选择性开启的 session flag。
 
 # ================= Touch gate block
@@ -881,9 +876,7 @@ entities.ChroniaHelper/TouchGateBlock.attributes.description.moveSound=门开始
 entities.ChroniaHelper/TouchGateBlock.attributes.description.finishedSound=门移动完成时播放的音效。
 entities.ChroniaHelper/TouchGateBlock.attributes.description.smoke=方块到达最终位置时是否冒烟。
 entities.ChroniaHelper/TouchGateBlock.attributes.description.moveOnGrab=玩家攀爬方块侧面时是否应激活该方块。
-entities.ChroniaHelper/TouchGateBlock.attributes.name.moveOnStaticMover=Static Mover Activated
 entities.ChroniaHelper/TouchGateBlock.attributes.description.moveOnStaticMover=该方块是否可被附着在其上的静态移动物（如弹簧）激活。
-entities.ChroniaHelper/TouchGateBlock.attributes.name.linkTag=Flag On Activate
 entities.ChroniaHelper/TouchGateBlock.attributes.description.linkTag=方块激活时可选择性开启的 session flag。
 
 # ================= Zip Booster
@@ -1702,113 +1695,72 @@ entities.ChroniaHelper/SampleJumpThroughRight.placements.name.right=Sample Jump 
 entities.ChroniaHelper/SampleJumpThroughDown.placements.name.down=Sample Jump Through (Down)
 entities.ChroniaHelper/SampleJumpThroughLeft.placements.name.left=Sample Jump Through (Left)
 
-entities.ChroniaHelper/SampleJumpThroughUp.attributes.name.texture=Texture
 entities.ChroniaHelper/SampleJumpThroughUp.attributes.description.texture=板子的贴图，相对于 \"Gameplay/objects/jumpthru/\"\n可从 atlas 中浏览并选择\n留空则使用当前区域的 jump through 贴图
-entities.ChroniaHelper/SampleJumpThroughUp.attributes.name.surfaceIndex=Surface Index
 entities.ChroniaHelper/SampleJumpThroughUp.attributes.description.surfaceIndex=与板子交互时使用的音效索引\n-1 表示使用当前区域的音效
-entities.ChroniaHelper/SampleJumpThroughUp.attributes.name.animationDelay=Animation Delay
 entities.ChroniaHelper/SampleJumpThroughUp.attributes.description.animationDelay=板子动画的播放速度\n-1 表示不播放动画
-entities.ChroniaHelper/SampleJumpThroughUp.attributes.name.attached=Attached
 entities.ChroniaHelper/SampleJumpThroughUp.attributes.description.attached=开启后，板子会粘住所接触的实体块\n并随之移动
-entities.ChroniaHelper/SampleJumpThroughUp.attributes.name.crumbleDelay=Crumble Delay
 entities.ChroniaHelper/SampleJumpThroughUp.attributes.description.crumbleDelay=玩家接触板子后，板子碎裂前的等待时间（秒）\n-1 表示不会碎裂
-entities.ChroniaHelper/SampleJumpThroughUp.attributes.name.createDebris=Create Debris
 entities.ChroniaHelper/SampleJumpThroughUp.attributes.description.createDebris=板子碎裂时是否生成碎屑
-entities.ChroniaHelper/SampleJumpThroughUp.attributes.name.destroyAttached=Destroy Attached
 entities.ChroniaHelper/SampleJumpThroughUp.attributes.description.destroyAttached=板子碎裂时是否一并销毁吸附在其上的实体
-entities.ChroniaHelper/SampleJumpThroughUp.attributes.name.crumbleSfx=Crumble SFX
 entities.ChroniaHelper/SampleJumpThroughUp.attributes.description.crumbleSfx=板子碎裂时播放的音效
-entities.ChroniaHelper/SampleJumpThroughRight.attributes.name.texture=Texture
 entities.ChroniaHelper/SampleJumpThroughRight.attributes.description.texture=板子的贴图，相对于 \"Gameplay/objects/jumpthru/\"\n可从 atlas 中浏览并选择\n留空则使用当前区域的 jump through 贴图
-entities.ChroniaHelper/SampleJumpThroughRight.attributes.name.surfaceIndex=Surface Index
 entities.ChroniaHelper/SampleJumpThroughRight.attributes.description.surfaceIndex=与板子交互时使用的音效索引\n-1 表示使用当前区域的音效
-entities.ChroniaHelper/SampleJumpThroughRight.attributes.name.animationDelay=Animation Delay
 entities.ChroniaHelper/SampleJumpThroughRight.attributes.description.animationDelay=板子动画的播放速度\n-1 表示不播放动画
-entities.ChroniaHelper/SampleJumpThroughRight.attributes.name.allowClimbing=Allow Climbing
 entities.ChroniaHelper/SampleJumpThroughRight.attributes.description.allowClimbing=开启后，玩家可以在板子表面攀爬
-entities.ChroniaHelper/SampleJumpThroughRight.attributes.name.allowWallJumping=Allow Wall Jumping
 entities.ChroniaHelper/SampleJumpThroughRight.attributes.description.allowWallJumping=开启后，玩家可以从板子表面蹬墙跳
-entities.ChroniaHelper/SampleJumpThroughRight.attributes.name.letSeekersThrough=Let Seekers Through
 entities.ChroniaHelper/SampleJumpThroughRight.attributes.description.letSeekersThrough=开启后，seeker 会忽略该板子
-entities.ChroniaHelper/SampleJumpThroughRight.attributes.name.cornerCorrect=Corner Correct
 entities.ChroniaHelper/SampleJumpThroughRight.attributes.description.cornerCorrect=开启后，玩家冲刺撞到板子边缘时\n会被轻微推到板子表面
-entities.ChroniaHelper/SampleJumpThroughRight.attributes.name.pushPlayer=推挤玩家
 entities.ChroniaHelper/SampleJumpThroughRight.attributes.description.pushPlayer=开启后，接触板子的玩家会被吸附到板面\n可用于增大上冲、蹭墙时的左右位置容错
-entities.ChroniaHelper/SampleJumpThroughRight.attributes.name.attached=Attached
 entities.ChroniaHelper/SampleJumpThroughRight.attributes.description.attached=开启后，板子会粘住所接触的实体块\n并随之移动
-entities.ChroniaHelper/SampleJumpThroughRight.attributes.name.crumbleDelay=Crumble Delay
 entities.ChroniaHelper/SampleJumpThroughRight.attributes.description.crumbleDelay=玩家接触板子后，板子碎裂前的等待时间（秒）\n-1 表示不会碎裂
-entities.ChroniaHelper/SampleJumpThroughRight.attributes.name.createDebris=Create Debris
 entities.ChroniaHelper/SampleJumpThroughRight.attributes.description.createDebris=板子碎裂时是否生成碎屑
-entities.ChroniaHelper/SampleJumpThroughRight.attributes.name.destroyAttached=Destroy Attached
 entities.ChroniaHelper/SampleJumpThroughRight.attributes.description.destroyAttached=板子碎裂时是否一并销毁吸附在其上的实体
-entities.ChroniaHelper/SampleJumpThroughRight.attributes.name.crumbleSfx=Crumble SFX
 entities.ChroniaHelper/SampleJumpThroughRight.attributes.description.crumbleSfx=板子碎裂时播放的音效
-entities.ChroniaHelper/SampleJumpThroughDown.attributes.name.texture=Texture
 entities.ChroniaHelper/SampleJumpThroughDown.attributes.description.texture=板子的贴图，相对于 \"Gameplay/objects/jumpthru/\"\n可从 atlas 中浏览并选择\n留空则使用当前区域的 jump through 贴图
-entities.ChroniaHelper/SampleJumpThroughDown.attributes.name.surfaceIndex=Surface Index
 entities.ChroniaHelper/SampleJumpThroughDown.attributes.description.surfaceIndex=与板子交互时使用的音效索引\n-1 表示使用当前区域的音效
-entities.ChroniaHelper/SampleJumpThroughDown.attributes.name.animationDelay=Animation Delay
 entities.ChroniaHelper/SampleJumpThroughDown.attributes.description.animationDelay=板子动画的播放速度\n-1 表示不播放动画
-entities.ChroniaHelper/SampleJumpThroughDown.attributes.name.squishPlayer=Squish Player
 entities.ChroniaHelper/SampleJumpThroughDown.attributes.description.squishPlayer=开启后，当附着的板子压向玩家\n且无法被推开时，玩家会被压扁
-entities.ChroniaHelper/SampleJumpThroughDown.attributes.name.pushPlayer=Push Player
 entities.ChroniaHelper/SampleJumpThroughDown.attributes.description.pushPlayer=开启后，玩家顶着板子时\n会沿被阻挡的方向被推开
-entities.ChroniaHelper/SampleJumpThroughDown.attributes.name.attached=Attached
 entities.ChroniaHelper/SampleJumpThroughDown.attributes.description.attached=开启后，板子会粘住所接触的实体块\n并随之移动
-entities.ChroniaHelper/SampleJumpThroughDown.attributes.name.crumbleDelay=Crumble Delay
 entities.ChroniaHelper/SampleJumpThroughDown.attributes.description.crumbleDelay=玩家接触板子后，板子碎裂前的等待时间（秒）\n-1 表示不会碎裂
-entities.ChroniaHelper/SampleJumpThroughDown.attributes.name.createDebris=Create Debris
 entities.ChroniaHelper/SampleJumpThroughDown.attributes.description.createDebris=板子碎裂时是否生成碎屑
-entities.ChroniaHelper/SampleJumpThroughDown.attributes.name.destroyAttached=Destroy Attached
 entities.ChroniaHelper/SampleJumpThroughDown.attributes.description.destroyAttached=板子碎裂时是否一并销毁吸附在其上的实体
-entities.ChroniaHelper/SampleJumpThroughDown.attributes.name.crumbleSfx=Crumble SFX
 entities.ChroniaHelper/SampleJumpThroughDown.attributes.description.crumbleSfx=板子碎裂时播放的音效
-entities.ChroniaHelper/SampleJumpThroughLeft.attributes.name.texture=Texture
 entities.ChroniaHelper/SampleJumpThroughLeft.attributes.description.texture=板子的贴图，相对于 \"Gameplay/objects/jumpthru/\"\n可从 atlas 中浏览并选择\n留空则使用当前区域的 jump through 贴图
-entities.ChroniaHelper/SampleJumpThroughLeft.attributes.name.surfaceIndex=Surface Index
 entities.ChroniaHelper/SampleJumpThroughLeft.attributes.description.surfaceIndex=与板子交互时使用的音效索引\n-1 表示使用当前区域的音效
-entities.ChroniaHelper/SampleJumpThroughLeft.attributes.name.animationDelay=Animation Delay
 entities.ChroniaHelper/SampleJumpThroughLeft.attributes.description.animationDelay=板子动画的播放速度\n-1 表示不播放动画
-entities.ChroniaHelper/SampleJumpThroughLeft.attributes.name.allowClimbing=Allow Climbing
 entities.ChroniaHelper/SampleJumpThroughLeft.attributes.description.allowClimbing=开启后，玩家可以在板子表面攀爬
-entities.ChroniaHelper/SampleJumpThroughLeft.attributes.name.allowWallJumping=Allow Wall Jumping
 entities.ChroniaHelper/SampleJumpThroughLeft.attributes.description.allowWallJumping=开启后，玩家可以从板子表面蹬墙跳
-entities.ChroniaHelper/SampleJumpThroughLeft.attributes.name.letSeekersThrough=Let Seekers Through
 entities.ChroniaHelper/SampleJumpThroughLeft.attributes.description.letSeekersThrough=开启后，seeker 会忽略该板子
-entities.ChroniaHelper/SampleJumpThroughLeft.attributes.name.cornerCorrect=Corner Correct
 entities.ChroniaHelper/SampleJumpThroughLeft.attributes.description.cornerCorrect=开启后，玩家冲刺撞到板子边缘时\n会被轻微推到板子表面
-entities.ChroniaHelper/SampleJumpThroughLeft.attributes.name.pushPlayer=推挤玩家
 entities.ChroniaHelper/SampleJumpThroughLeft.attributes.description.pushPlayer=开启后，接触板子的玩家会被吸附到板面\n可用于增大上冲、蹭墙时的左右位置容错
-entities.ChroniaHelper/SampleJumpThroughLeft.attributes.name.attached=Attached
 entities.ChroniaHelper/SampleJumpThroughLeft.attributes.description.attached=开启后，板子会粘住所接触的实体块\n并随之移动
-entities.ChroniaHelper/SampleJumpThroughLeft.attributes.name.crumbleDelay=Crumble Delay
 entities.ChroniaHelper/SampleJumpThroughLeft.attributes.description.crumbleDelay=玩家接触板子后，板子碎裂前的等待时间（秒）\n-1 表示不会碎裂
-entities.ChroniaHelper/SampleJumpThroughLeft.attributes.name.createDebris=Create Debris
 entities.ChroniaHelper/SampleJumpThroughLeft.attributes.description.createDebris=板子碎裂时是否生成碎屑
-entities.ChroniaHelper/SampleJumpThroughLeft.attributes.name.destroyAttached=Destroy Attached
 entities.ChroniaHelper/SampleJumpThroughLeft.attributes.description.destroyAttached=板子碎裂时是否一并销毁吸附在其上的实体
-entities.ChroniaHelper/SampleJumpThroughLeft.attributes.name.crumbleSfx=Crumble SFX
 entities.ChroniaHelper/SampleJumpThroughLeft.attributes.description.crumbleSfx=板子碎裂时播放的音效
+
+# ========================== Flag Modifier
+
+entities.ChroniaHelper/FlagModifier.placements.name.modifier=Modifier (Flag Modifier)
+entities.ChroniaHelper/FlagModifier.attributes.description.flag=该实体读写所用的 flag 名称
+entities.ChroniaHelper/FlagModifier.attributes.description.mode=flag的切换模式，"Enable"是激活，"Disable"是关闭\n"Swap"是切换
+entities.ChroniaHelper/FlagModifier.attributes.description.range=可操作区判定宽度
+entities.ChroniaHelper/FlagModifier.attributes.description.titleDialog=如果留空，则显示flag名称，如果填写了对话ID，则显示对应文本
+entities.ChroniaHelper/FlagModifier.attributes.description.offsetY=文本Y轴偏移量
 
 # ========================== Counter Modifier
 
-entities.ChroniaHelper/CounterModifier.placements.name.modifier=Counter Modifier
-entities.ChroniaHelper/CounterModifier.attributes.name.targetName=Target Name
+entities.ChroniaHelper/CounterModifier.placements.name.modifier=Modifier (Counter Modifier)
 entities.ChroniaHelper/CounterModifier.attributes.description.targetName=该实体读写所用的 session counter 名称\n默认为 "targetCounter"
-entities.ChroniaHelper/CounterModifier.attributes.name.offsetY=Offset Y
 entities.ChroniaHelper/CounterModifier.attributes.description.offsetY=counter 数值显示在实体上方多远处，\n负值表示向上。默认为 -24
-entities.ChroniaHelper/CounterModifier.attributes.name.step=Step of the changes
 entities.ChroniaHelper/CounterModifier.attributes.description.step=每次按左或右时 counter 的变化量，\n按左为减、按右为加。默认为 1
 
 # ========================== Slider Modifier
 
-entities.ChroniaHelper/SliderModifier.placements.name.modifier=Slider Modifier
-entities.ChroniaHelper/SliderModifier.attributes.name.targetName=Target Name
+entities.ChroniaHelper/SliderModifier.placements.name.modifier=Modifier (Slider Modifier)
 entities.ChroniaHelper/SliderModifier.attributes.description.targetName=该实体读写所用的 session counter 名称\n默认为 "targetCounter"
-entities.ChroniaHelper/SliderModifier.attributes.name.offsetY=Offset Y
 entities.ChroniaHelper/SliderModifier.attributes.description.offsetY=counter 数值显示在实体上方多远处，\n负值表示向上。默认为 -24
-entities.ChroniaHelper/SliderModifier.attributes.name.step=Step of the changes
 entities.ChroniaHelper/SliderModifier.attributes.description.step=每次按左或右时 counter 的变化量，\n按左为减、按右为加。默认为 1
 
 # ========================== Move Block (No Outline)
@@ -2322,7 +2274,8 @@ entities.ChroniaHelper/FlagCounterIncrementController.attributes.description.inc
 
 # ================= Sample Temple Gate / Sample Dash Switch
 
-# SampleDashSwitch
+# ================= Sample Dash Switch
+
 entities.ChroniaHelper/SampleDashSwitch.placements.name.single=Sample Dash Switch (Single)
 entities.ChroniaHelper/SampleDashSwitch.placements.name.allRequired=Sample Dash Switch (All Required)
 entities.ChroniaHelper/SampleDashSwitch.attributes.description.direction=开关面向的方向。\n0 = 上，1 = 右，2 = 下，3 = 左
@@ -2340,7 +2293,8 @@ entities.ChroniaHelper/SampleDashSwitch.attributes.description.mode=激活时执
 entities.ChroniaHelper/SampleDashSwitch.attributes.description.inWall=若为 true，把开关向墙内移动 4 像素。\nDirection 为 Left 或 Right 时，阻止玩家站在开关上；\nDirection 为 Up 或 Down 时，阻止玩家抓住开关。
 entities.ChroniaHelper/SampleDashSwitch.attributes.description.forceInactiveFlag=该 flag 为 true 时，禁止冲刺或直接按下本开关，并暂停其贴图动画。\n优先级低于共享 flag：其他开关、\n存档状态或 SetTrue/SetFalse 的自动按下仍会让它呈现按下。
 
-# SampleTempleGate
+# ================= Sample Temple Gate
+
 entities.ChroniaHelper/SampleTempleGate.placements.name.SampleTempleGate=Sample Temple Gate
 entities.ChroniaHelper/SampleTempleGate.attributes.description.direction=门所依附的方向。\n0 = 上，1 = 右，2 = 下，3 = 左
 entities.ChroniaHelper/SampleTempleGate.attributes.description.attached=若为 true，吸附到 Direction 所选一侧的 Solid 并随平台移动；\n默认 false。
@@ -2349,3 +2303,31 @@ entities.ChroniaHelper/SampleTempleGate.attributes.description.spriteName=Sprite
 entities.ChroniaHelper/SampleTempleGate.attributes.description.openOnHeartCollection=若为 true，玩家在当前 session 收集心后，\n这扇门会打开（无视 flag 状态）。
 entities.ChroniaHelper/SampleTempleGate.attributes.description.startOpen=若为 true，玩家进入房间时这扇门处于打开状态，\n并在 flag 为 true 时关闭。
 entities.ChroniaHelper/SampleTempleGate.attributes.description.silent=若为 true，这扇门打开或关闭时不播放任何音效。
+
+# ================= Refill Instant
+
+entities.ChroniaHelper/RefillInstant.placements.name.default=Refill (Instant)
+entities.ChroniaHelper/RefillInstant.attributes.description.freeze=冻结帧数
+entities.ChroniaHelper/RefillInstant.attributes.description.fewerMode=当玩家的对应数值小于 "fewer" 参数时才能与该实体交互，否则无法交互。
+entities.ChroniaHelper/RefillInstant.attributes.description.resetMode=玩家交互时该实体产生的效果
+entities.ChroniaHelper/RefillInstant.attributes.description.fewerDashes="fewer" 条件使用的冲刺阈值。设为负数时使用目标冲刺值："reset dashes" 为 2 时使用 2，否则使用玩家的 MaxDashes。
+entities.ChroniaHelper/RefillInstant.attributes.description.resetDashes=该 Refill 恢复到的冲刺数。设为 2 时启用双冲刺模式，同时选用双冲刺外观、音效和默认粒子颜色。设为负数时使用玩家的 MaxDashes。
+entities.ChroniaHelper/RefillInstant.attributes.description.fewerStamina="fewer" 条件使用的体力阈值。设为负数时使用 20。
+entities.ChroniaHelper/RefillInstant.attributes.description.resetStamina=该 Refill 恢复到的体力值。设为负数时使用 110。
+entities.ChroniaHelper/RefillInstant.attributes.description.changePlayerMax=是否将重置值同时写入玩家的最大冲刺数与最大体力。
+entities.ChroniaHelper/RefillInstant.attributes.description.sprite=Sprites.xml 中的 XML 贴图 tag。留空时使用内置 tag；当 "reset dashes" 为 2 时使用内置双冲刺 tag。对应 XML 必须包含 "idle" 与 "flash" 动画。
+entities.ChroniaHelper/RefillInstant.attributes.description.spriteColor=应用到 idle 主体的颜色。
+entities.ChroniaHelper/RefillInstant.attributes.description.touchSound=拾取时播放的音效。留空时使用原版 diamond_touch。
+entities.ChroniaHelper/RefillInstant.attributes.description.outlineColor=描边颜色
+entities.ChroniaHelper/RefillInstant.attributes.description.outlineWidth=描边宽度
+entities.ChroniaHelper/RefillInstant.attributes.description.bloomAlpha=Bloom 透明度倍率。
+entities.ChroniaHelper/RefillInstant.attributes.description.bloomRadius=Bloom 半径。
+entities.ChroniaHelper/RefillInstant.attributes.description.particleShatterColor1=破碎粒子主色，留空时使用默认颜色。
+entities.ChroniaHelper/RefillInstant.attributes.description.particleShatterColor2=破碎粒子副色，留空时使用默认颜色。
+entities.ChroniaHelper/RefillInstant.attributes.description.particleGlowColor1=环境光与回充粒子主色，留空时使用默认颜色。
+entities.ChroniaHelper/RefillInstant.attributes.description.particleGlowColor2=环境光与回充粒子副色，留空时使用默认颜色。
+entities.ChroniaHelper/RefillInstant.attributes.description.waveFrequency=悬浮或圆周波动的频率。
+entities.ChroniaHelper/RefillInstant.attributes.description.waveRadius=悬浮或圆周波动的幅度。
+entities.ChroniaHelper/RefillInstant.attributes.description.waveMode=悬浮波动的方向或形状。
+entities.ChroniaHelper/RefillInstant.attributes.description.flagOnCollected=成功补给后设置的 session flag。
+entities.ChroniaHelper/RefillInstant.attributes.description.moreCustomOptions=是否在 Loenn 中显示该实体的自定义选项。

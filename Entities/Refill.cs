@@ -392,7 +392,7 @@ public class Refill : Entity
     public void NormalCollect()
     {
         if (!PUt.TryGetPlayer(out Player player)) { return; }
-        if (this.fewerMode == FewerMode.None || this.resetMode == ResetMode.None)
+        if (this.fewerMode == FewerMode.None)
         {
             return;
         }
@@ -400,7 +400,10 @@ public class Refill : Entity
         {
             return;
         }
-        this.resetDictionary[this.resetMode](ref player.Dashes, ref player.Stamina, this.resetDashes < 0 ? player.MaxDashes : resetDashes, this.resetStamina < 0 ? 110f : resetStamina);
+        if (this.resetMode != ResetMode.None)
+        {
+            this.resetDictionary[this.resetMode](ref player.Dashes, ref player.Stamina, this.resetDashes < 0 ? player.MaxDashes : resetDashes, this.resetStamina < 0 ? 110f : resetStamina);
+        }
         if (!string.IsNullOrEmpty(this.respawnSound))
         {
             Audio.Play(this.touchSound, this.centerPosition);
@@ -424,11 +427,14 @@ public class Refill : Entity
     public void ForceCollect()
     {
         if (!PUt.TryGetPlayer(out Player player)) { return; }
-        if (this.fewerMode == FewerMode.None || this.resetMode == ResetMode.None)
+        if (this.fewerMode == FewerMode.None)
         {
             return;
         }
-        this.resetDictionary[this.resetMode](ref player.Dashes, ref player.Stamina, this.resetDashes < 0 ? player.MaxDashes : resetDashes, this.resetStamina < 0 ? 110f : resetStamina);
+        if (this.resetMode != ResetMode.None)
+        {
+            this.resetDictionary[this.resetMode](ref player.Dashes, ref player.Stamina, this.resetDashes < 0 ? player.MaxDashes : resetDashes, this.resetStamina < 0 ? 110f : resetStamina);
+        }
         if (!string.IsNullOrEmpty(this.respawnSound))
         {
             Audio.Play(this.touchSound, this.centerPosition);
@@ -452,7 +458,7 @@ public class Refill : Entity
     public void GroupCollect()
     {
         if (!PUt.TryGetPlayer(out Player player)) { return; }
-        if (this.fewerMode == FewerMode.None || this.resetMode == ResetMode.None)
+        if (this.fewerMode == FewerMode.None)
         {
             return;
         }
@@ -626,7 +632,7 @@ public class Refill : Entity
 
     private void OnPlayer(Player player)
     {
-        if (this.fewerMode == FewerMode.None || this.resetMode == ResetMode.None)
+        if (this.fewerMode == FewerMode.None)
         {
             return;
         }
@@ -638,15 +644,18 @@ public class Refill : Entity
         {
             return;
         }
-        this.resetDictionary[this.resetMode](ref player.Dashes, ref player.Stamina, this.resetDashes < 0 ? player.MaxDashes : resetDashes, this.resetStamina < 0 ? 110f : resetStamina);
-        if(setAsMax)
+        if (this.resetMode != ResetMode.None)
         {
-            // Set max dashes and stamina
-            if(resetDashes >= 0)
+            this.resetDictionary[this.resetMode](ref player.Dashes, ref player.Stamina, this.resetDashes < 0 ? player.MaxDashes : resetDashes, this.resetStamina < 0 ? 110f : resetStamina);
+            if(setAsMax)
             {
-                MaP.level.Session.Inventory.Dashes = resetDashes;
+                // Set max dashes and stamina
+                if(resetDashes >= 0)
+                {
+                    MaP.level.Session.Inventory.Dashes = resetDashes;
+                }
+                Md.Session.RefillMaxStamina = resetStamina < 0 ? null : resetStamina;
             }
-            Md.Session.RefillMaxStamina = resetStamina < 0 ? null : resetStamina;
         }
         if (!string.IsNullOrEmpty(this.respawnSound))
         {

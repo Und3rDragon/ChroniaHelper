@@ -475,6 +475,15 @@ public class ZipWater : OmniZipSolid
             Position = new Vector2(Width, Height) / 2f
         });
 
+        this.customSound = data.Bool("customSound", true);
+        this.startSound = SoundAttr(data, "startSound", "start");
+        this.impactSound = SoundAttr(data, "impactSound", "impact");
+        this.tickSound = SoundAttr(data, "tickSound", "tick");
+        this.returnSound = SoundAttr(data, "returnSound", "return");
+        this.finishSound = SoundAttr(data, "finishSound", "finish");
+        this.nodeSound = nodeSound;
+        this.themePath = "moon";
+
         // New params
 
         this.delays = delays.Split(',', StringSplitOptions.TrimEntries);

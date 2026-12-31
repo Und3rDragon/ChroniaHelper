@@ -56,24 +56,44 @@ OmniZipMover.fieldInformation = {
         fieldType = "integer",
     },
     startSound = {
-        options = {"event:/CommunalHelperEvents/game/zipMover/normal/start"},
+        options = {
+            "event:/CommunalHelperEvents/game/zipMover/normal/start",
+            "event:/CommunalHelperEvents/game/zipMover/moon/start",
+        },
         editable = true,
+        allowEmpty = true,
     },
     impactSound = {
-        options = {"event:/CommunalHelperEvents/game/zipMover/normal/impact"},
+        options = {
+            "event:/CommunalHelperEvents/game/zipMover/normal/impact",
+            "event:/CommunalHelperEvents/game/zipMover/moon/impact",
+        },
         editable = true,
+        allowEmpty = true,
     },
     tickSound = {
-        options = {"event:/CommunalHelperEvents/game/zipMover/normal/tick"},
+        options = {
+            "event:/CommunalHelperEvents/game/zipMover/normal/tick",
+            "event:/CommunalHelperEvents/game/zipMover/moon/tick",
+        },
         editable = true,
+        allowEmpty = true,
     },
     returnSound = {
-        options = {"event:/CommunalHelperEvents/game/zipMover/normal/return"},
+        options = {
+            "event:/CommunalHelperEvents/game/zipMover/normal/return",
+            "event:/CommunalHelperEvents/game/zipMover/moon/return",
+        },
         editable = true,
+        allowEmpty = true,
     },
     finishSound = {
-        options = {"event:/CommunalHelperEvents/game/zipMover/normal/finish"},
+        options = {
+            "event:/CommunalHelperEvents/game/zipMover/normal/finish",
+            "event:/CommunalHelperEvents/game/zipMover/moon/finish",
+        },
         editable = true,
+        allowEmpty = true,
     },
     customSkin = require("mods").requireFromPlugin("helpers.vivUtilsMig").getDirectoryPathFromFile(true),
     delays = {
@@ -136,13 +156,13 @@ OmniZipMover.placements = {
             ticks = 5,
             tickDelay = 1,
             startDelay = 0.1,
-            -- customSound = false,
-            -- startSound = "event:/CommunalHelperEvents/game/zipMover/normal/start",
-            -- impactSound = "event:/CommunalHelperEvents/game/zipMover/normal/impact",
-            -- tickSound = "event:/CommunalHelperEvents/game/zipMover/normal/tick",
-            -- returnSound = "event:/CommunalHelperEvents/game/zipMover/normal/return",
-            -- finishSound = "event:/CommunalHelperEvents/game/zipMover/normal/finish",
-            -- nodeSound = true;
+            customSound = true,
+            startSound = "event:/CommunalHelperEvents/game/zipMover/moon/start",
+            impactSound = "event:/CommunalHelperEvents/game/zipMover/moon/impact",
+            tickSound = "event:/CommunalHelperEvents/game/zipMover/moon/tick",
+            returnSound = "event:/CommunalHelperEvents/game/zipMover/moon/return",
+            finishSound = "event:/CommunalHelperEvents/game/zipMover/moon/finish",
+            nodeSound = true,
             -- startShaking = true,
             -- nodeShaking = true,
             -- returnShaking = true,

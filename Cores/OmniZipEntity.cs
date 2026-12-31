@@ -245,13 +245,20 @@ public class OmniZipEntity : Entity
     public Color ropeColor = Calc.HexToColor("663931");
     public Color ropeLightColor = Calc.HexToColor("9b6157");
 
-    public string startSound = "event:/CommunalHelperEvents/game/zipMover/normal/start",
-                   impactSound = "event:/CommunalHelperEvents/game/zipMover/normal/impact",
-                   tickSound = "event:/CommunalHelperEvents/game/zipMover/normal/tick",
-                   returnSound = "event:/CommunalHelperEvents/game/zipMover/normal/return",
-                   finishSound = "event:/CommunalHelperEvents/game/zipMover/normal/finish";
+    public const string DefaultZipMoverSoundPath = "event:/CommunalHelperEvents/game/zipMover/moon/";
 
-    public bool startShake, nodeShake, returnShake, tickShake, permaShake;
+    public static string SoundAttr(EntityData data, string key, string suffix)
+    {
+        return data.Values.ContainsKey(key) ? data.Attr(key) : DefaultZipMoverSoundPath + suffix;
+    }
+
+    public string startSound = DefaultZipMoverSoundPath + "start",
+                   impactSound = DefaultZipMoverSoundPath + "impact",
+                   tickSound = DefaultZipMoverSoundPath + "tick",
+                   returnSound = DefaultZipMoverSoundPath + "return",
+                   finishSound = DefaultZipMoverSoundPath + "finish";
+
+    public bool customSound, nodeSound = true, startShake, nodeShake, returnShake, tickShake, permaShake;
     public bool hideRope, hideCog;
 
     public bool drawTank;
@@ -453,79 +460,79 @@ public class OmniZipEntity : Entity
 
     public void PlayStartSound()
     {
-        //if (this.customSound)
-        //{
-        //    if (!string.IsNullOrEmpty(startSound.Trim()))
-        //    {
-        //        sfx.Play(this.startSound);
-        //    }
-        //}
-        //else
-        //{
-        //    sfx.Play($"event:/CommunalHelperEvents/game/zipMover/{themePath}/start");
-        //}
+        if (this.customSound)
+        {
+            if (!string.IsNullOrEmpty(startSound.Trim()))
+            {
+                sfx.Play(this.startSound);
+            }
+        }
+        else
+        {
+            sfx.Play($"event:/CommunalHelperEvents/game/zipMover/{themePath}/start");
+        }
     }
 
     public void PlayImpactSound()
     {
-        //if (customSound)
-        //{
-        //    if (!string.IsNullOrEmpty(impactSound.Trim()))
-        //    {
-        //        Audio.Play(this.impactSound, Center);
-        //    }
-        //}
-        //else
-        //{
-        //    Audio.Play($"event:/CommunalHelperEvents/game/zipMover/{themePath}/impact", Center);
-        //}
+        if (customSound)
+        {
+            if (!string.IsNullOrEmpty(impactSound.Trim()))
+            {
+                Audio.Play(this.impactSound, Center);
+            }
+        }
+        else
+        {
+            Audio.Play($"event:/CommunalHelperEvents/game/zipMover/{themePath}/impact", Center);
+        }
     }
 
     public void PlayTickSound()
     {
-        //if (customSound)
-        //{
-        //    if (!string.IsNullOrEmpty(tickSound.Trim()))
-        //    {
-        //        Audio.Play(this.tickSound, Center);
-        //    }
-        //}
-        //else
-        //{
-        //    Audio.Play($"event:/CommunalHelperEvents/game/zipMover/{themePath}/tick", Center);
-        //}
+        if (customSound)
+        {
+            if (!string.IsNullOrEmpty(tickSound.Trim()))
+            {
+                Audio.Play(this.tickSound, Center);
+            }
+        }
+        else
+        {
+            Audio.Play($"event:/CommunalHelperEvents/game/zipMover/{themePath}/tick", Center);
+        }
     }
 
     public void PlayReturnSound()
     {
-        //if (customSound)
-        //{
-        //    if (!string.IsNullOrEmpty(returnSound.Trim()))
-        //    {
-        //        sfx.Play(this.returnSound);
-        //    }
+        if (customSound)
+        {
+            if (!string.IsNullOrEmpty(returnSound.Trim()))
+            {
+                sfx.Play(this.returnSound);
+            }
 
-        //}
-        //else
-        //{
-        //    sfx.Play($"event:/CommunalHelperEvents/game/zipMover/{themePath}/return");
-        //}
+        }
+        else
+        {
+            sfx.Play($"event:/CommunalHelperEvents/game/zipMover/{themePath}/return");
+        }
     }
 
     public void PlayFinishSound()
     {
-        //if (customSound)
-        //{
-        //    if (!string.IsNullOrEmpty(finishSound.Trim()))
-        //    {
-        //        Audio.Play(this.finishSound, Center);
-        //    }
+        if (customSound)
+        {
+            if (!string.IsNullOrEmpty(finishSound.Trim()))
+            {
+                Audio.Play(this.finishSound, Center);
+            }
 
-        //}
-        //else
-        //{
-        //    Audio.Play($"event:/CommunalHelperEvents/game/zipMover/{themePath}/finish", Center);
-        //}
+        }
+        else
+        {
+            Audio.Play($"event:/CommunalHelperEvents/game/zipMover/{themePath}/finish", Center);
+        }
     }
 
     public bool ActivateArg()
@@ -607,6 +614,15 @@ public class OmniZipEntity : Entity
 
                 // Start shaking.
 
+                // Play the sound only on first node or all nodes
+                if (nodeSound)
+                {
+                    PlayStartSound();
+                }
+                else if (i == 1)
+                {
+                    PlayStartSound();
+                }
 
                 Input.Rumble(RumbleStrength.Medium, RumbleLength.Short);
 

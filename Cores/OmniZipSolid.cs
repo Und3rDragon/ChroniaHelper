@@ -12,6 +12,12 @@ namespace ChroniaHelper.Cores;
 
 public class OmniZipSolid : ConnectedSolid
 {
+    public const string DefaultZipMoverSoundPath = "event:/CommunalHelperEvents/game/zipMover/moon/";
+
+    public static string SoundAttr(EntityData data, string key, string suffix)
+    {
+        return data.Values.ContainsKey(key) ? data.Attr(key) : DefaultZipMoverSoundPath + suffix;
+    }
 
     public OmniZipSolid(EntityData data, Vector2 offset) : this(data, data.Position + offset, data.Width, data.Height)
     {

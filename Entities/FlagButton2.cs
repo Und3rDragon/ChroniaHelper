@@ -148,6 +148,10 @@ public class FlagButton2 : Entity {
         Add(border);
         border.Play("idle");
         border.JustifyOrigin(0.5f, 0.5f);
+        if (classify == switchKind.wall)
+        {
+            border.Position += new Vc2(Width, Height) / 2f;
+        }
 
         particle = new ParticleType(TouchSwitch.P_Fire)
         {

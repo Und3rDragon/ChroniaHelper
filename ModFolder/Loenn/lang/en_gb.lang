@@ -372,8 +372,6 @@ entities.ChroniaHelper/FlagTouchSwitch.attributes.description.playerCanActivate=
 entities.ChroniaHelper/FlagTouchSwitch.attributes.description.hitSound=The sound played when the switch is hit by the player.
 entities.ChroniaHelper/FlagTouchSwitch.attributes.description.completeSoundFromSwitch=The sound emitted by the latest switch collected when the group is complete.
 entities.ChroniaHelper/FlagTouchSwitch.attributes.description.completeSoundFromScene=A global sound emitted when the group is complete. As opposed to "Complete Sound (Switch)", this sound isn't emitted by a particular switch.
-entities.ChroniaHelper/FlagTouchSwitch.attributes.name.completeSoundFromSwitch=Complete Sound (Switch)
-entities.ChroniaHelper/FlagTouchSwitch.attributes.name.completeSoundFromScene=Complete Sound (Global)
 entities.ChroniaHelper/FlagTouchSwitch.attributes.description.hideIfFlag=If a session flag is specified here, turning it on will make the touch switch disappear, and will make other touch switches in the room ignore it for the group's completion.
 
 # ================= Moving Flag Touch Switch
@@ -855,11 +853,8 @@ entities.ChroniaHelper/DashGateBlock.attributes.description.moveSound=The sound 
 entities.ChroniaHelper/DashGateBlock.attributes.description.finishedSound=The sound played by the gate when it is done moving.
 entities.ChroniaHelper/DashGateBlock.attributes.description.smoke=Whether the block should emit smoke when reaching its final position.
 entities.ChroniaHelper/DashGateBlock.attributes.description.allowWavedash=Whether it is possible to wavedash on top of the block.
-entities.ChroniaHelper/DashGateBlock.attributes.name.dashCornerCorrection=Easier Wallbounce
 entities.ChroniaHelper/DashGateBlock.attributes.description.dashCornerCorrection=Makes wallbouncing off of the block less precise (by allowing it up to 4 pixels deep into the block horizontally, dashing from the bottom).
-entities.ChroniaHelper/DashGateBlock.attributes.name.axes=Dashable Axes
 entities.ChroniaHelper/DashGateBlock.attributes.description.axes=Determines which sides of the block can be dashed into.
-entities.ChroniaHelper/DashGateBlock.attributes.name.linkTag=Flag On Activate
 entities.ChroniaHelper/DashGateBlock.attributes.description.linkTag=An optional session flag to enable when the block activates.
 
 # ================= Touch gate block
@@ -882,9 +877,7 @@ entities.ChroniaHelper/TouchGateBlock.attributes.description.moveSound=The sound
 entities.ChroniaHelper/TouchGateBlock.attributes.description.finishedSound=The sound played by the gate when it is done moving.
 entities.ChroniaHelper/TouchGateBlock.attributes.description.smoke=Whether the block should emit smoke when reaching its final position.
 entities.ChroniaHelper/TouchGateBlock.attributes.description.moveOnGrab=Whether the block should be activated if the player climbs on its sides.
-entities.ChroniaHelper/TouchGateBlock.attributes.name.moveOnStaticMover=Static Mover Activated
 entities.ChroniaHelper/TouchGateBlock.attributes.description.moveOnStaticMover=Whether the block can be activated by static movers (such as springs) attached to it.
-entities.ChroniaHelper/TouchGateBlock.attributes.name.linkTag=Flag On Activate
 entities.ChroniaHelper/TouchGateBlock.attributes.description.linkTag=An optional session flag to enable when the block activates.
 
 # ================= Zip Booster
@@ -1708,113 +1701,72 @@ entities.ChroniaHelper/SampleJumpThroughRight.placements.name.right=Sample Jump 
 entities.ChroniaHelper/SampleJumpThroughDown.placements.name.down=Sample Jump Through (Down)
 entities.ChroniaHelper/SampleJumpThroughLeft.placements.name.left=Sample Jump Through (Left)
 
-entities.ChroniaHelper/SampleJumpThroughUp.attributes.name.texture=Texture
 entities.ChroniaHelper/SampleJumpThroughUp.attributes.description.texture=The texture of the board, relative to \"Gameplay/objects/jumpthru/\"\nCan be browsed and picked from the atlas\nLeave empty to use the jump through texture of the current area
-entities.ChroniaHelper/SampleJumpThroughUp.attributes.name.surfaceIndex=Surface Index
 entities.ChroniaHelper/SampleJumpThroughUp.attributes.description.surfaceIndex=The sound index used when interacting with the board\n-1 means using the sound of the current area
-entities.ChroniaHelper/SampleJumpThroughUp.attributes.name.animationDelay=Animation Delay
 entities.ChroniaHelper/SampleJumpThroughUp.attributes.description.animationDelay=The playback speed of the board animation\n-1 means no animation
-entities.ChroniaHelper/SampleJumpThroughUp.attributes.name.attached=Attached
 entities.ChroniaHelper/SampleJumpThroughUp.attributes.description.attached=If enabled, the board will stick to the solid it touches\nand move along with it
-entities.ChroniaHelper/SampleJumpThroughUp.attributes.name.crumbleDelay=Crumble Delay
 entities.ChroniaHelper/SampleJumpThroughUp.attributes.description.crumbleDelay=Time in seconds before the board crumbles after the player touches it\n-1 means the board never crumbles
-entities.ChroniaHelper/SampleJumpThroughUp.attributes.name.createDebris=Create Debris
 entities.ChroniaHelper/SampleJumpThroughUp.attributes.description.createDebris=Whether debris is spawned when the board crumbles
-entities.ChroniaHelper/SampleJumpThroughUp.attributes.name.destroyAttached=Destroy Attached
 entities.ChroniaHelper/SampleJumpThroughUp.attributes.description.destroyAttached=Whether the entities attached to the board are destroyed\nwhen the board crumbles
-entities.ChroniaHelper/SampleJumpThroughUp.attributes.name.crumbleSfx=Crumble SFX
 entities.ChroniaHelper/SampleJumpThroughUp.attributes.description.crumbleSfx=The sound effect played when the board crumbles
-entities.ChroniaHelper/SampleJumpThroughRight.attributes.name.texture=Texture
 entities.ChroniaHelper/SampleJumpThroughRight.attributes.description.texture=The texture of the board, relative to \"Gameplay/objects/jumpthru/\"\nCan be browsed and picked from the atlas\nLeave empty to use the jump through texture of the current area
-entities.ChroniaHelper/SampleJumpThroughRight.attributes.name.surfaceIndex=Surface Index
 entities.ChroniaHelper/SampleJumpThroughRight.attributes.description.surfaceIndex=The sound index used when interacting with the board\n-1 means using the sound of the current area
-entities.ChroniaHelper/SampleJumpThroughRight.attributes.name.animationDelay=Animation Delay
 entities.ChroniaHelper/SampleJumpThroughRight.attributes.description.animationDelay=The playback speed of the board animation\n-1 means no animation
-entities.ChroniaHelper/SampleJumpThroughRight.attributes.name.allowClimbing=Allow Climbing
 entities.ChroniaHelper/SampleJumpThroughRight.attributes.description.allowClimbing=If enabled, the player can climb on the board surface
-entities.ChroniaHelper/SampleJumpThroughRight.attributes.name.allowWallJumping=Allow Wall Jumping
 entities.ChroniaHelper/SampleJumpThroughRight.attributes.description.allowWallJumping=If enabled, the player can wall jump off the board surface
-entities.ChroniaHelper/SampleJumpThroughRight.attributes.name.letSeekersThrough=Let Seekers Through
 entities.ChroniaHelper/SampleJumpThroughRight.attributes.description.letSeekersThrough=If enabled, seekers will ignore the board
-entities.ChroniaHelper/SampleJumpThroughRight.attributes.name.cornerCorrect=Corner Correct
 entities.ChroniaHelper/SampleJumpThroughRight.attributes.description.cornerCorrect=If enabled, the player dashing against the edge of the board\nwill be nudged onto the board surface
-entities.ChroniaHelper/SampleJumpThroughRight.attributes.name.pushPlayer=Push Player
 entities.ChroniaHelper/SampleJumpThroughRight.attributes.description.pushPlayer=If enabled, a player touching the board will be pulled onto its surface\nUseful for giving upward boosts and wall boosts more horizontal tolerance
-entities.ChroniaHelper/SampleJumpThroughRight.attributes.name.attached=Attached
 entities.ChroniaHelper/SampleJumpThroughRight.attributes.description.attached=If enabled, the board will stick to the solid it touches\nand move along with it
-entities.ChroniaHelper/SampleJumpThroughRight.attributes.name.crumbleDelay=Crumble Delay
 entities.ChroniaHelper/SampleJumpThroughRight.attributes.description.crumbleDelay=Time in seconds before the board crumbles after the player touches it\n-1 means the board never crumbles
-entities.ChroniaHelper/SampleJumpThroughRight.attributes.name.createDebris=Create Debris
 entities.ChroniaHelper/SampleJumpThroughRight.attributes.description.createDebris=Whether debris is spawned when the board crumbles
-entities.ChroniaHelper/SampleJumpThroughRight.attributes.name.destroyAttached=Destroy Attached
 entities.ChroniaHelper/SampleJumpThroughRight.attributes.description.destroyAttached=Whether the entities attached to the board are destroyed\nwhen the board crumbles
-entities.ChroniaHelper/SampleJumpThroughRight.attributes.name.crumbleSfx=Crumble SFX
 entities.ChroniaHelper/SampleJumpThroughRight.attributes.description.crumbleSfx=The sound effect played when the board crumbles
-entities.ChroniaHelper/SampleJumpThroughDown.attributes.name.texture=Texture
 entities.ChroniaHelper/SampleJumpThroughDown.attributes.description.texture=The texture of the board, relative to \"Gameplay/objects/jumpthru/\"\nCan be browsed and picked from the atlas\nLeave empty to use the jump through texture of the current area
-entities.ChroniaHelper/SampleJumpThroughDown.attributes.name.surfaceIndex=Surface Index
 entities.ChroniaHelper/SampleJumpThroughDown.attributes.description.surfaceIndex=The sound index used when interacting with the board\n-1 means using the sound of the current area
-entities.ChroniaHelper/SampleJumpThroughDown.attributes.name.animationDelay=Animation Delay
 entities.ChroniaHelper/SampleJumpThroughDown.attributes.description.animationDelay=The playback speed of the board animation\n-1 means no animation
-entities.ChroniaHelper/SampleJumpThroughDown.attributes.name.squishPlayer=Squish Player
 entities.ChroniaHelper/SampleJumpThroughDown.attributes.description.squishPlayer=If enabled, the player will be squished when the attached board\npressed against them and cannot be pushed away
-entities.ChroniaHelper/SampleJumpThroughDown.attributes.name.pushPlayer=Push Player
 entities.ChroniaHelper/SampleJumpThroughDown.attributes.description.pushPlayer=If enabled, the player pressing against the board will be pushed away\nalong the blocked direction
-entities.ChroniaHelper/SampleJumpThroughDown.attributes.name.attached=Attached
 entities.ChroniaHelper/SampleJumpThroughDown.attributes.description.attached=If enabled, the board will stick to the solid it touches\nand move along with it
-entities.ChroniaHelper/SampleJumpThroughDown.attributes.name.crumbleDelay=Crumble Delay
 entities.ChroniaHelper/SampleJumpThroughDown.attributes.description.crumbleDelay=Time in seconds before the board crumbles after the player touches it\n-1 means the board never crumbles
-entities.ChroniaHelper/SampleJumpThroughDown.attributes.name.createDebris=Create Debris
 entities.ChroniaHelper/SampleJumpThroughDown.attributes.description.createDebris=Whether debris is spawned when the board crumbles
-entities.ChroniaHelper/SampleJumpThroughDown.attributes.name.destroyAttached=Destroy Attached
 entities.ChroniaHelper/SampleJumpThroughDown.attributes.description.destroyAttached=Whether the entities attached to the board are destroyed\nwhen the board crumbles
-entities.ChroniaHelper/SampleJumpThroughDown.attributes.name.crumbleSfx=Crumble SFX
 entities.ChroniaHelper/SampleJumpThroughDown.attributes.description.crumbleSfx=The sound effect played when the board crumbles
-entities.ChroniaHelper/SampleJumpThroughLeft.attributes.name.texture=Texture
 entities.ChroniaHelper/SampleJumpThroughLeft.attributes.description.texture=The texture of the board, relative to \"Gameplay/objects/jumpthru/\"\nCan be browsed and picked from the atlas\nLeave empty to use the jump through texture of the current area
-entities.ChroniaHelper/SampleJumpThroughLeft.attributes.name.surfaceIndex=Surface Index
 entities.ChroniaHelper/SampleJumpThroughLeft.attributes.description.surfaceIndex=The sound index used when interacting with the board\n-1 means using the sound of the current area
-entities.ChroniaHelper/SampleJumpThroughLeft.attributes.name.animationDelay=Animation Delay
 entities.ChroniaHelper/SampleJumpThroughLeft.attributes.description.animationDelay=The playback speed of the board animation\n-1 means no animation
-entities.ChroniaHelper/SampleJumpThroughLeft.attributes.name.allowClimbing=Allow Climbing
 entities.ChroniaHelper/SampleJumpThroughLeft.attributes.description.allowClimbing=If enabled, the player can climb on the board surface
-entities.ChroniaHelper/SampleJumpThroughLeft.attributes.name.allowWallJumping=Allow Wall Jumping
 entities.ChroniaHelper/SampleJumpThroughLeft.attributes.description.allowWallJumping=If enabled, the player can wall jump off the board surface
-entities.ChroniaHelper/SampleJumpThroughLeft.attributes.name.letSeekersThrough=Let Seekers Through
 entities.ChroniaHelper/SampleJumpThroughLeft.attributes.description.letSeekersThrough=If enabled, seekers will ignore the board
-entities.ChroniaHelper/SampleJumpThroughLeft.attributes.name.cornerCorrect=Corner Correct
 entities.ChroniaHelper/SampleJumpThroughLeft.attributes.description.cornerCorrect=If enabled, the player dashing against the edge of the board\nwill be nudged onto the board surface
-entities.ChroniaHelper/SampleJumpThroughLeft.attributes.name.pushPlayer=Push Player
 entities.ChroniaHelper/SampleJumpThroughLeft.attributes.description.pushPlayer=If enabled, a player touching the board will be pulled onto its surface\nUseful for giving upward boosts and wall boosts more horizontal tolerance
-entities.ChroniaHelper/SampleJumpThroughLeft.attributes.name.attached=Attached
 entities.ChroniaHelper/SampleJumpThroughLeft.attributes.description.attached=If enabled, the board will stick to the solid it touches\nand move along with it
-entities.ChroniaHelper/SampleJumpThroughLeft.attributes.name.crumbleDelay=Crumble Delay
 entities.ChroniaHelper/SampleJumpThroughLeft.attributes.description.crumbleDelay=Time in seconds before the board crumbles after the player touches it\n-1 means the board never crumbles
-entities.ChroniaHelper/SampleJumpThroughLeft.attributes.name.createDebris=Create Debris
 entities.ChroniaHelper/SampleJumpThroughLeft.attributes.description.createDebris=Whether debris is spawned when the board crumbles
-entities.ChroniaHelper/SampleJumpThroughLeft.attributes.name.destroyAttached=Destroy Attached
 entities.ChroniaHelper/SampleJumpThroughLeft.attributes.description.destroyAttached=Whether the entities attached to the board are destroyed\nwhen the board crumbles
-entities.ChroniaHelper/SampleJumpThroughLeft.attributes.name.crumbleSfx=Crumble SFX
 entities.ChroniaHelper/SampleJumpThroughLeft.attributes.description.crumbleSfx=The sound effect played when the board crumbles
+
+# ========================== Flag Modifier
+
+entities.ChroniaHelper/FlagModifier.placements.name.modifier=Modifier (Flag Modifier)
+entities.ChroniaHelper/FlagModifier.attributes.description.flag=The session flag this entity operates
+entities.ChroniaHelper/FlagModifier.attributes.description.mode=How the interaction changes the flag.\nEnable sets it on, Disable sets it off, Swap toggles it
+entities.ChroniaHelper/FlagModifier.attributes.description.range=The width of the interaction area in pixels.\nThe area spans from (-range / 2, -4) to (range / 2, 0). Default is 32
+entities.ChroniaHelper/FlagModifier.attributes.description.titleDialog=Optional dialog title shown above the flag state.\nWhen empty, the flag name is shown instead
+entities.ChroniaHelper/FlagModifier.attributes.description.offsetY=The distance above the entity where the flag state is displayed,\nnegative values go upwards. Default is -24
 
 # ========================== Counter Modifier
 
-entities.ChroniaHelper/CounterModifier.placements.name.modifier=Counter Modifier
-entities.ChroniaHelper/CounterModifier.attributes.name.targetName=Target Name
+entities.ChroniaHelper/CounterModifier.placements.name.modifier=Modifier (Counter Modifier)
 entities.ChroniaHelper/CounterModifier.attributes.description.targetName=The name of the session counter this entity reads from and writes to\nDefault is "targetCounter"
-entities.ChroniaHelper/CounterModifier.attributes.name.offsetY=Offset Y
 entities.ChroniaHelper/CounterModifier.attributes.description.offsetY=The distance above the entity where the counter value is displayed,\nnegative values go upwards. Default is -24
-entities.ChroniaHelper/CounterModifier.attributes.name.step=Step of the changes
 entities.ChroniaHelper/CounterModifier.attributes.description.step=How much the counter changes for each press of left or right,\nleft subtracts and right adds. Default is 1
 
 # ========================== Slider Modifier
 
-entities.ChroniaHelper/SliderModifier.placements.name.modifier=Slider Modifier
-entities.ChroniaHelper/SliderModifier.attributes.name.targetName=Target Name
+entities.ChroniaHelper/SliderModifier.placements.name.modifier=Modifier (Slider Modifier)
 entities.ChroniaHelper/SliderModifier.attributes.description.targetName=The name of the session counter this entity reads from and writes to\nDefault is "targetCounter"
-entities.ChroniaHelper/SliderModifier.attributes.name.offsetY=Offset Y
 entities.ChroniaHelper/SliderModifier.attributes.description.offsetY=The distance above the entity where the counter value is displayed,\nnegative values go upwards. Default is -24
-entities.ChroniaHelper/SliderModifier.attributes.name.step=Step of the changes
 entities.ChroniaHelper/SliderModifier.attributes.description.step=How much the counter changes for each press of left or right,\nleft subtracts and right adds. Default is 1
 
 # ========================== Move Block (No Outline)
@@ -2328,7 +2280,8 @@ entities.ChroniaHelper/FlagCounterIncrementController.attributes.description.inc
 
 # ================= Sample Temple Gate / Sample Dash Switch
 
-# SampleDashSwitch
+# ================= Sample Dash Switch
+
 entities.ChroniaHelper/SampleDashSwitch.placements.name.single=Sample Dash Switch (Single)
 entities.ChroniaHelper/SampleDashSwitch.placements.name.allRequired=Sample Dash Switch (All Required)
 entities.ChroniaHelper/SampleDashSwitch.attributes.description.direction=The direction the switch will face.\n0 = Up, 1 = Right, 2 = Down, 3 = Left
@@ -2346,7 +2299,8 @@ entities.ChroniaHelper/SampleDashSwitch.attributes.description.mode=Action on ac
 entities.ChroniaHelper/SampleDashSwitch.attributes.description.inWall=If true, moves the switch 4 pixels toward the wall. If Direction is Left or Right,\nprevents the player from standing on it. If Direction is Up or Down, prevents the\nplayer from grabbing it.
 entities.ChroniaHelper/SampleDashSwitch.attributes.description.forceInactiveFlag=While this flag is true, dash or direct-pressure activation of this switch is\nblocked and its sprite animation pauses. Lower priority than the shared flag:\nanother switch, saved state, or SetTrue/SetFalse auto-press can still make this\nswitch press.
 
-# SampleTempleGate
+# ================= Sample Temple Gate
+
 entities.ChroniaHelper/SampleTempleGate.placements.name.SampleTempleGate=Sample Temple Gate
 entities.ChroniaHelper/SampleTempleGate.attributes.description.direction=The side the gate is attached to.\n0 = Up, 1 = Right, 2 = Down, 3 = Left
 entities.ChroniaHelper/SampleTempleGate.attributes.description.attached=If true, the gate attaches to a Solid on the side selected by Direction and moves\nwith its platform. Defaults to false.
@@ -2355,3 +2309,31 @@ entities.ChroniaHelper/SampleTempleGate.attributes.description.spriteName=The Sp
 entities.ChroniaHelper/SampleTempleGate.attributes.description.openOnHeartCollection=If true, the gate will open when the heart is collected by the player in the current\nsession (regardless of the flag state).
 entities.ChroniaHelper/SampleTempleGate.attributes.description.startOpen=If true, the gate will be open when the player enters the room, and will close when\nthe flag is true.
 entities.ChroniaHelper/SampleTempleGate.attributes.description.silent=If true, the gate will not emit any sound when it opens or closes.
+
+# ================= Refill Instant
+
+entities.ChroniaHelper/RefillInstant.placements.name.default=Refill (Instant)
+entities.ChroniaHelper/RefillInstant.attributes.description.freeze=The number of freeze frames
+entities.ChroniaHelper/RefillInstant.attributes.description.fewerMode=When the player's certain value is less than the "fewer" parameter, the player can interact with this entity; otherwise, they cannot.
+entities.ChroniaHelper/RefillInstant.attributes.description.resetMode=The effect of this entity when the player interacts
+entities.ChroniaHelper/RefillInstant.attributes.description.fewerDashes=The dash threshold used by the "fewer" condition. Negative values use the target dash value: 2 when "reset dashes" is 2, otherwise the player's MaxDashes.
+entities.ChroniaHelper/RefillInstant.attributes.description.resetDashes=The dash value restored by this refill. Setting it to 2 enables two-dash mode, which also selects the two-dash appearance, sound and default particle colors. Negative values use the player's MaxDashes.
+entities.ChroniaHelper/RefillInstant.attributes.description.fewerStamina=The stamina threshold used by the "fewer" condition. Negative values use 20.
+entities.ChroniaHelper/RefillInstant.attributes.description.resetStamina=The stamina value restored by this refill. Negative values use 110.
+entities.ChroniaHelper/RefillInstant.attributes.description.changePlayerMax=Whether the reset values are also written to the player's maximum dashes and maximum stamina.
+entities.ChroniaHelper/RefillInstant.attributes.description.sprite=The XML sprite tag in Sprites.xml. Leave blank to use the built-in tag; when "reset dashes" is 2, the built-in two-dash tag is used. The XML entry must provide the "idle" and "flash" animations.
+entities.ChroniaHelper/RefillInstant.attributes.description.spriteColor=The color applied to the idle sprite.
+entities.ChroniaHelper/RefillInstant.attributes.description.touchSound=The sound played on collection. Leave blank for the vanilla diamond touch sound.
+entities.ChroniaHelper/RefillInstant.attributes.description.outlineColor=The color of the sprite outline.
+entities.ChroniaHelper/RefillInstant.attributes.description.outlineWidth=The width of the sprite outline.
+entities.ChroniaHelper/RefillInstant.attributes.description.bloomAlpha=The alpha multiplier used by the bloom point.
+entities.ChroniaHelper/RefillInstant.attributes.description.bloomRadius=The radius of the bloom point.
+entities.ChroniaHelper/RefillInstant.attributes.description.particleShatterColor1=The primary shatter particle color. Leave blank for the default color.
+entities.ChroniaHelper/RefillInstant.attributes.description.particleShatterColor2=The secondary shatter particle color. Leave blank for the default color.
+entities.ChroniaHelper/RefillInstant.attributes.description.particleGlowColor1=The primary glow and regeneration particle color. Leave blank for the default color.
+entities.ChroniaHelper/RefillInstant.attributes.description.particleGlowColor2=The secondary glow and regeneration particle color. Leave blank for the default color.
+entities.ChroniaHelper/RefillInstant.attributes.description.waveFrequency=The frequency of the hovering or circular wave.
+entities.ChroniaHelper/RefillInstant.attributes.description.waveRadius=The amplitude of the hovering or circular wave.
+entities.ChroniaHelper/RefillInstant.attributes.description.waveMode=The direction or shape of the hovering wave.
+entities.ChroniaHelper/RefillInstant.attributes.description.flagOnCollected=The session flag set after a successful refill.
+entities.ChroniaHelper/RefillInstant.attributes.description.moreCustomOptions=Whether to show this entity's customization fields in Loenn.
