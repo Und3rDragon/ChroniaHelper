@@ -1,7 +1,6 @@
+local mods = require("mods")
 local state = require("loaded_state")
-local celesteRender = require("celeste_render")
-local sceneHandler = require("scene_handler")
-local snapshot = require("structs.snapshot")
+local roomNameUtils = mods.requireFromPlugin("libraries.room_name_utils")
 
 local script = {}
 
@@ -12,11 +11,13 @@ script.tooltips = {
     targetRooms = "Room name pattern. Use * as a wildcard for any characters.",
     mode = "Whether to add the sequence number as a prefix or a suffix.",
     format = "The minimum number of digits. Use only zeros, for example: 00",
+    updateQuotations = "Warning: updates every matching reference across the entire map, including entities, triggers, backgrounds, and metadata.",
 }
 script.parameters = {
     targetRooms = "*",
     mode = 0,
     format = "00",
+    updateQuotations = false,
 }
 
 local function isValidFormat(value)
@@ -37,7 +38,7 @@ script.fieldInformation = {
         validator = isValidFormat,
     },
 }
-script.fieldOrder = { "targetRooms", "mode", "format" }
+script.fieldOrder = { "targetRooms", "mode", "format", "updateQuotations" }
 
 local function matchesPattern(pattern, name)
     local patternIndex = 1
@@ -79,28 +80,6 @@ local function formatSequenceNumber(number, width)
     return text
 end
 
-local function applyNames(changes, useNewNames)
-    for _, change in ipairs(changes) do
-        celesteRender.invalidateRoomCache(change.oldName)
-        celesteRender.invalidateRoomCache(change.newName)
-    end
-
-    for _, change in ipairs(changes) do
-        if useNewNames then
-            change.room.name = change.newName
-        else
-            change.room.name = change.oldName
-        end
-    end
-
-    for _, change in ipairs(changes) do
-        local room = change.room
-        celesteRender.invalidateRoomCache(room)
-        celesteRender.forceRoomBatchRender(room, state)
-        sceneHandler.sendEvent("editorRoomChanged", room)
-    end
-end
-
 function script.prerun(args)
     local map = state.map
     if not map or not map.rooms then
@@ -139,17 +118,7 @@ function script.prerun(args)
         return nil
     end
 
-    applyNames(changes, true)
-
-    local function forward()
-        applyNames(changes, true)
-    end
-
-    local function backward()
-        applyNames(changes, false)
-    end
-
-    return snapshot.create(script.name, {}, backward, forward)
+    return roomNameUtils.createSnapshot(script.name, changes, args.updateQuotations == true)
 end
 
 return script

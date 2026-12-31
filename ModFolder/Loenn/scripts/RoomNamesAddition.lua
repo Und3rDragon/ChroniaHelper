@@ -1,7 +1,6 @@
+local mods = require("mods")
 local state = require("loaded_state")
-local celesteRender = require("celeste_render")
-local sceneHandler = require("scene_handler")
-local snapshot = require("structs.snapshot")
+local roomNameUtils = mods.requireFromPlugin("libraries.room_name_utils")
 
 local script = {}
 
@@ -12,11 +11,13 @@ script.tooltips = {
     targetRooms = "Room name pattern. Use * as a wildcard for any characters.",
     newString = "The string to add to each matching room name.",
     mode = "Whether to add the string as a prefix or a suffix.",
+    updateQuotations = "Warning: updates every matching reference across the entire map, including entities, triggers, backgrounds, and metadata.",
 }
 script.parameters = {
     targetRooms = "*",
     newString = "",
     mode = 0,
+    updateQuotations = false,
 }
 script.fieldInformation = {
     mode = {
@@ -28,7 +29,7 @@ script.fieldInformation = {
         editable = false,
     },
 }
-script.fieldOrder = { "targetRooms", "newString", "mode" }
+script.fieldOrder = { "targetRooms", "newString", "mode", "updateQuotations" }
 
 local function matchesPattern(pattern, name)
     local patternIndex = 1
@@ -60,28 +61,6 @@ local function matchesPattern(pattern, name)
     end
 
     return patternIndex > #pattern
-end
-
-local function applyNames(changes, useNewNames)
-    for _, change in ipairs(changes) do
-        celesteRender.invalidateRoomCache(change.oldName)
-        celesteRender.invalidateRoomCache(change.newName)
-    end
-
-    for _, change in ipairs(changes) do
-        if useNewNames then
-            change.room.name = change.newName
-        else
-            change.room.name = change.oldName
-        end
-    end
-
-    for _, change in ipairs(changes) do
-        local room = change.room
-        celesteRender.invalidateRoomCache(room)
-        celesteRender.forceRoomBatchRender(room, state)
-        sceneHandler.sendEvent("editorRoomChanged", room)
-    end
 end
 
 function script.prerun(args)
@@ -117,17 +96,7 @@ function script.prerun(args)
         return nil
     end
 
-    applyNames(changes, true)
-
-    local function forward()
-        applyNames(changes, true)
-    end
-
-    local function backward()
-        applyNames(changes, false)
-    end
-
-    return snapshot.create(script.name, {}, backward, forward)
+    return roomNameUtils.createSnapshot(script.name, changes, args.updateQuotations == true)
 end
 
 return script

@@ -1,7 +1,6 @@
+local mods = require("mods")
 local state = require("loaded_state")
-local celesteRender = require("celeste_render")
-local sceneHandler = require("scene_handler")
-local snapshot = require("structs.snapshot")
+local roomNameUtils = mods.requireFromPlugin("libraries.room_name_utils")
 
 local script = {}
 
@@ -11,10 +10,12 @@ script.tooltip = "Swaps the names of two rooms"
 script.tooltips = {
     targetRoomA = "The first room. Pick one from the list or type a room name.",
     targetRoomB = "The second room. Pick one from the list or type a room name.",
+    updateQuotations = "Warning: updates every matching reference across the entire map, including entities, triggers, backgrounds, and metadata.",
 }
 script.parameters = {
     targetRoomA = "",
     targetRoomB = "",
+    updateQuotations = false,
 }
 
 local function getRoomNames()
@@ -40,7 +41,7 @@ script.fieldInformation = {
         editable = true,
     },
 }
-script.fieldOrder = { "targetRoomA", "targetRoomB" }
+script.fieldOrder = { "targetRoomA", "targetRoomB", "updateQuotations" }
 
 local function findRoom(rooms, name)
     for _, room in ipairs(rooms) do
@@ -49,28 +50,6 @@ local function findRoom(rooms, name)
         end
     end
     return nil
-end
-
-local function applyNames(changes, useNewNames)
-    for _, change in ipairs(changes) do
-        celesteRender.invalidateRoomCache(change.oldName)
-        celesteRender.invalidateRoomCache(change.newName)
-    end
-
-    for _, change in ipairs(changes) do
-        if useNewNames then
-            change.room.name = change.newName
-        else
-            change.room.name = change.oldName
-        end
-    end
-
-    for _, change in ipairs(changes) do
-        local room = change.room
-        celesteRender.invalidateRoomCache(room)
-        celesteRender.forceRoomBatchRender(room, state)
-        sceneHandler.sendEvent("editorRoomChanged", room)
-    end
 end
 
 function script.prerun(args)
@@ -91,17 +70,7 @@ function script.prerun(args)
         { room = roomB, oldName = roomB.name, newName = roomA.name },
     }
 
-    applyNames(changes, true)
-
-    local function forward()
-        applyNames(changes, true)
-    end
-
-    local function backward()
-        applyNames(changes, false)
-    end
-
-    return snapshot.create(script.name, {}, backward, forward)
+    return roomNameUtils.createSnapshot(script.name, changes, args.updateQuotations == true)
 end
 
 return script

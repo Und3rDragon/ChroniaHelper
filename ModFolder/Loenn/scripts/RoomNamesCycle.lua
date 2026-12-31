@@ -1,7 +1,6 @@
+local mods = require("mods")
 local state = require("loaded_state")
-local celesteRender = require("celeste_render")
-local sceneHandler = require("scene_handler")
-local snapshot = require("structs.snapshot")
+local roomNameUtils = mods.requireFromPlugin("libraries.room_name_utils")
 
 local script = {}
 
@@ -11,10 +10,12 @@ script.tooltip = "Cycles the names of the listed rooms"
 script.tooltips = {
     targetRooms = "Room names separated by |. For example: a|b|c",
     direction = "Forward sends each name to the next room; Backward sends it to the previous room.",
+    updateQuotations = "Warning: updates every matching reference across the entire map, including entities, triggers, backgrounds, and metadata.",
 }
 script.parameters = {
     targetRooms = "",
     direction = 0,
+    updateQuotations = false,
 }
 script.fieldInformation = {
     direction = {
@@ -26,7 +27,7 @@ script.fieldInformation = {
         editable = false,
     },
 }
-script.fieldOrder = { "targetRooms", "direction" }
+script.fieldOrder = { "targetRooms", "direction", "updateQuotations" }
 
 local function splitRoomNames(text)
     local names = {}
@@ -60,28 +61,6 @@ local function findRoom(rooms, name)
         end
     end
     return nil
-end
-
-local function applyNames(changes, useNewNames)
-    for _, change in ipairs(changes) do
-        celesteRender.invalidateRoomCache(change.oldName)
-        celesteRender.invalidateRoomCache(change.newName)
-    end
-
-    for _, change in ipairs(changes) do
-        if useNewNames then
-            change.room.name = change.newName
-        else
-            change.room.name = change.oldName
-        end
-    end
-
-    for _, change in ipairs(changes) do
-        local room = change.room
-        celesteRender.invalidateRoomCache(room)
-        celesteRender.forceRoomBatchRender(room, state)
-        sceneHandler.sendEvent("editorRoomChanged", room)
-    end
 end
 
 function script.prerun(args)
@@ -122,17 +101,7 @@ function script.prerun(args)
         })
     end
 
-    applyNames(changes, true)
-
-    local function forward()
-        applyNames(changes, true)
-    end
-
-    local function backward()
-        applyNames(changes, false)
-    end
-
-    return snapshot.create(script.name, {}, backward, forward)
+    return roomNameUtils.createSnapshot(script.name, changes, args.updateQuotations == true)
 end
 
 return script
