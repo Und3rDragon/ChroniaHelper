@@ -10,64 +10,52 @@ local function isProtectedKey(key)
     return type(key) == "string" and key:sub(1, 1) == "_"
 end
 
-local function replaceWholeReference(value, mapping)
-    local replacement = mapping[value]
-    if replacement ~= nil then
-        return replacement
-    end
+local function buildReplacementOrder(mapping)
+    local names = {}
 
-    if value:sub(1, 4) == "lvl_" then
-        replacement = mapping[value:sub(5)]
-        if replacement ~= nil then
-            return "lvl_" .. replacement
+    for name in pairs(mapping) do
+        if name ~= "" then
+            table.insert(names, name)
         end
     end
+
+    table.sort(names, function(a, b)
+        if #a ~= #b then
+            return #a > #b
+        end
+        return a < b
+    end)
+
+    return names
 end
 
-local function replaceReference(value, mapping)
-    local direct = replaceWholeReference(value, mapping)
-    if direct ~= nil then
-        return direct
-    end
-
-    if not value:find("[,;|\r\n]") then
+local function replaceNamesInString(value, mapping, names)
+    if value == "" or #names == 0 then
         return value
     end
 
     local result = {}
-    local startIndex = 1
+    local index = 1
     local changed = false
 
-    while true do
-        local separatorStart, separatorEnd = value:find("[,;|\r\n]", startIndex)
-        local part
-        if separatorStart then
-            part = value:sub(startIndex, separatorStart - 1)
-        else
-            part = value:sub(startIndex)
+    while index <= #value do
+        local matchedName
+
+        for _, name in ipairs(names) do
+            if value:sub(index, index + #name - 1) == name then
+                matchedName = name
+                break
+            end
         end
 
-        local leading, item, trailing = part:match("^(%s*)(.-)(%s*)$")
-        local replacement
-        if item ~= "" then
-            replacement = replaceWholeReference(item, mapping)
-        end
-
-        if replacement ~= nil then
-            table.insert(result, leading)
-            table.insert(result, replacement)
-            table.insert(result, trailing)
+        if matchedName then
+            table.insert(result, mapping[matchedName])
+            index = index + #matchedName
             changed = true
         else
-            table.insert(result, part)
+            table.insert(result, value:sub(index, index))
+            index = index + 1
         end
-
-        if not separatorStart then
-            break
-        end
-
-        table.insert(result, value:sub(separatorStart, separatorEnd))
-        startIndex = separatorEnd + 1
     end
 
     if changed then
@@ -76,53 +64,71 @@ local function replaceReference(value, mapping)
     return value
 end
 
-local function updateTable(container, mapping, roomSet, visited)
+local function isRoomPropertyKey(key, insideBackground)
+    if type(key) ~= "string" then
+        return false
+    end
+
+    local lowerKey = string.lower(key)
+    if lowerKey:find("room", 1, true) ~= nil then
+        return true
+    end
+
+    return insideBackground and (lowerKey == "only" or lowerKey == "exclude")
+end
+
+local function collectBackgroundTables(value, backgroundTables, visited)
+    if type(value) ~= "table" or visited[value] then
+        return
+    end
+
+    visited[value] = true
+    backgroundTables[value] = true
+
+    for _, child in pairs(value) do
+        if type(child) == "table" then
+            collectBackgroundTables(child, backgroundTables, visited)
+        end
+    end
+end
+
+local function updateTable(container, mapping, names, roomSet, backgroundTables, visited, insideRoomProperty, insideBackground)
     if type(container) ~= "table" or visited[container] then
         return
     end
     visited[container] = true
 
-    local renamedKeys = {}
+    if roomSet[container] then
+        insideRoomProperty = false
+    end
+
+    local inBackground = insideBackground or backgroundTables[container] == true
 
     for key, value in pairs(container) do
         local isPrivateKey = isProtectedKey(key)
 
         if not isPrivateKey then
             local skipName = key == "name" and roomSet[container]
-            local updatedValue = value
+            local replaceValue = not skipName and (insideRoomProperty or isRoomPropertyKey(key, inBackground))
 
-            if not skipName and type(value) == "string" then
-                updatedValue = replaceReference(value, mapping)
-                container[key] = updatedValue
+            if replaceValue and type(value) == "string" then
+                container[key] = replaceNamesInString(value, mapping, names)
             elseif type(value) == "table" then
-                updateTable(value, mapping, roomSet, visited)
-            end
-
-            if not skipName and type(key) == "string" then
-                local newKey = replaceReference(key, mapping)
-                if newKey ~= key then
-                    table.insert(renamedKeys, {
-                        oldKey = key,
-                        newKey = newKey,
-                        value = updatedValue,
-                    })
-                end
+                updateTable(value, mapping, names, roomSet, backgroundTables, visited, replaceValue, inBackground)
             end
         end
-    end
-
-    for _, entry in ipairs(renamedKeys) do
-        container[entry.oldKey] = nil
-    end
-
-    for _, entry in ipairs(renamedKeys) do
-        container[entry.newKey] = entry.value
     end
 end
 
 local function updateReferences(mapping)
     local map = state.map
     local roomSet = {}
+    local backgroundTables = {}
+    local names = buildReplacementOrder(mapping)
+
+    if #names == 0 then
+        return
+    end
 
     if map and map.rooms then
         for _, room in ipairs(map.rooms) do
@@ -130,14 +136,20 @@ local function updateReferences(mapping)
         end
     end
 
+    if map then
+        local backgroundVisited = {}
+        collectBackgroundTables(map.stylesFg, backgroundTables, backgroundVisited)
+        collectBackgroundTables(map.stylesBg, backgroundTables, backgroundVisited)
+    end
+
     local visited = {}
 
     if state.side then
-        updateTable(state.side, mapping, roomSet, visited)
+        updateTable(state.side, mapping, names, roomSet, backgroundTables, visited, false, false)
     end
 
     if map then
-        updateTable(map, mapping, roomSet, visited)
+        updateTable(map, mapping, names, roomSet, backgroundTables, visited, false, false)
     end
 end
 

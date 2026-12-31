@@ -1,6 +1,6 @@
 local mods = require("mods")
 local state = require("loaded_state")
-local roomNameUtils = mods.requireFromPlugin("libraries.room_name_utils")
+local roomNameUtils = mods.requireFromPlugin("chroniaHelper.utils.room_name_utils")
 
 local script = {}
 
